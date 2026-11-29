@@ -56,7 +56,8 @@
      "sprite": "chapeu-davi",
      "x": -1,
      "z": 3,
-     "oculto": true
+     "oculto": true,
+     "y": 0.94
     }
    ],
    "acoes": [
@@ -86,8 +87,11 @@
     {
      "tipo": "pular",
      "alvo": "chapeu",
-     "para": -3.4,
-     "altura": 1.4,
+     "para": [
+      -3.4,
+      0
+     ],
+     "altura": 1,
      "inicio": 0.35,
      "duracao": 0.78
     },
@@ -1342,7 +1346,8 @@
      "sprite": "chapeu-davi",
      "x": -1,
      "z": 3,
-     "oculto": true
+     "oculto": true,
+     "y": 0.94
     }
    ],
    "acoes": [
@@ -1387,8 +1392,11 @@
     {
      "tipo": "pular",
      "alvo": "chapeu",
-     "para": -3.4,
-     "altura": 1.4,
+     "para": [
+      -3.4,
+      0
+     ],
+     "altura": 1,
      "inicio": 1.27,
      "duracao": 0.86
     },

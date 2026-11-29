@@ -10,6 +10,9 @@ const CAM = (x, y = 2.6) => ({ x, z: 2.2, y });
 const PERTO = (x, y = 1.8) => ({ x, z: 2.2, y, zoom: 2 });
 const F = { figurante: true };
 const ESPADA = (heroi) => S('e-' + heroi, 'espada-heroi', 0, 0, { sobre: { id: heroi, dx: 0.45, dy: 0.8 } });
+// o chapéu solto sai da CABEÇA do Davi (antes saía do chão, nos pés dele) e cai no chão à esquerda: no sprite do Davi o centro do chapéu
+// fica 18 px acima dos pés; no chapéu solto, 3 px acima da base -> 15 px = 0,94 de altura
+const CHAPEU_Y = 0.94;
 const COMUM = ['cogumelo-comum', 'cogumelo-roxo', 'cogumelo-verde', 'cogumelo-comum'];
 // Derrotar = CAPTURAR (lore; pedido do usuário: "capturando e colocando em uma rede"): cada herói leva uma rede na mão (lado oposto à
 // espada); no golpe, o cogumelo dá um pulinho, some e aparece DENTRO da rede (estado com a cor dele), e o herói segue levando-o vivo.
@@ -90,10 +93,10 @@ C.push(cena('Só sobrou o Davi. E ele fugia a passinhos deste tamanho.', {
 // 8. A espada desce e leva o chapéu: ele fica careca e treme; o chapéu voa para a esquerda
 C.push(cena('A espada desceu e levou o chapéu dele junto.', {
   cenario: 'floresta-isekai', camera: CAM(-0.6), foco: ['davi', 'h1'],
-  elementos: [P('davi', 'cogumelo-davi', -1.0, 3.0, { pose: 'assustado' }), P('h1', 'heroi-aventureiro', 2.2, 3.0, F), ESPADA('h1'), ...REDES(['h1']), S('chapeu', 'chapeu-davi', -1.0, 3.0, { oculto: true })],
+  elementos: [P('davi', 'cogumelo-davi', -1.0, 3.0, { pose: 'assustado' }), P('h1', 'heroi-aventureiro', 2.2, 3.0, F), ESPADA('h1'), ...REDES(['h1']), S('chapeu', 'chapeu-davi', -1.0, 3.0, { oculto: true, y: CHAPEU_Y })],
   // o herói chega andando, golpeia; o Davi dá um pulinho de susto no lugar e fica com a gota de medo (pedido do usuário: mais movimento)
   acoes: [a(0, 'andar', { alvo: 'h1', para: 0.8, durF: 0.28 }), a(0.55, 'pular', { alvo: 'davi', altura: 0.35, durF: 0.12 }), a(0.75, 'emocao', { alvo: 'davi', icone: 'gota' }), a(0.3, 'golpe', { alvo: 'h1', direcao: 'esquerda' }), a(0.34, 'trocar', { alvo: 'davi', estado: 'sem-chapeu-tremendo' }), a(0.34, 'aparecer', { alvo: 'chapeu', som: null }),
-    a(0.34, 'pular', { alvo: 'chapeu', para: -3.4, altura: 1.4, durF: 0.3 }), a(0.36, 'tremer', { intensidade: 0.35, durF: 0.12 }), a(0.36, 'som', { som: 'dano' })],
+    a(0.34, 'pular', { alvo: 'chapeu', para: [-3.4, 0], altura: 1.0, durF: 0.3 }), a(0.36, 'tremer', { intensidade: 0.35, durF: 0.12 }), a(0.36, 'som', { som: 'dano' })],
 }));
 // 9–13: o mesmo instante (o Davi careca no meio dos heróis; o chapéu caído à esquerda)
 const DAVI = (pose = 'sem-chapeu-tremendo') => P('davi', 'cogumelo-davi', -1.0, 3.0, { pose });
@@ -186,9 +189,9 @@ R.tituloFixo = 'RENASCI COMO O MONSTRO MAIS FRACO';
 { const abre = [cena('E se você renascesse', {   // a espadada que leva o chapéu do Davi, de perto
     titulo: 'E SE VOCÊ RENASCESSE COMO O MONSTRO MAIS FRACO?', tituloInicio: 0, tituloDuracao: 2.6, tituloPosicao: 0.13,
     cenario: 'floresta-isekai', transicao: 'corte', camera: { x: -0.2, z: 2.2, y: 1.4, zoom: 3 }, foco: ['davi', 'h1', 'chapeu'],
-    elementos: [P('davi', 'cogumelo-davi', -1.0, 3.0, { pose: 'assustado' }), P('h1', 'heroi-aventureiro', 0.8, 3.0, { ...F, virado: 'esquerda' }), ESPADA('h1'), S('chapeu', 'chapeu-davi', -1.0, 3.0, { oculto: true })],   // virado para o Davi (sem isso olhava para o outro lado e a espada girava por cima dele)
+    elementos: [P('davi', 'cogumelo-davi', -1.0, 3.0, { pose: 'assustado' }), P('h1', 'heroi-aventureiro', 0.8, 3.0, { ...F, virado: 'esquerda' }), ESPADA('h1'), S('chapeu', 'chapeu-davi', -1.0, 3.0, { oculto: true, y: CHAPEU_Y })],   // virado para o Davi (sem isso olhava para o outro lado e a espada girava por cima dele)
     acoes: [a(0, 'golpe', { alvo: 'h1', direcao: 'esquerda' }), a(0, 'som', { som: 'dano' }), a(0.04, 'trocar', { alvo: 'davi', estado: 'sem-chapeu-tremendo' }),
-      a(0.04, 'aparecer', { alvo: 'chapeu', som: null }), a(0.04, 'pular', { alvo: 'chapeu', para: -3.4, altura: 1.4, durF: 0.6 }), a(0.05, 'tremer', { intensidade: 0.35, durF: 0.15 }), a(0.05, 'flash', { intensidade: 0.4 })],
+      a(0.04, 'aparecer', { alvo: 'chapeu', som: null }), a(0.04, 'pular', { alvo: 'chapeu', para: [-3.4, 0], altura: 1.0, durF: 0.6 }), a(0.05, 'tremer', { intensidade: 0.35, durF: 0.15 }), a(0.05, 'flash', { intensidade: 0.4 })],
   })];
   alturaShorts(abre, { 1: -2 }); C.unshift(abre[0]); }
 // pedido do usuário (27/11/2026): a faixa do alto só nos ~10 primeiros segundos (abertura + 3 cenas, ~0–10 s) e cortes secos entre as cenas
