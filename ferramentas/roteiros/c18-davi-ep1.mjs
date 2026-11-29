@@ -50,7 +50,7 @@ C.push(cena('Por isso, todo herói novo vem treinar na floresta.', {
   cenario: 'floresta-isekai', camera: CAM(1.6), foco: ['h1', 'h2'],
   elementos: [P('h1', 'heroi-aventureiro', -2.6, 3.0, F), ESPADA('h1'), P('h2', 'heroi-aventureira', -4.6, 3.8, F), ESPADA('h2'), P('c3', 'cogumelo-verde', 4.2, 2.2, F)],
   acoes: [a(0, 'andar', { alvo: 'h1', para: 1.2, durF: 0.55 }), a(0.05, 'andar', { alvo: 'h2', para: -0.8, durF: 0.55 }),
-    a(0.62, 'golpe', { alvo: 'h1', direcao: 'direita' }), a(0.75, 'golpe', { alvo: 'h2', direcao: 'esquerda' }), a(0.66, 'emocao', { alvo: 'c3', icone: '!' }), a(0.72, 'andar', { alvo: 'c3', para: 6.4, durF: 0.26 })],   // outro cogumelo (não o Davi) se assusta e foge
+    a(0.62, 'golpe', { alvo: 'h1', direcao: 'direita' }), a(0.75, 'golpe', { alvo: 'h2', direcao: 'direita' }), a(0.66, 'emocao', { alvo: 'c3', icone: '!' }), a(0.72, 'andar', { alvo: 'c3', para: 6.4, durF: 0.26 })],   // outro cogumelo (não o Davi) se assusta e foge
 }));
 // Posições da manhã do ataque (cenas 5–13): o Davi na esquerda, os heróis espalhados pela clareira (cada um na sua faixa de z)
 const HEROIS = [['h1', 'heroi-aventureiro', 0.8, 3.0], ['h2', 'heroi-aventureira', 2.4, 3.8], ['h3', 'heroi-grandao', 3.8, 2.6],
@@ -186,7 +186,7 @@ R.tituloFixo = 'RENASCI COMO O MONSTRO MAIS FRACO';
 { const abre = [cena('E se você renascesse', {   // a espadada que leva o chapéu do Davi, de perto
     titulo: 'E SE VOCÊ RENASCESSE COMO O MONSTRO MAIS FRACO?', tituloInicio: 0, tituloDuracao: 2.6, tituloPosicao: 0.13,
     cenario: 'floresta-isekai', transicao: 'corte', camera: { x: -0.2, z: 2.2, y: 1.4, zoom: 3 }, foco: ['davi', 'h1', 'chapeu'],
-    elementos: [P('davi', 'cogumelo-davi', -1.0, 3.0, { pose: 'assustado' }), P('h1', 'heroi-aventureiro', 0.8, 3.0, F), ESPADA('h1'), S('chapeu', 'chapeu-davi', -1.0, 3.0, { oculto: true })],
+    elementos: [P('davi', 'cogumelo-davi', -1.0, 3.0, { pose: 'assustado' }), P('h1', 'heroi-aventureiro', 0.8, 3.0, { ...F, virado: 'esquerda' }), ESPADA('h1'), S('chapeu', 'chapeu-davi', -1.0, 3.0, { oculto: true })],   // virado para o Davi (sem isso olhava para o outro lado e a espada girava por cima dele)
     acoes: [a(0, 'golpe', { alvo: 'h1', direcao: 'esquerda' }), a(0, 'som', { som: 'dano' }), a(0.04, 'trocar', { alvo: 'davi', estado: 'sem-chapeu-tremendo' }),
       a(0.04, 'aparecer', { alvo: 'chapeu', som: null }), a(0.04, 'pular', { alvo: 'chapeu', para: -3.4, altura: 1.4, durF: 0.6 }), a(0.05, 'tremer', { intensidade: 0.35, durF: 0.15 }), a(0.05, 'flash', { intensidade: 0.4 })],
   })];

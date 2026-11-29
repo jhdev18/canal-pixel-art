@@ -37,7 +37,8 @@
      "personagem": "heroi-aventureiro",
      "x": 0.8,
      "z": 3,
-     "figurante": true
+     "figurante": true,
+     "virado": "esquerda"
     },
     {
      "id": "e-h1",
@@ -508,7 +509,7 @@
     {
      "tipo": "golpe",
      "alvo": "h2",
-     "direcao": "esquerda",
+     "direcao": "direita",
      "inicio": 2.74
     },
     {
