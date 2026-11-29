@@ -46,7 +46,7 @@ C.push(cena('Nesse mundo, cogumelo é o primeiro monstro que todo herói derrota
     a(0.46, 'trocar', { alvo: 'davi', estado: 'tremendo' }), a(0.5, 'esporos', { alvo: 'davi', cor: 'azul', tamanho: 'pequeno' })],
 }));
 // 4. Mais heróis: dois chegam girando a espada no ar (treino); um cogumelo verde se assusta e foge (pedido do usuário: não o Davi)
-C.push(cena('Por isso, todo herói novo vem treinar na floresta.', {
+C.push(cena('Por isso, todo herói novo vem capturar cogumelos na floresta.', {
   cenario: 'floresta-isekai', camera: CAM(1.6), foco: ['h1', 'h2'],
   elementos: [P('h1', 'heroi-aventureiro', -2.6, 3.0, F), ESPADA('h1'), P('h2', 'heroi-aventureira', -4.6, 3.8, F), ESPADA('h2'), P('c3', 'cogumelo-verde', 4.2, 2.2, F)],
   acoes: [a(0, 'andar', { alvo: 'h1', para: 1.2, durF: 0.55 }), a(0.05, 'andar', { alvo: 'h2', para: -0.8, durF: 0.55 }),

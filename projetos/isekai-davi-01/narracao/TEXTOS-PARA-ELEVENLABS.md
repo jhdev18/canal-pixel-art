@@ -14,7 +14,7 @@ São **16 falas** (uma por cena com narração):
 | 2 | como o monstro mais fraco do jogo? |
 | 3 | Davi acordou sem braços, de perninhas curtas e chapéu gigante. |
 | 4 | Nesse mundo, cogumelo é o primeiro monstro que todo herói derrota. |
-| 5 | Por isso, todo herói novo vem treinar na floresta. |
+| 5 | Por isso, todo herói novo vem capturar cogumelos na floresta. |
 | 6 | Até que, numa manhã, vieram seis de uma vez. |
 | 7 | Um por um, os cogumelos da floresta foram sumindo. |
 | 8 | Só sobrou o Davi. E ele fugia a passinhos deste tamanho. |

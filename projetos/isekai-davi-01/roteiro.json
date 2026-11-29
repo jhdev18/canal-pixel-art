@@ -433,7 +433,7 @@
    "transicao": "corte"
   },
   {
-   "narracaoTexto": "Por isso, todo herói novo vem treinar na floresta.",
+   "narracaoTexto": "Por isso, todo herói novo vem capturar cogumelos na floresta.",
    "cenario": "floresta-isekai",
    "camera": {
     "x": 1.6,
@@ -491,58 +491,58 @@
      "alvo": "h1",
      "para": 1.2,
      "inicio": 0.3,
-     "duracao": 1.79
+     "duracao": 2.18
     },
     {
      "tipo": "andar",
      "alvo": "h2",
      "para": -0.8,
-     "inicio": 0.46,
-     "duracao": 1.79
+     "inicio": 0.5,
+     "duracao": 2.18
     },
     {
      "tipo": "golpe",
      "alvo": "h1",
      "direcao": "direita",
-     "inicio": 2.32
+     "inicio": 2.76
     },
     {
      "tipo": "golpe",
      "alvo": "h2",
      "direcao": "direita",
-     "inicio": 2.74
+     "inicio": 3.27
     },
     {
      "tipo": "emocao",
      "alvo": "c3",
      "icone": "!",
-     "inicio": 2.35
+     "inicio": 2.92
     },
     {
      "tipo": "andar",
      "alvo": "c3",
      "para": 6.4,
-     "inicio": 2.64,
-     "duracao": 0.85
+     "inicio": 3.15,
+     "duracao": 1.03
     },
     {
      "tipo": "expressao",
      "alvo": "h1",
      "rosto": "feliz",
-     "inicio": 2.25,
-     "duracao": 1.3
+     "inicio": 2.68,
+     "duracao": 1.59
     },
     {
      "tipo": "expressao",
      "alvo": "h2",
      "rosto": "feliz",
-     "inicio": 2.58,
-     "duracao": 0.97
+     "inicio": 3.08,
+     "duracao": 1.19
     }
    ],
    "vertical": {
     "camera": {
-     "x": 0.33,
+     "x": 0.36,
      "z": 2.2,
      "y": 2.35
     },
