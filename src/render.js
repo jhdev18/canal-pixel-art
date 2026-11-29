@@ -143,9 +143,13 @@ export async function renderizar(nome, modo, opc = {}) {
   const musica = opc.musica || null;
   let saidaFinal = path.join(saidaDir, `${modo}${sufixo}${musica ? '-musica' : ''}.mp4`);
   const videoPronto = path.join(saidaDir, `${modo}${sufixo}.mp4`);
-  const reaproveitar = musica && !opc.renderizarDeNovo && fs.existsSync(videoPronto) && fs.statSync(videoPronto).mtimeMs >= fs.statSync(path.join(dir, 'roteiro.json')).mtimeMs;
+  // reaproveita o final.mp4 só se ele for mais novo que TUDO que muda a imagem ou o tempo: o roteiro, a narração (com outro áudio as cenas
+  // mudam de tamanho — antes o vídeo velho ficava curto e travava na última imagem) e o código do motor/assets (sprite corrigido)
+  const maisNovo = (alvo) => { let m = 0; const ver = (f) => { try { const st = fs.statSync(f); if (st.isDirectory()) for (const n of fs.readdirSync(f)) ver(path.join(f, n)); else m = Math.max(m, st.mtimeMs); } catch { /* sem o arquivo */ } }; for (const f of alvo) ver(f); return m; };
+  const reaproveitar = musica && !opc.renderizarDeNovo && fs.existsSync(videoPronto) &&
+    fs.statSync(videoPronto).mtimeMs >= maisNovo([path.join(dir, 'roteiro.json'), path.join(dir, 'narracao'), path.join(process.cwd(), 'motor')]);
   if (musica) console.log(`  Música: ${path.basename(musica.arquivo)}  •  volume ${musica.volume}${reaproveitar ? `  •  reaproveitando o vídeo de ${path.basename(videoPronto)} (só o áudio muda)` : ''}`);
-  if (musica && !reaproveitar && fs.existsSync(videoPronto)) console.log('  (o roteiro mudou depois do último final.mp4: renderizando o vídeo de novo)');
+  if (musica && !reaproveitar && fs.existsSync(videoPronto)) console.log('  (o roteiro, a narração ou o motor mudaram depois do último final.mp4: renderizando o vídeo de novo)');
   if (vertical && roteiro.duracaoTotal > 180) avisos.push(`A versão Shorts tem ${roteiro.duracaoTotal.toFixed(0)}s; o YouTube aceita Shorts de até 3 minutos.`);
 
   if (reaproveitar) { for (const a of avisos) console.log(`  ⚠ ${a}`); } else {
