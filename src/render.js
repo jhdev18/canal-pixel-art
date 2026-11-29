@@ -71,7 +71,7 @@ async function carregarSom(dir, ff, nome, cache, avisos) {
 
 // Versão vertical (Shorts): troca a resolução e aplica os ajustes "vertical" de cada cena
 // (ex.: enquadramento mais fechado), mantendo a mesma história e a mesma narração.
-function paraVertical(roteiro) {
+export function paraVertical(roteiro) {
   const r = JSON.parse(JSON.stringify(roteiro));
   const [w, h] = r.resolucao || [320, 180];
   r.resolucao = r.resolucaoVertical || (w > h ? [h, w] : [w, h]);
