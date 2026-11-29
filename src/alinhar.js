@@ -85,6 +85,10 @@ export async function cortesPelaFala(dados, SR, textos, pastaNarracao, arquivo) 
     for (let i = 0; i < d16.length; i++) { let s = 0; for (let k = 0; k < passo; k++) s += dados[i * passo + k] || 0; d16[i] = s / passo; }
     R = await transcrever(d16);
   }
+  // o reconhecimento às vezes devolve palavras com tempo DEPOIS do fim do áudio (a última janela "inventa" o final): elas puxavam o corte da
+  // última cena para fora do áudio (isekai-davi-01: cena 16 com -0,7 s e o vídeo acabava no goblin). Só valem palavras dentro do áudio.
+  const durTotal = dados.length / SR;
+  R = R.filter((p) => p.t < durTotal - 0.05).map((p) => ({ ...p, f: Math.min(p.f, durTotal) }));
   const S = [], cenaDe = [], tokenDe = [];
   const tokens = textos.map((t) => t.split(/\s+/).filter(Boolean));
   tokens.forEach((tk, k) => tk.forEach((w, j) => { if (norm(w)) { S.push(norm(w)); cenaDe.push(k); tokenDe.push(j); } }));
@@ -101,6 +105,9 @@ export async function cortesPelaFala(dados, SR, textos, pastaNarracao, arquivo) 
     if (fimAnt == null || iniProx == null || iniProx < fimAnt) return null;   // não deu para alinhar com segurança
     cortes.push((fimAnt + iniProx) / 2);
   }
+  // nenhuma cena pode ficar com menos de ~0,4 s nem passar do fim do áudio (senão o vídeo acaba antes e a última cena some)
+  const MIN = 0.4;
+  if (cortes.length && (cortes[cortes.length - 1] > durTotal - MIN || cortes.some((c, k) => c - (k ? cortes[k - 1] : 0) < MIN))) return null;
   for (let k = 1; k < cortes.length; k++) if (cortes[k] <= cortes[k - 1]) return null;
   const alinhadas = Array.from(mapa).filter((x) => x >= 0).length;
   if (alinhadas < S.length * 0.6) return null;                               // reconhecimento ruim demais
