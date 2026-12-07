@@ -102,13 +102,30 @@ export async function cortesPelaFala(dados, SR, textos, pastaNarracao, arquivo) 
       if (cenaDe[s] === k - 1) fimAnt = R[mapa[s]].f;
       if (cenaDe[s] === k && iniProx == null) iniProx = R[mapa[s]].t;
     }
-    if (fimAnt == null || iniProx == null || iniProx < fimAnt) return null;   // não deu para alinhar com segurança
-    cortes.push((fimAnt + iniProx) / 2);
+    cortes.push(fimAnt == null || iniProx == null || iniProx < fimAnt ? NaN : (fimAnt + iniProx) / 2);   // NaN = consertar abaixo
   }
-  // nenhuma cena pode ficar com menos de ~0,4 s nem passar do fim do áudio (senão o vídeo acaba antes e a última cena some)
-  const MIN = 0.4;
-  if (cortes.length && (cortes[cortes.length - 1] > durTotal - MIN || cortes.some((c, k) => c - (k ? cortes[k - 1] : 0) < MIN))) return null;
-  for (let k = 1; k < cortes.length; k++) if (cortes[k] <= cortes[k - 1]) return null;
+  // Corte que não deu para achar (cena sem palavra reconhecida), fora de ordem, fora do áudio ou deixando cena com menos de 0,4 s:
+  // em vez de jogar fora o alinhamento inteiro (as pausas desencontravam a legenda da voz), refaz só esse corte — divide o trecho entre
+  // os cortes bons vizinhos pelo tamanho do texto de cada cena e encaixa na pausa mais próxima (±0,5 s). Ex.: isekai-davi-01, cena 16.
+  const MIN = 0.4, ini0 = R.length ? Math.max(0, R[0].t - 0.1) : 0;
+  const ruim = (k) => { const c = cortes[k], a = k ? cortes[k - 1] : ini0, b = k + 1 < cortes.length ? cortes[k + 1] : durTotal;
+    return !Number.isFinite(c) || c > durTotal - MIN || (Number.isFinite(a) && c - a < MIN) || (Number.isFinite(b) && k + 1 === cortes.length && b - c < MIN); };
+  const bad = cortes.map((_, k) => ruim(k));
+  if (bad.filter(Boolean).length > Math.max(2, K * 0.2)) return null;          // muita coisa errada: melhor as pausas
+  const letras = textos.map((t) => Math.max(1, t.length));
+  const Q = Math.round(SR * 0.01), energia = (t) => { const i = Math.round(t * SR); let e = 0; for (let j = i - Q; j < i + Q; j++) e += (dados[j] || 0) ** 2; return e; };
+  const pausa = (t, lo, hi) => { let melhor = t, em = Infinity; for (let x = Math.max(lo, t - 0.5); x <= Math.min(hi, t + 0.5); x += 0.01) { const e = energia(x); if (e < em) { em = e; melhor = x; } } return melhor; };
+  for (let k = 0; k < cortes.length; k++) {
+    if (!bad[k]) continue;
+    let j = k; while (j < cortes.length && bad[j]) j++;                         // bloco de cortes ruins k..j-1
+    const a = k ? cortes[k - 1] : ini0, b = j < cortes.length ? cortes[j] : durTotal;
+    const pesos = letras.slice(k, j + 1), tot = pesos.reduce((x, y) => x + y, 0);
+    let acc = 0;
+    for (let m = k; m < j; m++) { acc += pesos[m - k]; const alvo = a + (b - a) * acc / tot; cortes[m] = pausa(alvo, a + MIN, b - MIN); }
+    k = j;
+  }
+  for (let k = 1; k < cortes.length; k++) if (!(cortes[k] > cortes[k - 1])) return null;
+  if (cortes.length && !(cortes[cortes.length - 1] < durTotal - MIN * 0.5)) return null;
   const alinhadas = Array.from(mapa).filter((x) => x >= 0).length;
   if (alinhadas < S.length * 0.6) return null;                               // reconhecimento ruim demais
   const palavras = tokens.map((tk) => tk.map(() => null));
