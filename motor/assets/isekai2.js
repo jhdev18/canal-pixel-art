@@ -275,12 +275,12 @@ registrarSprites({
 // Cada um com um detalhe que se reconhece de longe: Brutos = armadura de ferro com ombreiras e capa amarela; Tina = capa azul
 // comprida e a bolsinha de moedas no quadril (conta XP e ouro); Dênis = líder: faixa de couro no peito e o broche dourado da guilda.
 const HEROIS_NOMES = {
-  // Brutos: o tanque — armadura de ferro com ombreiras grandes, escudo redondo de madeira no braço, curativo no rosto, careca de bigode
+  // Brutos: o tanque — armadura de ferro com ombreiras grandes e brasão no peito, escudo redondo de madeira no braço, careca de bigode (sem capa e sem curativo: ficavam bugados)
   'heroi-brutos': { cores: { pele: '#b07a54', cabelo: '#2a1e1a', bigode: '#2a1e1a', tronco: '#9aa2b0', calca: '#4a4a56', sapato: '#2a2420', capa: '#e8b030', cinto: '#5a3a22', escudo: '#8a5a2a', emblema: '#d8dce6' },
-    cabelo: 'careca', bigode: true, capa: true, cinto: true, corpo: 'largo', baixo: 'calca', sobrancelhaBrava: true, escudo: true, curativo: true },
-  // Tina: a rápida — pernas longas, cachecol vermelho comprido que voa quando ela corre, sardas, brincos, adagas e a bolsinha de moedas
+    cabelo: 'careca', bigode: true, cinto: true, corpo: 'largo', baixo: 'calca', sobrancelhaBrava: true, escudo: true },
+  // Tina: a rápida — pernas longas, cachecol vermelho comprido que voa quando ela corre, brincos, adagas no cinto e a bolsinha de moedas
   'heroi-tina': { cores: { pele: '#d89a70', cabelo: '#1e1a24', tronco: '#4a5a3a', calca: '#3a2e24', sapato: '#2a1e14', cinto: '#2a1e14', cachecol: '#e8483a' },
-    cabelo: 'rabo', cinto: true, baixo: 'calca', sardas: true, brincos: true, cachecol: true, pernasLongas: true },
+    cabelo: 'rabo', cinto: true, baixo: 'calca', brincos: true, cachecol: true, pernasLongas: true },
   // Dênis: o líder — elmo de ferro com pluma vermelha, capa vermelha, faixa de couro e o broche dourado da guilda
   'heroi-denis': { cores: { pele: '#f0c4a0', cabelo: '#c8562a', tronco: '#2a4a8a', calca: '#2a2a3a', sapato: '#3a2418', capa: '#a82a3a', cinto: '#3a2216', faixa: '#6a4424', emblema: '#f0c840', chapeu: '#7a808e', aba: '#2a2a34', pluma: '#e83a3a' },
     cabelo: 'curto', chapeu: 'elmo', capa: true, cinto: true, faixa: true, emblema: true, baixo: 'calca', sobrancelhaBrava: true },
@@ -293,19 +293,27 @@ function caixaCor(q, alvo, tol = 46) {
     if (Math.abs(q.d[i] - R) + Math.abs(q.d[i + 1] - G) + Math.abs(q.d[i + 2] - B) < tol) { x0 = Math.min(x0, x); y0 = Math.min(y0, yy); x1 = Math.max(x1, x); y1 = Math.max(y1, yy); } }
   return x1 < 0 ? null : { x0, y0, x1, y1 };
 }
-function enfeitar(nome, q) {
+function enfeitar(nome, q, costas = false) {
   const c = HEROIS_NOMES[nome].cores, t = caixaCor(q, c.tronco);
+  if (costas) {   // de costas: nada de brasão/adagas/bolsinha; o cachecol da Tina não desce pelas costas (virava um contorno vermelho)
+    if (nome === 'heroi-tina' && t) for (let yy = t.y0 + 2; yy < q.h; yy++) for (let x = 0; x < q.w; x++) { const i = (yy * q.w + x) * 4;
+      if (q.d[i + 3] && q.d[i] > 70 && q.d[i] > q.d[i + 1] * 1.6 && q.d[i] > q.d[i + 2] * 1.6) q.set(x, yy, c.tronco); }
+    return q;
+  }
   if (!t || t.y1 - t.y0 < 4 || t.x1 - t.x0 < 9) return q;   // de lado (andando) não enfeita: a caixa da roupa muda
   if (nome === 'heroi-brutos') {   // ombreiras de ferro (passam 1 px para fora dos ombros) e rebites no peito
     for (const [x, d] of [[t.x0 - 1, 1], [t.x1 - 2, -1]]) { q.ret(x, t.y0, 4, 3, '#6a707c'); q.ret(x, t.y0, 4, 1, '#d8dce6'); q.set(x + (d > 0 ? 1 : 2), t.y0 + 1, '#c8ccd8'); }
     const mx = (t.x0 + t.x1) >> 1; q.ret(mx - 1, t.y0 + 4, 3, 3, '#e8b030'); q.set(mx, t.y0 + 5, '#8a5a1a'); q.ret(t.x0 + 1, t.y0 + 8, t.x1 - t.x0 - 1, 1, '#6a707c');   // brasão dourado no peito e a junta da armadura
   } else if (nome === 'heroi-tina') {   // duas adagas no cinto e a bolsinha de moedas no quadril, com uma moeda aparecendo
-    for (const ax of [t.x0, t.x0 + 2]) { q.ret(ax, t.y1 - 1, 1, 5, '#c8ccd8'); q.set(ax, t.y1 - 2, '#5a3a22'); }
-    const bx = t.x1 - 2, by = t.y1 - 2; q.ret(bx, by, 4, 4, '#8a5a2a'); q.ret(bx, by, 4, 1, '#c8904a'); q.set(bx + 1, by - 1, '#f0d040'); q.set(bx + 2, by - 1, '#f8e880'); q.set(bx + 1, by + 2, '#f0d040');
+    for (const ax of [t.x0 + 4, t.x0 + 6]) { q.ret(ax, t.y1 - 1, 1, 4, '#c8ccd8'); q.set(ax, t.y1 - 2, '#5a3a22'); }   // dentro do corpo, no cinto
+    const bx = t.x1 - 5, by = t.y1 - 2; q.ret(bx, by, 4, 4, '#8a5a2a'); q.ret(bx, by, 4, 1, '#c8904a'); q.set(bx + 1, by - 1, '#f0d040'); q.set(bx + 2, by - 1, '#f8e880'); q.set(bx + 1, by + 2, '#f0d040');
   }
   return q;
 }
-function spriteHeroiNome(nome) { const s = pessoa(HEROIS_NOMES[nome]); s.quadros = s.quadros.map((q) => (q && q.d ? enfeitar(nome, q) : q)); return s; }
+function spriteHeroiNome(nome) {
+  const s = pessoa(HEROIS_NOMES[nome]), costas = new Set(Object.entries(s.anims).filter(([k]) => k.includes('costas')).flatMap(([, a]) => a.q));
+  s.quadros = s.quadros.map((q, i) => (q && q.d ? enfeitar(nome, q, costas.has(i)) : q)); return s;
+}
 
 // ---------------------------------------------------------------- FLORESTA MAIS VIVA (objetos de chão para a floresta-isekai)
 // flores (tufo de capim com flores), samambaia, toco com musgo, tronco caído, pedra com musgo e o raio de sol (feixe de luz
