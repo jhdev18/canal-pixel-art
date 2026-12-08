@@ -405,6 +405,20 @@ a virada vem a **~70%** e o resto é a solução e o fechamento.
   "Foi aí que... entendeu tudo", "Só faltava um".
 - **Tom:** cômico com um momento de aperto (parte 5); termina leve, sem moral explícita.
 
+## Enquadramento e zoom (pedido do usuário, 08/12/2026: "trabalhar melhor o zoom e o enquadramento")
+Nas fotos de teste do longo, o zoom pegou chão vazio e cortou rostos, e gente importante ficou embaixo da legenda ou atrás de mesa.
+Em TODA cena nova (vídeo ou teste mostrado ao usuário):
+1. **Calcular antes onde cada um cai na tela** (`xCentrado`/`yTela` de `motor/compartilhado/centro.js`): quem tem papel fica inteiro, longe das
+   bordas (≥ 8% de margem) e acima da legenda (16:9: acima de 80% da altura; Shorts: 70%).
+2. **Zoom sempre em quem a frase fala**, no rosto (cabeça inteira com folga em cima), só com zoom redondo; usar `cortesZoom`, nunca chutar o
+   `y`. No diorama, mais fundo (`z` maior) = mais alto na tela; quem está na frente (`x + z` menor) cobre quem está atrás.
+3. **Plano aberto mostra o grupo no meio** (o grupo nos 60% centrais), sem ninguém atrás de mesa/balcão/árvore nem com o rosto coberto por
+   objeto na mão (`sobre`).
+4. **Detalhe que o público precisa LER/VER** (pergaminho, cartaz, celular): close cobrindo a tela com `"tela": true` + `"escurecer"`, não o
+   objeto pequeno no cenário.
+5. Quando o usuário permitir fotos, conferir uma por cena e corrigir antes de mostrar. Ao montar o longo, ensinar o `npm run conferir` a
+   cobrar isso também no 16:9 (hoje o `[centro]`/`[legenda]` olham o Shorts).
+
 ## Formato "Isekai" (série de Shorts, aventura — pedido do usuário)
 **O que é:** série de episódios curtos (Shorts, ~45–55 s) em que alguém **renasce como algo fraco dentro de um mundo de aventura** e
 sobrevive pela esperteza, com **batalhas no diorama** (golpes de espada, inimigos, poderes) — inspirado no gênero dos jogos de aventura, sem

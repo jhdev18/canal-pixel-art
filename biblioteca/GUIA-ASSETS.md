@@ -263,6 +263,24 @@ nem a moeda oficial do Roblox; o nome "Roblox" pode aparecer na narração/títu
   `celular` (`inicio`, `notificacao`, `mensagem`, `chamada` de "???", `camera` com alguém atrás, `rachado`, `sem-sinal`).
 - **Moradores:** `motorista` (do ônibus), `gari`, `pipoqueiro`, `medica`.
 
+### Isekai — leva 2, episódio longo (🧪, `motor/assets/isekai2.js`; teste em `projetos/teste-isekai-longo`)
+- **`rede-heroi`** (ep. 1): rede de corda na mão do herói (`sobre`, dx -0.4, dy 0.25); vazia/comum/roxo/verde com o cogumelo preso.
+- **`encapuzado`**: os encapuzados da guilda (manto cinza, rosto na sombra, queixo velho, amuleto de chama verde). Estados parado, falando,
+  apontar, olhos (verdes acesos), extrair, andando. Altura de gente (um pouco mais alto).
+- **`beto`** (o novato, túnica remendada; expressões e poses de morador) + **`rede-beto`** (puçá furado; `sobre` o Beto dx 0.55, dy 0.9;
+  estados parado, ombro, chapeu).
+- **`cogumelo-pipo`** (roxo, medroso) e **`cogumelo-lili`** (verde, brotinho; mandona): o desenho dos cogumelos da floresta um pouco maior,
+  com rosto; tremendo, abaixado(-tremendo), dormindo e expressões. Rosto pequeno: reação importante deles só com zoom 2.
+- **`heroi-brutos`** (armadura e ombreiras, capa amarela), **`heroi-tina`** (capa azul, bolsinha de moedas), **`heroi-denis`** (faixa e broche
+  da guilda): os heróis com nome do longo. Os `heroi-*` do ep. 1 continuam iguais (vídeo postado).
+- **`pergaminho-monstro`** (no cavalete, parado/aceso) e **`quadro-missoes`** (parado/dobro com o carimbo X2): objetos da taverna da guilda.
+- **`pergaminho-historia`**: o pergaminho em CLOSE cobrindo a tela (`"tela": true, "escurecer": 0.7`, aparece com `aparecer` + som `papel`);
+  estados monstro ("O REI-MONSTRO"), aceso (olhos piscando) e caca ("A CAÇADA / PEGUE ANTES QUE CRESÇA"). 232x144: só no 16:9.
+- **Floresta viva:** cenário `floresta-isekai-viva` (folhas caindo, `visual`, raios de sol) com os objetos `raio-luz`, `flores-floresta`
+  (parado/brancas), `samambaia`, `toco-musgo`, `tronco-caido`, `pedra-musgo`. A clareira (z 1.2–4.6) fica livre.
+- **`taverna-guilda`**: a taverna com o quadro de missões, o pergaminho, estandarte e tocha. Encapuzado em x ~-0.6, z 2.6; gente na frente
+  em z -0.4..1.6 (atrás das mesas fica coberta).
+
 ### Não usar sem pedido do usuário
 Cenários laterais (`escola`, `padaria`, `cidade-rpg`, `vila`...), a avenida e o modo 3D. Eles existem, mas a regra
 do canal é o diorama.

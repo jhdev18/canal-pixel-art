@@ -320,6 +320,159 @@
      "duracao": 2
     }
    ]
+  },
+  {
+   "cenario": "taverna-guilda",
+   "duracao": 2,
+   "foto": [
+    1.2
+   ],
+   "camera": {
+    "x": 0,
+    "y": 3
+   },
+   "legenda": "6. PERGAMINHO EM CLOSE: O REI-MONSTRO",
+   "elementos": [
+    {
+     "id": "enc",
+     "personagem": "encapuzado",
+     "x": -0.6,
+     "z": 2.6,
+     "pose": "falando"
+    },
+    {
+     "id": "brutos",
+     "personagem": "heroi-brutos",
+     "x": 4.6,
+     "z": 0.4
+    },
+    {
+     "id": "tina",
+     "personagem": "heroi-tina",
+     "x": 3.8,
+     "z": 1.6
+    },
+    {
+     "id": "denis",
+     "personagem": "heroi-denis",
+     "x": -2.8,
+     "z": 1.6
+    },
+    {
+     "id": "beto",
+     "personagem": "beto",
+     "x": 2.2,
+     "z": -0.4
+    },
+    {
+     "id": "rede",
+     "sprite": "rede-beto",
+     "x": 0,
+     "z": 0,
+     "pose": "parado",
+     "sobre": {
+      "id": "beto",
+      "dx": 0.55,
+      "dy": 0.9
+     }
+    },
+    {
+     "id": "historia",
+     "sprite": "pergaminho-historia",
+     "tela": true,
+     "escurecer": 0.7,
+     "oculto": true,
+     "pose": "monstro"
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "aparecer",
+     "alvo": "historia",
+     "inicio": 0.2,
+     "som": "papel"
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "historia",
+     "estado": "aceso",
+     "inicio": 0.6,
+     "som": null
+    }
+   ]
+  },
+  {
+   "cenario": "taverna-guilda",
+   "duracao": 2,
+   "foto": [
+    1.2
+   ],
+   "camera": {
+    "x": 0,
+    "y": 3
+   },
+   "legenda": "7. PERGAMINHO EM CLOSE: A CAÇADA",
+   "elementos": [
+    {
+     "id": "enc",
+     "personagem": "encapuzado",
+     "x": -0.6,
+     "z": 2.6,
+     "pose": "falando"
+    },
+    {
+     "id": "brutos",
+     "personagem": "heroi-brutos",
+     "x": 4.6,
+     "z": 0.4
+    },
+    {
+     "id": "tina",
+     "personagem": "heroi-tina",
+     "x": 3.8,
+     "z": 1.6
+    },
+    {
+     "id": "denis",
+     "personagem": "heroi-denis",
+     "x": -2.8,
+     "z": 1.6
+    },
+    {
+     "id": "beto",
+     "personagem": "beto",
+     "x": 2.2,
+     "z": -0.4
+    },
+    {
+     "id": "rede",
+     "sprite": "rede-beto",
+     "x": 0,
+     "z": 0,
+     "pose": "parado",
+     "sobre": {
+      "id": "beto",
+      "dx": 0.55,
+      "dy": 0.9
+     }
+    },
+    {
+     "id": "historia",
+     "sprite": "pergaminho-historia",
+     "tela": true,
+     "escurecer": 0.7,
+     "oculto": true,
+     "pose": "caca"
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "aparecer",
+     "alvo": "historia",
+     "inicio": 0.2,
+     "som": "papel"
+    }
+   ]
   }
  ]
 }

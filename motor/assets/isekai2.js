@@ -8,7 +8,7 @@ import { Pix } from '../pixel.js';
 import { registrarSprites } from '../sprites.js';
 import { adicionarExpressoes } from '../expressoes.js';
 import { pessoaComSentado as pessoa } from './moradores.js';
-import { desenharTexto } from '../fonte.js';
+import { desenharTexto, larguraTexto } from '../fonte.js';
 
 const K = '#2a1a1a';
 const VERDE = ['#c8ffd8', '#7af0a0', '#2ec870'];
@@ -367,4 +367,93 @@ registrarSprites({
   'flores-floresta': 'tufo de capim com flores (floresta); estados parado (amarela/branca/rosa) e brancas',
   samambaia: 'samambaia (floresta)', 'toco-musgo': 'toco de árvore com musgo e um cogumelinho', 'tronco-caido': 'tronco caído com musgo',
   'pedra-musgo': 'pedra com musgo', 'raio-luz': 'feixe de sol meio transparente descendo entre as árvores (floresta)',
+} });
+
+// ---------------------------------------------------------------- PERGAMINHO EM CLOSE (cobre a tela; usar com "tela": true)
+// O pergaminho da guilda aberto na frente da câmera (232x144, cabe no 16:9 com margem), desenhado como gravura antiga em tinta
+// marrom com toques de vermelho. Estados (trocar na palavra forte da narração):
+//   monstro — "O REI-MONSTRO": um cogumelo gigante de olhos vermelhos pisando na vila, gente correndo;
+//   aceso   — o mesmo, com os olhos do monstro piscando em vermelho (camada que brilha);
+//   caca    — "A CAÇADA": heróis com redes pegando cogumelos pequenos; embaixo, "PEGUE ANTES QUE CRESÇA".
+const TINTA = '#4a2e1a', TINTA2 = '#6a4a2e', VERM = ['#7a1e12', '#a8321e', '#d0583a'];
+function papelVelho(W, H) {
+  const p = new Pix(W, H), PAP = ['#b89a6a', '#d2b888', '#e6d0a4', '#f0e0bc'];
+  for (let y = 4; y < H - 4; y++) for (let x = 11; x < W - 11; x++) {
+    const borda = Math.min(y - 4, H - 5 - y, x - 11, W - 12 - x), mancha = Math.sin(x * 0.11) * Math.cos(y * 0.13) + Math.sin((x + y) * 0.05);
+    p.set(x, y, Pix.tom(PAP, 0.8 - (borda < 6 ? (6 - borda) * 0.07 : 0) - (mancha > 1.1 ? 0.2 : 0), x, y));
+  }
+  for (let y = 4; y < H - 4; y += 9) { p.set(11, y + 3, PAP[0]); p.set(W - 12, y + 6, PAP[0]); }   // borda gasta
+  for (const x0 of [2, W - 12]) for (let y = 1; y < H - 1; y++) for (let x = 0; x < 10; x++) {          // rolos de madeira/papel
+    const t = x / 9; p.set(x0 + x, y, Pix.tom(['#8a6a44', '#b8946a', '#dcc094'], 0.95 - Math.abs(t - 0.35) * 1.3, x0 + x, y));
+  }
+  for (const x0 of [2, W - 12]) { p.ret(x0 + 3, 0, 4, 1, '#6a4424'); p.ret(x0 + 3, H - 1, 4, 1, '#6a4424'); }
+  return p;
+}
+const escP = (p, t, x, y, cor, e = 1) => desenharTexto({ fillStyle: cor, fillRect(px, py, w, h) { p.ret(Math.round(px), Math.round(py), w, h, this.fillStyle); } }, t, x, y, cor, e);
+const centro = (p, t, y, cor, e = 1) => escP(p, t, Math.round((p.w - larguraTexto(t, e)) / 2), y, cor, e);
+function casinha(p, x, base, w, h, torta = 0) {
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const xx = x + i + Math.round(j * torta * 0.2); if (i === 0 || i === w - 1 || j === 0) p.set(xx, base - j, TINTA); else if ((i + j) % 3 === 0) p.set(xx, base - j, TINTA2); }
+  const tx = x + Math.round(h * torta * 0.2);
+  for (let k = 0; k <= (w >> 1) + 1; k++) { p.set(tx - 1 + k, base - h - k * 0.8, TINTA); p.set(tx + w - k, base - h - k * 0.8, TINTA); }
+  p.ret(x + (w >> 1) - 1, base - 4, 3, 4, TINTA);                                                         // porta
+}
+function gente(p, x, base, dir = 1) {   // bonequinho correndo, braços para cima
+  p.set(x, base - 8, TINTA); p.set(x + 1, base - 8, TINTA); p.set(x, base - 7, TINTA); p.set(x + 1, base - 7, TINTA);
+  for (let k = 0; k < 4; k++) p.set(x + (k > 1 ? dir : 0), base - 6 + k, TINTA);
+  p.set(x - 1, base - 7, TINTA); p.set(x - 2, base - 8, TINTA); p.set(x + 2, base - 7, TINTA); p.set(x + 3, base - 8, TINTA);
+  p.set(x - dir, base - 1, TINTA); p.set(x - dir * 2, base, TINTA); p.set(x + dir * 2, base - 1, TINTA); p.set(x + dir * 2, base, TINTA);
+}
+function pergaminhoHistoria(estado = 'monstro') {
+  const W = 232, H = 144, p = papelVelho(W, H), b = new Pix(W, H), chao = 112;
+  for (let x = 16; x < W - 16; x++) if ((x * 7) % 11 < 9) p.set(x, chao + 1, TINTA2);                    // chão
+  if (estado === 'caca') {
+    centro(p, 'A CAÇADA', 10, TINTA, 2);
+    for (const [x, d] of [[54, 1], [112, 1], [168, -1]]) {   // heróis em silhueta com espada e rede
+      p.circulo(x + 0.5, chao - 29, 4, TINTA);                                                             // cabeça
+      for (let j = 0; j < 14; j++) { const w = 3 + Math.round(j * 0.25); p.ret(x - w + 1, chao - 24 + j, w * 2 - 1, 1, TINTA); }   // corpo
+      for (let j = 0; j < 16; j++) p.ret(x - d * (4 + Math.round(j * 0.45)), chao - 24 + j, 2, 1, VERM[0]);                     // capa
+      for (let k = 0; k < 10; k++) { p.set(x - 2 - Math.round(k * 0.3), chao - 10 + k, TINTA); p.set(x - 1 - Math.round(k * 0.3), chao - 10 + k, TINTA); p.set(x + 2 + Math.round(k * 0.4), chao - 10 + k, TINTA); p.set(x + 3 + Math.round(k * 0.4), chao - 10 + k, TINTA); }   // pernas abertas
+      for (let k = 0; k < 14; k++) p.set(x + d * (5 + k), chao - 20 - k, '#8a8e9a');                     // espada erguida
+      for (let k = 0; k < 10; k++) p.set(x - d * (5 + k), chao - 18 + k * 0.3, TINTA2);                   // cabo da rede
+      const rx = x - d * 19, ry = chao - 13; p.elipse(rx, ry, 6, 6, (xx, yy) => (((xx + yy) % 3 === 0 || (xx - yy + 99) % 3 === 0) ? TINTA2 : undefined));
+      p.elipse(rx, ry - 1, 4, 2.5, (xx, yy, ex, ey) => (ey < 0.3 ? VERM[1] : undefined));                   // cogumelo preso na rede
+    }
+    for (const [x, d] of [[84, -1], [140, 1], [196, 1], [30, -1]]) {   // cogumelos pequenos fugindo
+      p.elipse(x, chao - 8, 5, 3.5, (xx, yy, ex, ey) => (yy > chao - 8 ? null : ey < -0.3 ? VERM[2] : VERM[1])); p.set(x - 1, chao - 10, '#f0e0bc');
+      p.ret(x - 3, chao - 7, 7, 6, TINTA); p.ret(x - 2, chao - 7, 5, 5, '#fff6e0'); p.set(x - 1, chao - 6, TINTA); p.set(x + 1, chao - 6, TINTA); p.set(x, chao - 4, TINTA);
+      p.set(x - 2, chao - 1, TINTA); p.set(x + 2, chao - 1, TINTA); p.set(x - 4 * d, chao - 4, TINTA2); p.set(x - 6 * d, chao - 4, TINTA2);   // risco de corrida
+    }
+    centro(p, 'PEGUE ANTES QUE CRESÇA.', 124, VERM[0]);
+  } else {
+    centro(p, 'O REI-MONSTRO', 10, TINTA, 2);
+    // fumaça e casas da vila nos dois lados (as do meio esmagadas)
+    for (const [x, y, r] of [[40, 50, 8], [52, 42, 6], [186, 46, 9], [176, 38, 5]]) p.circulo(x, y, r, (xx, yy, ex, ey) => ((xx + yy) % 2 ? TINTA2 : undefined));
+    for (const [x, w, h, t] of [[20, 14, 14, 0], [38, 12, 11, 0], [64, 13, 8, -2], [150, 12, 9, 2], [176, 14, 13, 0], [196, 13, 15, 0]]) casinha(p, x, chao, w, h, t);
+    for (const [x, d] of [[34, -1], [58, -1], [74, -1], [162, 1], [170, 1], [208, 1]]) gente(p, x, chao, d);
+    // o monstro: chapéu enorme vermelho com bolinhas, caule com cara brava e dentes, pés esmagando
+    const cx = 116, capY = 60;
+    p.elipse(cx, capY, 46, 30, (x, y, ex, ey) => (y > capY ? null : Pix.tom([VERM[0], VERM[1], VERM[2]], 0.7 - ey * 0.45 - ex * 0.2, x, y)));
+    for (let a = 0; a < 200; a++) { const t = Math.PI + (a / 200) * Math.PI; p.set(cx + Math.cos(t) * 46, capY + Math.sin(t) * 30, TINTA); }
+    for (let x = cx - 46; x <= cx + 46; x++) { p.set(x, capY, TINTA); p.set(x, capY + 1, TINTA); }
+    for (const [bx, by, r] of [[-26, -10, 6], [-4, -22, 7], [20, -12, 6], [34, -4, 4], [-38, -2, 3]]) p.circulo(cx + bx, capY + by, r, (x, y, ex, ey) => (ex + ey > 0.7 ? '#e6d0a4' : '#f6ead0'));
+    for (let y = capY + 2; y < chao - 6; y++) { const w = 18 + Math.round((y - capY) * 0.08); for (let x = -w; x <= w; x++) p.set(cx + x, y, Math.abs(x) === w ? TINTA : (x + y) % 5 === 0 && x > 6 ? '#d2b888' : '#f0e0bc'); }
+    for (const [ox, d] of [[-11, 1], [5, -1]]) {   // olhos bravos (vermelhos; no "aceso" brilham)
+      for (let k = 0; k < 7; k++) p.set(cx + ox + k, capY + 10 + (d > 0 ? k * 0.4 : (6 - k) * 0.4), TINTA);
+      for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) { const c = estado === 'aceso' ? '#ff3a2a' : VERM[1]; p.set(cx + ox + i, capY + 13 + j, j === 0 && i === 2 ? '#ffd0a0' : c); if (estado === 'aceso') b.set(cx + ox + i, capY + 13 + j, j === 0 && i === 2 ? '#ffd0a0' : c); }
+    }
+    p.ret(cx - 13, capY + 24, 27, 10, '#2a1410');                                                          // boca
+    for (let i = 0; i < 9; i++) { p.set(cx - 12 + i * 3, capY + 24, '#f6ead0'); p.set(cx - 11 + i * 3, capY + 25, '#f6ead0'); p.set(cx - 12 + i * 3, capY + 33, '#f6ead0'); p.set(cx - 11 + i * 3, capY + 32, '#f6ead0'); }
+    for (const fx of [-24, 10]) { p.ret(cx + fx, chao - 7, 14, 7, '#f0e0bc'); p.ret(cx + fx, chao - 7, 14, 1, TINTA); p.ret(cx + fx, chao - 7, 1, 7, TINTA); p.ret(cx + fx + 13, chao - 7, 1, 7, TINTA); }
+    for (const [x, y] of [[cx - 28, chao - 3], [cx - 30, chao - 6], [cx + 26, chao - 4], [cx + 29, chao - 7], [cx - 32, chao - 1]]) p.set(x, y, TINTA);   // estilhaços
+    for (const [x, y, l] of [[cx - 54, capY - 8, 5], [cx + 50, capY - 6, 5], [cx - 50, capY + 14, 4], [cx + 48, capY + 18, 4]]) for (let k = 0; k < l; k++) p.set(x + (x < cx ? -k : k), y + k * 0.5, TINTA);   // traços de tremor
+    centro(p, 'SE UM COGUMELO CRESCER, ELE VOLTA.', 124, VERM[0]);
+  }
+  return [p, b];
+}
+registrarSprites({
+  'pergaminho-historia': () => { const est = ['monstro', 'aceso', 'caca'], par = est.map((e) => pergaminhoHistoria(e));
+    return { quadros: par.map((x) => x[0]), brilho: par.map((x) => x[1]), sombra: false,
+      anims: { parado: { q: [0] }, monstro: { q: [0] }, aceso: { q: [1, 0], fps: 3 }, caca: { q: [2] } } }; },
+}, { grupo: 'Isekai (o cogumelo Davi)', status: 'protótipo', descricoes: {
+  'pergaminho-historia': 'o pergaminho da guilda em CLOSE (use "tela": true + "escurecer"; 232x144, para o 16:9): monstro ("O REI-MONSTRO" pisando na vila), aceso (olhos vermelhos piscando), caca ("A CAÇADA", "PEGUE ANTES QUE CRESÇA")',
 } });
