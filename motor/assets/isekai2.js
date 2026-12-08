@@ -159,8 +159,8 @@ function rostoMini(p, cx, cy, e, quem) {   // cy = linha dos olhos; olhos 2x2 em
   if (quem === 'lili' && !['feliz', 'rindo', 'chorando', 'dormindo', 'envergonhado'].includes(e)) cilios();
   if (boch) for (const x of [-4, 4]) set(x, 2, R);
 }
-export function amigo(quem, { perna = 'parado', face = null, dy = 0, dx = 0, abaixado = false, forma = 'classico' } = {}) {
-  const W = 24, H = 24, p = new Pix(W, H), pal = PAL[quem], cx = 12 + dx;
+export function amigo(quem, { perna = 'parado', face = null, dy = 0, dx = 0, abaixado = false, forma = 'comum' } = {}) {
+  const W = 24, H = 27, p = new Pix(W, H), pal = PAL[quem], cx = 12 + dx;
   const f = face ?? (quem === 'pipo' ? 'preocupado' : 'mandona');
   const baixa = abaixado ? 3 : 0;
   // forma do corpo (em teste, o usuário escolhe): redondo (1ª versão), cilindro (caule alto até o chão),
@@ -171,6 +171,17 @@ export function amigo(quem, { perna = 'parado', face = null, dy = 0, dx = 0, aba
     if ((yy === base) && Math.abs(x) >= w) continue; p.set(cx + x, yy, Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.85 - (x + w) / (2 * w) * 0.7, cx + x, yy)); } } };
   const pernas = (y0) => { if (!abaixado) for (const [px, py] of pes) { p.ret(cx + px, y0 + py, 1, 22 - y0, LEG); p.ret(cx + px - 0.5, 22 + py + dy, 2, 1, SAP); } };
   let sy;
+  if (forma === 'comum') {   // o desenho dos cogumelos da floresta (cogumelo-comum), 1,33 vez maior: caule redondo meio escondido sob o chapéu e perninhas de palito
+    sy = 16 + dy + baixa; p.elipse(cx, sy, 6, abaixado ? 4 : 6, (x, y, ex) => Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.8 - ex * 0.3, x, y));
+    if (!abaixado) for (const [px, py] of pes) p.ret(cx + px * 1.2, 22 + py + dy, 2, 3, '#8a6a4a');
+    const cyC = 10 + dy + baixa;
+    p.elipse(cx, cyC, 10, 7.3, (x, y, ex, ey) => (y > cyC + 1 ? null : Pix.tom([pal.sombra, pal.base, pal.luz], 0.75 - ey * 0.55 - ex * 0.25, x, y)));
+    for (const [bx, by, rr] of [[-4.7, -1.3, 1.7], [0.7, -4, 2], [5, -1.3, 1.6]]) p.circulo(cx + bx, cyC + by, rr, (x, y, ex, ey) => (ex + ey > 0.6 ? pal.bolaSombra : pal.bola));
+    for (let x = cx - 8; x <= cx + 8; x++) p.set(x, cyC + 1, pal.sombra);
+    if (quem === 'lili') { const tx = cx + 1, ty = Math.round(cyC - 7.3); p.set(tx, ty, '#3a6a2a'); p.set(tx, ty - 1, '#3a6a2a'); p.set(tx + 1, ty - 2, '#7ac850'); p.set(tx + 2, ty - 2, '#9ae070'); p.set(tx - 1, ty - 2, '#5aa840'); p.set(tx + 1, ty - 3, '#9ae070'); }
+    rostoMini(p, cx, sy - 1 + (abaixado ? 1 : 0), f, quem);
+    return p.contorno(K);
+  }
   if (forma === 'redondo') { sy = 15 + dy + baixa; p.elipse(cx, sy, 5, abaixado ? 3.5 : 5, (x, y, ex) => Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.8 - ex * 0.3, x, y)); pernas(20 + dy); sy -= 1; }
   else if (forma === 'cilindro') { caule(8 + dy + baixa, 21 + dy, (yy) => 4 + (yy > 17 + dy ? 1 : 0)); if (!abaixado) for (const [px, py] of pes) p.ret(cx + px - 0.5, 22 + py + dy, 2, 1, SAP); sy = 15 + dy + baixa; }
   else if (forma === 'barril') { const t = 8 + dy + baixa, bs = 18 + dy; caule(t, bs, (yy) => (yy === t || yy === bs ? 4 : 5)); pernas(19 + dy); sy = 14 + dy + baixa; }
