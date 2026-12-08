@@ -1,0 +1,325 @@
+{
+ "titulo": "Teste: melhorias do episódio longo do Davi",
+ "resolucao": [
+  320,
+  180
+ ],
+ "cenas": [
+  {
+   "cenario": "floresta-isekai",
+   "duracao": 2,
+   "foto": [
+    1
+   ],
+   "camera": {
+    "x": 0,
+    "z": 2.2,
+    "y": 2.6
+   },
+   "legenda": "1. ANTES: floresta e personagens do ep. 1",
+   "elementos": [
+    {
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": -1.0,
+     "z": 4.2
+    },
+    {
+     "id": "pipo",
+     "personagem": "cogumelo-roxo",
+     "x": 0.8,
+     "z": 4.6
+    },
+    {
+     "id": "lili",
+     "personagem": "cogumelo-verde",
+     "x": -2.8,
+     "z": 4.4
+    },
+    {
+     "id": "brutos",
+     "personagem": "heroi-grandao",
+     "x": 4.0,
+     "z": 3.8
+    },
+    {
+     "id": "tina",
+     "personagem": "heroi-aventureira",
+     "x": 5.6,
+     "z": 4.4
+    },
+    {
+     "id": "denis",
+     "personagem": "heroi-aventureiro",
+     "x": 2.4,
+     "z": 3.2
+    },
+    {
+     "id": "beto",
+     "personagem": "campones",
+     "x": -4.8,
+     "z": 3.4
+    }
+   ]
+  },
+  {
+   "cenario": "floresta-isekai-viva",
+   "duracao": 2,
+   "foto": [
+    1
+   ],
+   "camera": {
+    "x": 0,
+    "z": 2.2,
+    "y": 2.6
+   },
+   "legenda": "2. DEPOIS: floresta viva + personagens novos",
+   "elementos": [
+    {
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": -1.0,
+     "z": 4.2
+    },
+    {
+     "id": "pipo",
+     "personagem": "cogumelo-pipo",
+     "x": 0.8,
+     "z": 4.6
+    },
+    {
+     "id": "lili",
+     "personagem": "cogumelo-lili",
+     "x": -2.8,
+     "z": 4.4
+    },
+    {
+     "id": "brutos",
+     "personagem": "heroi-brutos",
+     "x": 4.0,
+     "z": 3.8
+    },
+    {
+     "id": "tina",
+     "personagem": "heroi-tina",
+     "x": 5.6,
+     "z": 4.4
+    },
+    {
+     "id": "denis",
+     "personagem": "heroi-denis",
+     "x": 2.4,
+     "z": 3.2
+    },
+    {
+     "id": "beto",
+     "personagem": "beto",
+     "x": -4.8,
+     "z": 3.4
+    },
+    {
+     "id": "rede",
+     "sprite": "rede-beto",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "beto",
+      "dx": 0.55,
+      "dy": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "cenario": "floresta-isekai-viva",
+   "duracao": 2,
+   "foto": [
+    1
+   ],
+   "camera": {
+    "x": -1,
+    "z": 2.2,
+    "y": 1.2,
+    "zoom": 2
+   },
+   "legenda": "3. DEPOIS (zoom 2): rostos de Pipo, Lili e Davi",
+   "elementos": [
+    {
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": -1.0,
+     "z": 4.2
+    },
+    {
+     "id": "pipo",
+     "personagem": "cogumelo-pipo",
+     "x": 0.8,
+     "z": 4.6
+    },
+    {
+     "id": "lili",
+     "personagem": "cogumelo-lili",
+     "x": -2.8,
+     "z": 4.4
+    },
+    {
+     "id": "brutos",
+     "personagem": "heroi-brutos",
+     "x": 4.0,
+     "z": 3.8
+    },
+    {
+     "id": "tina",
+     "personagem": "heroi-tina",
+     "x": 5.6,
+     "z": 4.4
+    },
+    {
+     "id": "denis",
+     "personagem": "heroi-denis",
+     "x": 2.4,
+     "z": 3.2
+    },
+    {
+     "id": "beto",
+     "personagem": "beto",
+     "x": -4.8,
+     "z": 3.4
+    },
+    {
+     "id": "rede",
+     "sprite": "rede-beto",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "beto",
+      "dx": 0.55,
+      "dy": 0.9
+     }
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "expressao",
+     "alvo": "lili",
+     "rosto": "bravo",
+     "inicio": 0,
+     "duracao": 2
+    },
+    {
+     "tipo": "expressao",
+     "alvo": "davi",
+     "rosto": "feliz",
+     "inicio": 0,
+     "duracao": 2
+    }
+   ]
+  },
+  {
+   "cenario": "taverna-diorama",
+   "duracao": 2,
+   "foto": [
+    1
+   ],
+   "camera": {
+    "x": 0,
+    "y": 3
+   },
+   "legenda": "4. ANTES: taverna",
+   "elementos": [
+    {
+     "id": "denis",
+     "personagem": "heroi-aventureiro",
+     "x": -2.8,
+     "z": 1.6
+    },
+    {
+     "id": "beto",
+     "personagem": "campones",
+     "x": 1.4,
+     "z": 1.4
+    }
+   ]
+  },
+  {
+   "cenario": "taverna-guilda",
+   "duracao": 2,
+   "foto": [
+    1
+   ],
+   "camera": {
+    "x": 0,
+    "y": 3
+   },
+   "legenda": "5. DEPOIS: taverna da guilda com o encapuzado",
+   "elementos": [
+    {
+     "id": "enc",
+     "personagem": "encapuzado",
+     "x": -0.6,
+     "z": 2.6,
+     "pose": "falando"
+    },
+    {
+     "id": "brutos",
+     "personagem": "heroi-brutos",
+     "x": 4.6,
+     "z": 0.4
+    },
+    {
+     "id": "tina",
+     "personagem": "heroi-tina",
+     "x": 3.8,
+     "z": 1.6
+    },
+    {
+     "id": "denis",
+     "personagem": "heroi-denis",
+     "x": -2.8,
+     "z": 1.6
+    },
+    {
+     "id": "beto",
+     "personagem": "beto",
+     "x": 2.2,
+     "z": -0.4
+    },
+    {
+     "id": "rede",
+     "sprite": "rede-beto",
+     "x": 0,
+     "z": 0,
+     "pose": "parado",
+     "sobre": {
+      "id": "beto",
+      "dx": 0.55,
+      "dy": 0.9
+     }
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "trocar",
+     "alvo": "quadro",
+     "estado": "dobro",
+     "inicio": 0,
+     "som": null
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "pergaminho",
+     "estado": "aceso",
+     "inicio": 0,
+     "som": null
+    },
+    {
+     "tipo": "expressao",
+     "alvo": "beto",
+     "rosto": "pensativo",
+     "inicio": 0,
+     "duracao": 2
+    }
+   ]
+  }
+ ]
+}

@@ -11,7 +11,7 @@ Gerado por `npm run catalogo` (não edite à mão). ✅ = aprovado · 🧪 = pro
 
 Prioridade quando o nome se repete: projeto > biblioteca > protótipos.
 
-## Sprites (323)
+## Sprites (332)
 
 Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 
@@ -437,6 +437,15 @@ Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 | `cogumelo-lili` | 🧪 protótipo | parado, tremendo, abaixado, abaixado-tremendo, dormindo, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 24×24 |
 | `pergaminho-monstro` | 🧪 protótipo | parado, aceso | 44×46 |
 | `quadro-missoes` | 🧪 protótipo | parado, dobro | 48×44 |
+| `heroi-brutos` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
+| `heroi-tina` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
+| `heroi-denis` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
+| `flores-floresta` | 🧪 protótipo | parado, brancas | 22×12 |
+| `samambaia` | 🧪 protótipo | parado | 26×16 |
+| `toco-musgo` | 🧪 protótipo | parado | 24×20 |
+| `tronco-caido` | 🧪 protótipo | parado | 50×16 |
+| `pedra-musgo` | 🧪 protótipo | parado | 24×14 |
+| `raio-luz` | 🧪 protótipo | parado | 40×96 |
 
 ## Personagens
 
@@ -518,6 +527,13 @@ Uso: `{ "id": "x", "personagem": "nome" }`
 | `heroi-aventureiro-dormindo` | 🧪 protótipo | `heroi-aventureiro-dormindo` |  |
 | `heroi-aventureira-dormindo` | 🧪 protótipo | `heroi-aventureira-dormindo` |  |
 | `heroi-grandao-dormindo` | 🧪 protótipo | `heroi-grandao-dormindo` |  |
+| `encapuzado` | 🧪 protótipo | `encapuzado` | 0.7 |
+| `beto` | 🧪 protótipo | `beto` | 1.25 |
+| `cogumelo-pipo` | 🧪 protótipo | `cogumelo-pipo` | 1.7 |
+| `cogumelo-lili` | 🧪 protótipo | `cogumelo-lili` | 1.65 |
+| `heroi-brutos` | 🧪 protótipo | `heroi-brutos` | 0.8 |
+| `heroi-tina` | 🧪 protótipo | `heroi-tina` | 1.15 |
+| `heroi-denis` | 🧪 protótipo | `heroi-denis` | 1 |
 | `protagonista` | ✅ | `heroi` | 1 |
 | `companheira` | ✅ | `amiga` | 1.3 |
 | `anciao` | ✅ | `velho` | 0.8 |
@@ -614,6 +630,8 @@ Uso: `{ "cenario": "nome" }`
 | `consultorio-diorama` | 🧪 protótipo | diorama (cômodo consultorio) | 0 |
 | `biblioteca-diorama` | 🧪 protótipo | diorama (cômodo biblioteca) | 0 |
 | `floresta-isekai` | 🧪 protótipo | diorama | 77 |
+| `floresta-isekai-viva` | 🧪 protótipo | diorama | 92 |
+| `taverna-guilda` | 🧪 protótipo | diorama (cômodo taverna) | 4 |
 | `mapa-vila` | 🧪 protótipo | diorama | 43 |
 | `acampamento` | ✅ | lateral (floresta-noite) | 4 |
 | `vila` | ✅ | lateral (floresta-dia) | 4 |

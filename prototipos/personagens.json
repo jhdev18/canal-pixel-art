@@ -91,5 +91,12 @@
   "heroi-grandao": { "sprite": "heroi-grandao", "voz": 0.8 },
   "heroi-aventureiro-dormindo": { "sprite": "heroi-aventureiro-dormindo" },
   "heroi-aventureira-dormindo": { "sprite": "heroi-aventureira-dormindo" },
-  "heroi-grandao-dormindo": { "sprite": "heroi-grandao-dormindo" }
+  "heroi-grandao-dormindo": { "sprite": "heroi-grandao-dormindo" },
+  "encapuzado": { "sprite": "encapuzado", "voz": 0.7 },
+  "beto": { "sprite": "beto", "voz": 1.25 },
+  "cogumelo-pipo": { "sprite": "cogumelo-pipo", "voz": 1.7 },
+  "cogumelo-lili": { "sprite": "cogumelo-lili", "voz": 1.65 },
+  "heroi-brutos": { "sprite": "heroi-brutos", "voz": 0.8 },
+  "heroi-tina": { "sprite": "heroi-tina", "voz": 1.15 },
+  "heroi-denis": { "sprite": "heroi-denis", "voz": 1.0 }
 }

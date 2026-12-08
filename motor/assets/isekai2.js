@@ -55,12 +55,15 @@ function encapuzado({ pose = 'parado', dy = 0, boca = false, olhos = false, cham
   p.elipse(cx, y(14), 8, 9, (xx, yy, ex, ey) => Pix.tom(MANTO, 0.85 - ex * 0.35 - ey * 0.3, xx, yy));
   for (let k = 0; k < 8; k++) { const w = Math.max(0, Math.round(3.5 - k * 0.45)), dx = -Math.round(k * 0.55); for (let x = -w; x <= w; x++) p.set(cx + x + dx, y(6 - k), MANTO[k < 3 ? 2 : 1]); }
   // abertura do capuz: escuridão funda; só o queixo enrugado aparece embaixo
-  p.elipse(cx, y(16), 5, 6, (xx, yy, ex, ey) => (ey > 0.55 ? null : '#07070a'));
-  p.elipse(cx, y(20), 3.4, 2.2, (xx, yy, ex, ey) => Pix.tom(PELE, 0.7 - ey * 0.5 - ex * 0.2, xx, yy));
-  p.set(cx - 2, y(20), PELE[0]); p.set(cx + 2, y(21), PELE[0]); p.set(cx - 1, y(22), PELE[0]);   // rugas
-  for (let x = -2; x <= 1; x++) p.set(cx + x, y(19), '#2a2018');                         // boca: risco fino
-  if (boca) { p.set(cx - 1, y(20), '#140c0a'); p.set(cx, y(20), '#140c0a'); }
-  for (let x = -5; x <= 5; x++) if (p.opaco(cx + x, y(18)) && Math.abs(x) <= 3) p.set(cx + x, y(18), '#07070a');   // sombra do capuz no lábio
+  p.elipse(cx, y(15), 5, 5.5, (xx, yy, ex, ey) => (ey > 0.35 ? null : '#07070a'));
+  // metade de baixo do rosto: pele velha e chupada, nariz comprido, boca fina e rugas (queixo pontudo)
+  p.elipse(cx, y(18.5), 4.2, 3.6, (xx, yy, ex, ey) => (ey < -0.5 ? null : Pix.tom(PELE, 0.75 - ey * 0.45 - ex * 0.25, xx, yy)));
+  p.ret(cx - 1, y(21), 2, 2, PELE[1]); p.set(cx, y(23), PELE[0]);                     // queixo pontudo
+  p.ret(cx - 1, y(15), 2, 2, PELE[0]); p.set(cx - 1, y(17), PELE[1]);                 // ponta do nariz saindo da sombra
+  for (const [x, yy] of [[-3, 17], [-3, 18], [3, 17], [3, 18], [-2, 21], [2, 21]]) p.set(cx + x, y(yy), PELE[0]);   // rugas
+  for (let x = -2; x <= 1; x++) p.set(cx + x, y(19), '#3a2018');                     // boca: risco fino
+  if (boca) { p.set(cx - 1, y(20), '#140c0a'); p.set(cx, y(20), '#140c0a'); p.set(cx - 2, y(19), '#140c0a'); p.set(cx + 1, y(19), '#140c0a'); }
+  for (let x = -4; x <= 4; x++) if (p.opaco(cx + x, y(16))) p.set(cx + x, y(16), x === -1 || x === 0 ? PELE[0] : '#07070a');   // borda da sombra do capuz
   if (olhos) for (const ox of [-3, 2]) { brilha(cx + ox, y(14), VERDE[1]); brilha(cx + ox + 1, y(14), VERDE[1]); brilha(cx + ox + (ox < 0 ? 1 : 0), y(13), VERDE[0]); }
   p.contorno('#0a0a0e');
   return [p, b];
@@ -225,8 +228,7 @@ function quadroMissoes(dobro = false) {
   const esc = (t, x, y, cor) => desenharTexto({ fillStyle: cor, fillRect(px, py, w, h) { p.ret(Math.round(px), Math.round(py), w, h, this.fillStyle); } }, t, x, y, cor);
   esc('XP', 20, 22, '#3a2a1a');
   if (dobro) {   // carimbo vermelho torto
-    for (let k = 0; k < 15; k++) for (const d of [0, 1]) p.set(15 + k, 30 - k + d, k % 5 === 0 ? '#e85a4a' : undefined);
-    p.ret(26, 18, 14, 10, '#c82a2a'); p.ret(27, 19, 12, 8, '#e8483a'); esc('X2', 28, 20, '#fff4e0');
+    p.ret(27, 3, 15, 10, '#8a1a1a'); p.ret(28, 4, 13, 8, '#e8483a'); esc('X2', 29, 5, '#fff4e0');
   }
   return p.contorno('#2a1a10');
 }
@@ -247,4 +249,102 @@ registrarSprites({
   'cogumelo-lili': 'Lili, amiga mandona do Davi (verde, brotinho no chapéu); mesmos estados do Pipo',
   'pergaminho-monstro': 'pergaminho num cavalete com a história da guilda: cogumelo gigante pisando na vila; parado, aceso (olhos vermelhos piscando)',
   'quadro-missoes': 'quadro de missões da guilda com o cartaz da caça aos cogumelos; parado, dobro (carimbo vermelho X2)',
+} });
+
+// ---------------------------------------------------------------- HERÓIS COM NOME (episódio longo; os heroi-* do ep. 1 ficam iguais)
+// Cada um com um detalhe que se reconhece de longe: Brutos = armadura de ferro com ombreiras e capa amarela; Tina = capa azul
+// comprida e a bolsinha de moedas no quadril (conta XP e ouro); Dênis = líder: faixa de couro no peito e o broche dourado da guilda.
+const HEROIS_NOMES = {
+  'heroi-brutos': { cores: { pele: '#b07a54', cabelo: '#2a1e1a', bigode: '#2a1e1a', tronco: '#9aa2b0', calca: '#4a4a56', sapato: '#2a2420', capa: '#e8b030', cinto: '#5a3a22' },
+    cabelo: 'careca', bigode: true, capa: true, cinto: true, corpo: 'largo', baixo: 'calca', sobrancelhaBrava: true },
+  'heroi-tina': { cores: { pele: '#d89a70', cabelo: '#1e1a24', tronco: '#6a4a34', calca: '#4a3a2a', sapato: '#3a2418', capa: '#2a5ad8', cinto: '#2a1e14' },
+    cabelo: 'rabo', capa: true, cinto: true, baixo: 'calca', sardas: true },
+  'heroi-denis': { cores: { pele: '#f0c4a0', cabelo: '#c8562a', tronco: '#7a4a2a', calca: '#3a3a4a', sapato: '#4a3424', capa: '#a82a3a', cinto: '#3a2216', faixa: '#5a3a22', emblema: '#f0c840' },
+    cabelo: 'bagunçado', capa: true, cinto: true, faixa: true, emblema: true, baixo: 'calca', sobrancelhaBrava: true },
+};
+// acha a roupa do tronco pela cor (tons perto da cor base) e devolve a caixa dela
+function caixaCor(q, alvo, tol = 46) {
+  const [R, G, B] = [1, 3, 5].map((i) => parseInt(alvo.slice(i, i + 2), 16));
+  let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for (let yy = 0; yy < q.h; yy++) for (let x = 0; x < q.w; x++) { const i = (yy * q.w + x) * 4; if (!q.d[i + 3]) continue;
+    if (Math.abs(q.d[i] - R) + Math.abs(q.d[i + 1] - G) + Math.abs(q.d[i + 2] - B) < tol) { x0 = Math.min(x0, x); y0 = Math.min(y0, yy); x1 = Math.max(x1, x); y1 = Math.max(y1, yy); } }
+  return x1 < 0 ? null : { x0, y0, x1, y1 };
+}
+function enfeitar(nome, q) {
+  const c = HEROIS_NOMES[nome].cores, t = caixaCor(q, c.tronco);
+  if (!t || t.y1 - t.y0 < 4) return q;
+  if (nome === 'heroi-brutos') {   // ombreiras de ferro (passam 1 px para fora dos ombros) e rebites no peito
+    for (const [x, d] of [[t.x0 - 1, 1], [t.x1 - 2, -1]]) { q.ret(x, t.y0, 4, 3, '#6a707c'); q.ret(x, t.y0, 4, 1, '#d8dce6'); q.set(x + (d > 0 ? 1 : 2), t.y0 + 1, '#c8ccd8'); }
+    const mx = (t.x0 + t.x1) >> 1; q.set(mx - 2, t.y0 + 4, '#e8ecf4'); q.set(mx + 2, t.y0 + 4, '#e8ecf4'); q.ret(mx - 3, t.y0 + 6, 7, 1, '#6a707c');
+  } else if (nome === 'heroi-tina') {   // bolsinha de moedas no quadril, com uma moeda aparecendo
+    const bx = t.x1 - 2, by = t.y1 - 2; q.ret(bx, by, 4, 4, '#8a5a2a'); q.ret(bx, by, 4, 1, '#c8904a'); q.set(bx + 1, by - 1, '#f0d040'); q.set(bx + 2, by - 1, '#f8e880'); q.set(bx + 1, by + 2, '#f0d040');
+  }
+  return q;
+}
+function spriteHeroiNome(nome) { const s = pessoa(HEROIS_NOMES[nome]); s.quadros = s.quadros.map((q) => (q && q.d ? enfeitar(nome, q) : q)); return s; }
+
+// ---------------------------------------------------------------- FLORESTA MAIS VIVA (objetos de chão para a floresta-isekai)
+// flores (tufo de capim com flores), samambaia, toco com musgo, tronco caído, pedra com musgo e o raio de sol (feixe de luz
+// meio transparente que desce entre as árvores). Diorama: x/z = onde o objeto encosta no chão.
+const FOLHA = ['#2e6a2a', '#4a8a34', '#6aac44', '#8ccc5a'];
+function flores(cores = ['#f8e060', '#f8f4f0', '#e87aa8']) {
+  const p = new Pix(22, 12);
+  for (let k = 0; k < 9; k++) { const x = 2 + k * 2 + (k % 2), h = 3 + ((k * 5) % 4); for (let j = 0; j < h; j++) p.set(x + (j > 2 ? (k % 2 ? 1 : -1) : 0), 11 - j, FOLHA[(k + j) % 3]); }
+  for (const [x, y, c] of [[4, 4, 0], [9, 2, 1], [14, 5, 2], [18, 3, 0], [11, 6, 2]]) { const cor = cores[c]; p.set(x, y, cor); p.set(x - 1, y + 1, cor); p.set(x + 1, y + 1, cor); p.set(x, y + 2, cor); p.set(x, y + 1, '#f0a020'); }
+  return p.contorno('#1e3a18');
+}
+function samambaia() {
+  const p = new Pix(26, 16);
+  for (const [ang, comp] of [[-2.6, 11], [-2.0, 12], [-1.57, 10], [-1.1, 12], [-0.5, 11]]) for (let k = 0; k < comp; k++) {
+    const curva = k * 0.06 * (ang < -1.57 ? -1 : 1), x = 13 + Math.cos(ang + curva) * k, y = 15 + Math.sin(ang + curva) * k * 0.9;
+    p.set(x, y, FOLHA[1]); if (k > 2 && k % 2 === 0) { p.set(x - 1, y - 1, FOLHA[2]); p.set(x + 1, y - 1, FOLHA[3]); }
+  }
+  return p.contorno('#1e3a18');
+}
+function toco() {
+  const p = new Pix(24, 20), M = ['#5a3a22', '#7a5434', '#9a6e44'];
+  for (let y = 7; y < 19; y++) for (let x = 4; x < 20; x++) { const borda = (y > 15 && (x < 5 || x > 18)); p.set(x, y, Pix.tom(M, 0.7 - (x - 4) / 22 - (borda ? 0.2 : 0), x, y)); }
+  p.ret(2, 17, 3, 2, M[1]); p.ret(19, 17, 3, 2, M[0]);                                          // raízes
+  p.elipse(12, 7, 8, 3, (x, y, ex, ey) => (ex * ex + ey * ey > 0.75 ? '#c8a070' : ((Math.round(Math.hypot(ex * 8, ey * 3)) % 2) ? '#b08858' : '#d8b484')));   // anéis
+  for (const [x, y] of [[5, 6], [6, 5], [7, 5], [16, 5], [17, 6], [18, 7], [4, 9], [19, 10]]) p.set(x, y, FOLHA[2]);      // musgo
+  p.set(15, 12, '#e8483a'); p.set(16, 12, '#e8483a'); p.set(15, 13, '#f6ead0');                  // cogumelinho no tronco
+  return p.contorno('#2a1a10');
+}
+function troncoCaido() {
+  const p = new Pix(50, 16), M = ['#4a3020', '#6a4a2e', '#8a6440'];
+  for (let y = 4; y < 14; y++) for (let x = 5; x < 46; x++) p.set(x, y, Pix.tom(M, 0.75 - (y - 4) * 0.06 + ((x * 3) % 7 === 0 ? -0.2 : 0), x, y));
+  p.elipse(5, 9, 3, 5, (x, y, ex, ey) => ((Math.round(Math.hypot(ex * 3, ey * 5)) % 2) ? '#b08858' : '#d8b484'));
+  for (let x = 8; x < 44; x++) if ((x * 7) % 5 < 3) { p.set(x, 4, FOLHA[2]); if (x % 3 === 0) p.set(x, 3, FOLHA[3]); }   // musgo em cima
+  p.set(30, 3, '#f8e060'); p.set(36, 2, '#f8f4f0');
+  return p.contorno('#2a1a10');
+}
+function pedraMusgo() {
+  const p = new Pix(24, 14), PE = ['#5a6068', '#7a8088', '#9aa0a8'];
+  p.elipse(12, 9, 10, 5.5, (x, y, ex, ey) => (y > 13 ? null : Pix.tom(PE, 0.8 - ey * 0.4 - ex * 0.3, x, y)));
+  for (let x = 4; x < 18; x++) if ((x * 5) % 4 < 3) p.set(x, Math.round(9 - Math.sqrt(Math.max(0, 1 - ((x - 12) / 10) ** 2)) * 5.5) + 1, FOLHA[2]);
+  return p.contorno('#2a2a30');
+}
+function raioLuz() {   // feixe de sol inclinado: pontilhado claro (transparência no estilo pixel), mais ralo perto do chão
+  const W = 40, H = 96, p = new Pix(W, H);
+  for (let y = 0; y < H; y++) { const x0 = Math.round(26 - y * 0.2), w = 7 + Math.round(y * 0.06), dens = y > H - 30 ? 4 : 2;
+    for (let x = 0; x < w; x++) if ((x + y * (dens === 2 ? 1 : 3)) % dens === 0) p.set(x0 + x, y, x === 0 || x === w - 1 ? '#fffbe0' : '#fff2a8'); }
+  for (const [x, y] of [[22, 30], [18, 52], [16, 70], [24, 44]]) p.set(x, y, '#ffffff');   // poeirinha brilhando
+  return p;
+}
+
+registrarSprites({
+  ...Object.fromEntries(Object.keys(HEROIS_NOMES).map((k) => [k, () => spriteHeroiNome(k)])),
+  'flores-floresta': () => ({ quadros: [flores(), flores(['#f8f4f0', '#f8f4f0', '#9ad8ff'])], anims: { parado: { q: [0] }, brancas: { q: [1] } }, sombra: false }),
+  samambaia: () => ({ quadros: [samambaia()], anims: { parado: { q: [0] } }, sombra: false }),
+  'toco-musgo': () => ({ quadros: [toco()], anims: { parado: { q: [0] } }, sombra: true }),
+  'tronco-caido': () => ({ quadros: [troncoCaido()], anims: { parado: { q: [0] } }, sombra: true }),
+  'pedra-musgo': () => ({ quadros: [pedraMusgo()], anims: { parado: { q: [0] } }, sombra: true }),
+  'raio-luz': () => ({ quadros: [raioLuz()], anims: { parado: { q: [0] } }, sombra: false }),
+}, { grupo: 'Isekai (o cogumelo Davi)', status: 'protótipo', descricoes: {
+  'heroi-brutos': 'Brutos, o grandão da guilda: armadura de ferro com ombreiras, capa amarela, careca de bigode',
+  'heroi-tina': 'Tina, heroína rápida: capa azul comprida e bolsinha de moedas no quadril',
+  'heroi-denis': 'Dênis, líder do grupo: faixa de couro no peito e broche dourado da guilda',
+  'flores-floresta': 'tufo de capim com flores (floresta); estados parado (amarela/branca/rosa) e brancas',
+  samambaia: 'samambaia (floresta)', 'toco-musgo': 'toco de árvore com musgo e um cogumelinho', 'tronco-caido': 'tronco caído com musgo',
+  'pedra-musgo': 'pedra com musgo', 'raio-luz': 'feixe de sol meio transparente descendo entre as árvores (floresta)',
 } });
