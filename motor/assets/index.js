@@ -20,6 +20,7 @@
 //   medieval.js               PROTÓTIPO: medieval (pessoas, objetos, salão do trono, taverna)
 //   cidade.js                 PROTÓTIPO: melhorias da cidade (vida na rua, parquinho, ônibus, telas, interiores novos)
 //   isekai.js                 PROTÓTIPO: série isekai do cogumelo Tico (tico, cogumelos, goblin, heróis, espada, chapéu)
+//   isekai2.js                PROTÓTIPO: isekai leva 2 (encapuzado, Beto e a rede, Pipo, Lili, pergaminho, quadro de missões)
 //   animatronicos.js          PROTÓTIPO: animatrônicos de terror (Pãozito, Sapo Bandinha, Mimosa, bailarina)
 import './rpg.js';
 import './personagens-detalhados.js';
@@ -40,3 +41,4 @@ import './bloco.js';
 import './medieval.js';
 import './cidade.js';
 import './isekai.js';
+import './isekai2.js';

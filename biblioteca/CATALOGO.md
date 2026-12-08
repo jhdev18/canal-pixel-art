@@ -11,7 +11,7 @@ Gerado por `npm run catalogo` (não edite à mão). ✅ = aprovado · 🧪 = pro
 
 Prioridade quando o nome se repete: projeto > biblioteca > protótipos.
 
-## Sprites (316)
+## Sprites (323)
 
 Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 
@@ -430,6 +430,13 @@ Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 | `espada-heroi` | 🧪 protótipo | parado, golpe-dir, golpe-esq | 40×20 |
 | `rede-heroi` | 🧪 protótipo | parado, vazia, comum, roxo, verde | 22×24 |
 | `chapeu-davi` | 🧪 protótipo | parado, grande | 32×16 |
+| `encapuzado` | 🧪 protótipo | parado, falando, apontar, olhos, extrair | 30×52 |
+| `beto` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
+| `rede-beto` | 🧪 protótipo | parado, ombro, chapeu | 26×38 |
+| `cogumelo-pipo` | 🧪 protótipo | parado, tremendo, abaixado, abaixado-tremendo, dormindo, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 24×24 |
+| `cogumelo-lili` | 🧪 protótipo | parado, tremendo, abaixado, abaixado-tremendo, dormindo, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 24×24 |
+| `pergaminho-monstro` | 🧪 protótipo | parado, aceso | 44×46 |
+| `quadro-missoes` | 🧪 protótipo | parado, dobro | 48×44 |
 
 ## Personagens
 

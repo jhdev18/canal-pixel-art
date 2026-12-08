@@ -1,0 +1,250 @@
+// PROTÓTIPOS (aguardando aprovação) — série ISEKAI do Davi, leva 2 (episódio longo, pedido do usuário em 08/12/2026):
+//   encapuzado (os encapuzados da guilda: manto cinza, capuz fundo, só o queixo enrugado aparece, amuleto de chama verde),
+//   beto (o novato que quer ser herói: túnica remendada) + rede-beto (puçá de cabo de madeira com um buraco no meio),
+//   cogumelo-pipo (roxo, medroso) e cogumelo-lili (verde, mandona) — amigos do Davi, com rosto e expressões, menores que ele,
+//   pergaminho-monstro (a "história" que a guilda ensina: o cogumelo gigante devorando a vila) e quadro-missoes (quadro da guilda).
+//   Estilo próprio (nada copiado de jogos): contorno escuro, poucas cores, rosto expressivo.
+import { Pix } from '../pixel.js';
+import { registrarSprites } from '../sprites.js';
+import { adicionarExpressoes } from '../expressoes.js';
+import { pessoaComSentado as pessoa } from './moradores.js';
+import { desenharTexto } from '../fonte.js';
+
+const K = '#2a1a1a';
+const VERDE = ['#c8ffd8', '#7af0a0', '#2ec870'];
+const CAULE = { luz: '#fff8e8', base: '#f6ead0', sombra: '#d8c4a0' };
+
+// ---------------------------------------------------------------- ENCAPUZADO (30x52)
+// Manto cinza-chumbo até o chão, capuz fundo e pontudo caído para trás, o rosto todo na sombra: só o queixo velho e enrugado
+// aparece (eles vivem de essência roubada há mil anos). Amuleto redondo com uma chama verde no peito (camada que brilha) —
+// a marca da organização, igual às almas do goblin. Mãos ossudas e pálidas.
+// pose: 'parado' | 'fala' (mão erguida, dedo para cima) | 'aponta' (braço estendido para a direita) | 'extrai' (as duas mãos para a frente)
+const MANTO = ['#24242c', '#363642', '#4a4a58', '#5e5e6e'], PELE = ['#9a8a74', '#c0ae92', '#dccab0'];
+function encapuzado({ pose = 'parado', dy = 0, boca = false, olhos = false, chama = 0, barra = 0 } = {}) {
+  const W = 30, H = 52, p = new Pix(W, H), b = new Pix(W, H), cx = 14, y = (v) => v + dy;
+  const brilha = (x, yy, c) => { p.set(x, yy, c); b.set(x, yy, c); };
+  // manto: trapézio do ombro (y 22) ao chão (y 50), barra rasgada que balança andando
+  for (let j = 22; j <= 50; j++) {
+    const w = 6 + Math.round((j - 22) * 0.24);
+    for (let x = -w; x <= w; x++) {
+      if (j >= 48 && ((x + 30 + barra) % 4 === 0 || (j === 50 && (x + 30 + barra) % 4 === 1))) continue;   // barra rasgada
+      p.set(cx + x, y(j), Pix.tom(MANTO, 0.62 - (x / w) * 0.4 - (j - 22) * 0.008, cx + x, j));
+    }
+  }
+  for (let j = 30; j < 50; j++) p.set(cx - 1, y(j), MANTO[0]);                         // dobra do meio
+  for (let x = -7; x <= 7; x++) p.set(cx + x, y(33), x % 3 === 0 ? '#6a5a3a' : '#4a3e2a');   // cinto de corda
+  p.set(cx - 3, y(34), '#4a3e2a'); p.set(cx - 3, y(35), '#4a3e2a'); p.set(cx - 2, y(36), '#6a5a3a');
+  // mangas e mãos
+  const mao = (x, yy) => { p.ret(x, yy, 2, 2, PELE[1]); p.set(x, yy, PELE[2]); p.set(x + 1, yy + 1, PELE[0]); };
+  const manga = (pts) => pts.forEach(([x, yy, w, h]) => p.ret(cx + x, y(yy), w, h, MANTO[2]));
+  manga([[-9, 23, 3, 9], [-10, 30, 4, 3]]); mao(cx - 9, y(33));                         // braço esquerdo, caído
+  if (pose === 'fala') {                                                                // braço direito erguido, dedo para cima
+    manga([[7, 17, 3, 8], [8, 14, 3, 4]]); p.ret(cx + 8, y(11), 2, 3, PELE[1]); p.set(cx + 9, y(9), PELE[2]); p.set(cx + 9, y(10), PELE[1]);
+  } else if (pose === 'aponta') {                                                       // braço estendido para a direita
+    manga([[7, 22, 4, 4], [10, 21, 4, 4]]); p.ret(cx + 14, y(22), 2, 2, PELE[1]); p.ret(cx + 16, y(22), 2, 1, PELE[2]);
+  } else if (pose === 'extrai') {                                                       // as duas mãos para a frente, dedos abertos
+    manga([[7, 23, 3, 6], [9, 27, 3, 3]]); mao(cx + 10, y(29)); p.set(cx + 12, y(29), PELE[1]); p.set(cx + 12, y(30), PELE[0]);
+  } else { manga([[7, 23, 3, 9], [7, 30, 4, 3]]); mao(cx + 8, y(33)); }
+  // amuleto: cordão em V e medalhão com a chama verde
+  for (let k = 0; k < 5; k++) { p.set(cx - 5 + k, y(23 + k), '#8a7a4a'); p.set(cx + 4 - k, y(23 + k), '#8a7a4a'); }
+  p.circulo(cx - 0.5 + 0.5, y(29.5), 2.6, (xx, yy, ex, ey) => (ex * ex + ey * ey > 0.45 ? '#a8925a' : '#14181a'));
+  const fl = [[0, 0], [-1, 0], [0, -1], [0, -2 - chama], [-1, -1]];
+  fl.forEach(([x, yy], i) => brilha(cx + x, y(30 + yy), i === 0 ? VERDE[0] : VERDE[1]));
+  // capuz: caimento largo sobre os ombros + cabeça + ponta caída para trás
+  p.elipse(cx, y(22), 10, 4.5, (xx, yy, ex) => (yy < y(22) - 1 ? Pix.tom(MANTO, 0.75 - ex * 0.35, xx, yy) : Pix.tom(MANTO, 0.6 - ex * 0.4, xx, yy)));
+  p.elipse(cx, y(14), 8, 9, (xx, yy, ex, ey) => Pix.tom(MANTO, 0.85 - ex * 0.35 - ey * 0.3, xx, yy));
+  for (let k = 0; k < 8; k++) { const w = Math.max(0, Math.round(3.5 - k * 0.45)), dx = -Math.round(k * 0.55); for (let x = -w; x <= w; x++) p.set(cx + x + dx, y(6 - k), MANTO[k < 3 ? 2 : 1]); }
+  // abertura do capuz: escuridão funda; só o queixo enrugado aparece embaixo
+  p.elipse(cx, y(16), 5, 6, (xx, yy, ex, ey) => (ey > 0.55 ? null : '#07070a'));
+  p.elipse(cx, y(20), 3.4, 2.2, (xx, yy, ex, ey) => Pix.tom(PELE, 0.7 - ey * 0.5 - ex * 0.2, xx, yy));
+  p.set(cx - 2, y(20), PELE[0]); p.set(cx + 2, y(21), PELE[0]); p.set(cx - 1, y(22), PELE[0]);   // rugas
+  for (let x = -2; x <= 1; x++) p.set(cx + x, y(19), '#2a2018');                         // boca: risco fino
+  if (boca) { p.set(cx - 1, y(20), '#140c0a'); p.set(cx, y(20), '#140c0a'); }
+  for (let x = -5; x <= 5; x++) if (p.opaco(cx + x, y(18)) && Math.abs(x) <= 3) p.set(cx + x, y(18), '#07070a');   // sombra do capuz no lábio
+  if (olhos) for (const ox of [-3, 2]) { brilha(cx + ox, y(14), VERDE[1]); brilha(cx + ox + 1, y(14), VERDE[1]); brilha(cx + ox + (ox < 0 ? 1 : 0), y(13), VERDE[0]); }
+  p.contorno('#0a0a0e');
+  return [p, b];
+}
+function spriteEncapuzado() {
+  const quadros = [], brilho = [], add = (op) => { const [q, l] = encapuzado(op); quadros.push(q); brilho.push(l); return quadros.length - 1; };
+  const p0 = add({}), p1 = add({ dy: 1, chama: 1 });
+  const f0 = add({ pose: 'fala' }), f1 = add({ pose: 'fala', boca: true, chama: 1 });
+  const a0 = add({ pose: 'aponta' }), a1 = add({ pose: 'aponta', boca: true, chama: 1 });
+  const o0 = add({ olhos: true }), o1 = add({ olhos: true, chama: 1, dy: 1 });
+  const e0 = add({ pose: 'extrai', olhos: true, chama: 1 }), e1 = add({ pose: 'extrai', olhos: true, dy: -1 });
+  const w0 = add({ barra: 1 }), w1 = add({ barra: 2, dy: 1, chama: 1 }), w2 = add({ barra: 3 });
+  return { quadros, brilho, sombra: true, personagem: true, anims: {
+    parado: { q: [p0, p0, p1, p1], fps: 3 }, falando: { q: [f0, f1], fps: 5 }, apontar: { q: [a0, a1], fps: 5 },
+    olhos: { q: [o0, o0, o1, o1], fps: 3 }, extrair: { q: [e0, e1], fps: 6 },
+    andando: { q: [w0, w1, w2, w1], fps: 6 }, correndo: { q: [w0, w1, w2, w1], fps: 10 }, pulando: { q: [w1], fps: 1 } } };
+}
+
+// ---------------------------------------------------------------- BETO, o novato (gerador de pessoas + remendos)
+// Túnica verde-oliva gasta, calça marrom, cabelo castanho bagunçado. Os remendos (quadradinhos de outro pano, com pontos
+// de costura) são pintados por cima da roupa em todas as poses, achando o pano pela cor.
+const BETO = { cores: { pele: '#eab890', cabelo: '#7a4a22', tronco: '#7a8a4a', calca: '#6a4e34', sapato: '#4a3020', cinto: '#4a3020' },
+  cabelo: 'bagunçado', mangaCurta: true, cinto: true, baixo: 'calca', corpo: 'crianca' };
+function remendar(q) {
+  const ehTunica = (r, g, bb) => g > r && g > bb + 20 && r > 70;          // tons de verde-oliva da túnica
+  const ehCalca = (r, g, bb) => r > g && g > bb && r - bb > 40 && r < 140 && r > 70 && g < 110;
+  const caixa = (f) => { let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1; for (let yy = 0; yy < q.h; yy++) for (let x = 0; x < q.w; x++) { const i = (yy * q.w + x) * 4; if (q.d[i + 3] && f(q.d[i], q.d[i + 1], q.d[i + 2])) { x0 = Math.min(x0, x); y0 = Math.min(y0, yy); x1 = Math.max(x1, x); y1 = Math.max(y1, yy); } } return x1 < 0 ? null : { x0, y0, x1, y1 }; };
+  const remendo = (f, x, yy, cor, costura) => {
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const k = ((yy + j) * q.w + x + i) * 4; if (q.d[k + 3] && f(q.d[k], q.d[k + 1], q.d[k + 2])) q.set(x + i, yy + j, (i + j) % 2 ? cor : costura === 1 && i === 1 ? '#e8d8b0' : cor); }
+  };
+  const t = caixa(ehTunica); if (t && t.y1 - t.y0 > 4) remendo(ehTunica, t.x0 + 1, t.y0 + 4, '#b8925a', 1);
+  const c = caixa(ehCalca); if (c && c.y1 - c.y0 > 3) remendo(ehCalca, c.x1 - 3, c.y0 + Math.round((c.y1 - c.y0) * 0.45), '#8a9aa8', 1);
+  return q;
+}
+function spriteBeto() { const s = pessoa(BETO); s.quadros = s.quadros.map((q) => (q && q.d ? remendar(q) : q)); return s; }
+
+// a rede do Beto: puçá de cabo de madeira, aro torto e um BURACO no meio (fios soltos). Vai na mão com "sobre"
+// (dx ~0.5, dy ~0.9). Estados: parado (em pé, ao lado), ombro (deitada no ombro), chapeu (com o chapéu do Davi dentro).
+function redeBeto(estado = 'parado') {
+  const W = 26, H = 38, p = new Pix(W, H), M = '#9a6a3a', m = '#6a4424', R = '#d8c8a0', r = '#a8946a';
+  const saco = (cx, cy) => {
+    if (estado === 'chapeu') {   // o chapéu vermelho do Davi aparecendo dentro do saco
+      p.elipse(cx, cy + 3, 6, 4, (x, y, ex, ey) => (y < cy + 1 ? null : Pix.tom(['#a82a2a', '#e8483a', '#ff8a6a'], 0.7 - ey * 0.5, x, y)));
+      p.set(cx - 2, cy + 4, '#fff8ec'); p.set(cx + 2, cy + 5, '#fff8ec');
+    }
+    p.elipse(cx, cy + 2, 7, 7, (x, y) => {
+      const dx = x - cx, dy = y - (cy + 3);
+      if (dx * dx + dy * dy < 7) return dx * dx + dy * dy > 3 && (x + y) % 2 ? '#c8b088' : undefined;   // o buraco, com fio solto
+      return ((x + y) % 3 === 0 || (x - y + 60) % 3 === 0) ? r : undefined;
+    });
+    for (let a = 0; a < 48; a++) { const t = (a / 48) * Math.PI * 2; if (Math.sin(t) < -0.1) p.set(cx + Math.cos(t) * 7, cy + 2 + Math.sin(t) * 2, R); }   // aro (torto)
+    p.set(cx - 7, cy + 2, R); p.set(cx + 7, cy + 3, R); p.set(cx + 6, cy + 4, R);
+  };
+  if (estado === 'ombro') {
+    for (let k = 0; k < 18; k++) { p.set(2 + k, 24 - Math.round(k * 0.55), M); p.set(2 + k, 25 - Math.round(k * 0.55), m); }
+    saco(19, 7);
+  } else { p.ret(12, 14, 2, 23, M); p.ret(13, 14, 1, 23, m); saco(13, 4); }
+  return p.contorno('#3a2a18');
+}
+
+// ---------------------------------------------------------------- PIPO e LILI, os amigos do Davi (24x24, menores que ele)
+// Mesmo desenho dos cogumelos da floresta (chapéu com bolinhas, caule claro), com olhos de verdade, bochechas e expressões.
+// Pipo: roxo, sobrancelhas preocupadas, treme por tudo. Lili: verde, um brotinho de folha no alto do chapéu, cílios e cara de mandona.
+const PAL = { pipo: { luz: '#c8a0e0', base: '#9a6ab8', sombra: '#5a3a7a', bola: '#f0e4f8', bolaSombra: '#d0c0e0' },
+  lili: { luz: '#a8d880', base: '#6aa850', sombra: '#3a6a2a', bola: '#f4fae6', bolaSombra: '#d0e0c0' } };
+function rostoMini(p, cx, cy, e, quem) {   // cy = linha dos olhos; olhos 2x2 em x -3..-2 e 2..3
+  const set = (x, y, c) => p.set(cx + x, cy + y, c);
+  const W = '#ffffff', B = '#5a2020', R = '#f08a8a', L = '#9ad8ff';
+  const olhos = (dx = 0, brilho = true) => { for (const ox of [-3, 2]) { set(ox + dx, 0, K); set(ox + dx + 1, 0, K); set(ox + dx, 1, K); set(ox + dx + 1, 1, K); if (brilho) set(ox + dx, 0, W); } };
+  const fechados = () => { for (const ox of [-3, 2]) { set(ox - 1, 1, K); set(ox, 1, K); set(ox + 1, 1, K); set(ox + 2, 1, K); } };
+  const arcos = () => { for (const ox of [-4, 2]) { set(ox, 1, K); set(ox + 1, 0, K); set(ox + 2, 1, K); } };
+  const boca = (pts) => pts.forEach(([x, y]) => set(x, y, B));
+  const sobr = (pts) => pts.forEach(([x, y]) => set(x, y, K));
+  const cilios = () => { set(-4, -1, K); set(4, -1, K); };
+  let boch = true;
+  switch (e) {
+    case 'feliz': arcos(); boca([[-1, 3], [0, 3], [1, 2], [-2, 2]]); break;
+    case 'rindo': arcos(); boca([[-2, 2], [-1, 2], [0, 2], [1, 2], [-1, 3], [0, 3]]); break;
+    case 'triste': olhos(); sobr([[-4, -2], [-3, -2], [3, -2], [4, -2]]); set(-3, 2, L); boca([[-1, 3], [0, 3], [-2, 4], [1, 4]]); boch = false; break;
+    case 'chorando': fechados(); for (const yy of [2, 3]) { set(-3, yy, L); set(3, yy, L); } boca([[-1, 3], [0, 3], [-1, 4], [0, 4]]); boch = false; break;
+    case 'bravo': olhos(0, false); sobr([[-4, -2], [-3, -1], [4, -2], [3, -1]]); boca([[-1, 3], [0, 3], [-2, 4], [1, 4]]); boch = false; break;
+    case 'surpreso': olhos(); sobr([[-4, -3], [-3, -3], [3, -3], [4, -3]]); boca([[-1, 3], [0, 3], [-1, 4], [0, 4]]); boch = false; break;
+    case 'assustado':
+      for (const ox of [-3, 2]) { set(ox, 0, W); set(ox + 1, 0, W); set(ox, 1, W); set(ox + 1, 1, W); set(ox + (ox < 0 ? 1 : 0), 1, K); }
+      sobr([[-4, -2], [-2, -3], [4, -2], [2, -3]]); boca([[-2, 4], [-1, 3], [0, 4], [1, 3]]); set(-6, 0, L); boch = false; break;
+    case 'envergonhado': arcos(); boca([[-1, 3], [0, 3]]); for (const x of [-5, -4, 4, 5]) { set(x, 2, R); set(x, 3, R); } boch = false; break;
+    case 'pensativo': olhos(1, false); sobr([[3, -2], [4, -2]]); boca([[0, 3], [1, 3]]); break;
+    case 'dormindo': fechados(); boca([[0, 3]]); break;
+    case 'mandona': olhos(); sobr([[-4, -1], [-3, -1], [-2, -1], [2, -1], [3, -1], [4, -1]]); boca([[-1, 3], [0, 3], [1, 3]]); break;   // pálpebra baixa
+    case 'preocupado': olhos(); sobr([[-3, -2], [-2, -3], [3, -2], [2, -3]]); boca([[-1, 3], [0, 3], [1, 4], [-2, 4]]); break;
+    default: olhos(); boca([[-1, 3], [0, 3]]);
+  }
+  if (quem === 'lili' && !['feliz', 'rindo', 'chorando', 'dormindo', 'envergonhado'].includes(e)) cilios();
+  if (boch) for (const x of [-5, 4]) set(x, 2, R);
+}
+function amigo(quem, { perna = 'parado', face = null, dy = 0, dx = 0, abaixado = false } = {}) {
+  const W = 24, H = 24, p = new Pix(W, H), pal = PAL[quem], cx = 12 + dx;
+  const f = face ?? (quem === 'pipo' ? 'preocupado' : 'mandona');
+  const baixa = abaixado ? 3 : 0, sy = 15 + dy + baixa, r = 5;
+  p.elipse(cx, sy, r, abaixado ? r - 1.5 : r, (x, y, ex) => Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.8 - ex * 0.3, x, y));
+  const pes = { parado: [[-2.5, 0], [1.5, 0]], a: [[-2.5, -1], [1.5, 0]], b: [[-2.5, 0], [1.5, -1]], pulo: [[-2.5, 1], [1.5, 1]] }[perna];
+  if (!abaixado) for (const [px, py] of pes) { p.ret(cx + px, 20 + py + dy, 1, 2, '#6e4e34'); p.ret(cx + px - 0.5, 22 + py + dy, 2, 1, '#5a3424'); }
+  const cy = 8 + dy + baixa, rx = abaixado ? 10 : 9, ry = abaixado ? 6 : 6.5;
+  p.elipse(cx, cy, rx, ry, (x, y, ex, ey) => (y > cy + 1 ? null : Pix.tom([pal.sombra, pal.base, pal.luz], 0.75 - ey * 0.55 - ex * 0.25, x, y)));
+  for (const [bx, by, rr] of [[-4.5, -1.5, 1.6], [0.5, -4, 1.8], [4.8, -1.5, 1.4]]) p.circulo(cx + bx, cy + by, rr, (x, y, ex, ey) => (ex + ey > 0.6 ? pal.bolaSombra : pal.bola));
+  for (let x = Math.round(cx - rx + 1); x <= Math.round(cx + rx - 1); x++) p.set(x, cy + 1, pal.sombra);
+  if (quem === 'lili') { const tx = cx + 1, ty = Math.round(cy - ry); p.set(tx, ty, '#3a6a2a'); p.set(tx, ty - 1, '#3a6a2a'); p.set(tx + 1, ty - 2, '#7ac850'); p.set(tx + 2, ty - 2, '#9ae070'); p.set(tx - 1, ty - 2, '#5aa840'); p.set(tx + 1, ty - 3, '#9ae070'); }
+  rostoMini(p, cx, sy - 2 + (abaixado ? -1 : 0), f, quem);
+  return p.contorno(K);
+}
+function spriteAmigo(quem) {
+  const quadros = [], anims = {}, add = (op) => { quadros.push(amigo(quem, op)); return quadros.length - 1; };
+  const n0 = add({}), n1 = add({ dy: 1 }), a = add({ perna: 'a' }), b = add({ perna: 'b', dy: 1 });
+  anims.parado = { q: [n0, n0, n1, n1], fps: 3 }; anims.andando = { q: [a, n0, b, n0], fps: 8 }; anims.correndo = { q: [a, n1, b, n1], fps: 14 };
+  anims.pulando = { q: [add({ perna: 'pulo' })], fps: 1 };
+  anims.tremendo = { q: [add({ face: 'assustado', dx: -1 }), add({ face: 'assustado', dx: 1 })], fps: 16 };
+  anims.abaixado = { q: [add({ abaixado: true })], fps: 1 };   // escondido: chapéu baixo, quase no chão
+  anims['abaixado-tremendo'] = { q: [add({ abaixado: true, face: 'assustado', dx: -1 }), add({ abaixado: true, face: 'assustado', dx: 1 })], fps: 16 };
+  anims.dormindo = { q: [add({ face: 'dormindo' })], fps: 1 };
+  const s = { quadros, anims, sombra: true, personagem: true };
+  adicionarExpressoes(s, (e) => [amigo(quem, { face: e }), amigo(quem, { face: e, dy: 1 })]);
+  return s;
+}
+
+// ---------------------------------------------------------------- objetos da guilda
+// PERGAMINHO DA HISTÓRIA (44x46, num cavalete): o que a guilda ensina — um cogumelo gigante de olhos vermelhos e dentes
+// pisando nas casinhas da vila. Estados: parado; aceso (o encapuzado mostra: a tinta dos olhos brilha).
+function pergaminho(aceso = false) {
+  const W = 44, H = 46, p = new Pix(W, H), b = new Pix(W, H), PAP = ['#c8b088', '#e0cca4', '#f0e2c0'], T = '#4a3020';
+  p.ret(8, 30, 2, 16, '#6a4424'); p.ret(34, 30, 2, 16, '#6a4424'); p.ret(21, 32, 2, 14, '#5a3a20');   // pés do cavalete
+  for (let y = 3; y < 33; y++) for (let x = 4; x < 40; x++) p.set(x, y, Pix.tom(PAP, 0.75 - (y - 3) * 0.008 - Math.abs(x - 22) * 0.008, x, y));
+  for (const yy of [1, 33]) { p.ret(2, yy, 40, 3, '#b89868'); p.ret(2, yy, 40, 1, '#d8c094'); p.set(1, yy + 1, '#8a6a44'); p.set(42, yy + 1, '#8a6a44'); }   // rolos
+  // vila: casinhas pequenas embaixo (algumas tortas, esmagadas)
+  for (const [x, alt, torta] of [[6, 5, 0], [12, 4, 1], [29, 5, 0], [35, 4, 0]]) {
+    p.ret(x, 30 - alt, 5, alt, '#a8845a'); p.ret(x + 2, 29, 1, 1, T);
+    for (let k = 0; k < 3; k++) p.ret(x - 1 + k + torta, 30 - alt - 1 - k, 7 - k * 2, 1, '#8a3a2a');
+  }
+  // o "monstro": cogumelo enorme, chapéu vermelho com bolinhas, olhos bravos e boca de dentes
+  p.elipse(22, 13, 12, 8, (x, y, ex, ey) => (y > 14 ? null : Pix.tom(['#8a2020', '#c83a2a', '#e86a4a'], 0.7 - ey * 0.5, x, y)));
+  for (const [bx, by] of [[16, 9], [24, 7], [29, 11]]) p.circulo(bx, by, 1.6, '#f0e2c0');
+  for (let x = 11; x <= 33; x++) p.set(x, 15, '#6a1a1a');
+  p.ret(16, 16, 12, 9, '#e8dcc0'); p.ret(16, 16, 1, 9, '#c8b898');
+  for (const [ox] of [[18], [24]]) { p.set(ox, 18, T); p.set(ox + 1, 18, T); const c = aceso ? '#ff3a3a' : '#c82a2a'; p.set(ox, 19, c); p.set(ox + 1, 19, c); if (aceso) { b.set(ox, 19, c); b.set(ox + 1, 19, c); } }
+  p.ret(18, 22, 8, 2, '#3a1414'); for (const x of [18, 20, 22, 24]) p.set(x, 22, '#f8f0e0');   // boca de dentes
+  p.ret(15, 25, 3, 3, '#e8dcc0'); p.ret(26, 25, 3, 3, '#e8dcc0');                                // pés pisando
+  for (const [x, y] of [[5, 13], [6, 12], [38, 14], [39, 13], [37, 20]]) p.set(x, y, T);         // riscos de tremor
+  p.contorno('#3a2410');
+  return [p, b];
+}
+// QUADRO DE MISSÕES DA GUILDA (48x44, de pé): tábua com papéis pregados; o do meio é o cartaz da caça (um cogumelo desenhado).
+// Estados: parado; dobro (um carimbo vermelho "X2" em cima do cartaz — a guilda vai pagar o dobro).
+function quadroMissoes(dobro = false) {
+  const W = 48, H = 44, p = new Pix(W, H), MAD = ['#6a4424', '#8a5a34', '#a8784a'];
+  p.ret(6, 34, 3, 10, '#5a3a20'); p.ret(39, 34, 3, 10, '#5a3a20');
+  for (let y = 2; y < 36; y++) for (let x = 2; x < 46; x++) p.set(x, y, (x < 4 || x > 43 || y < 4 || y > 33) ? Pix.tom(MAD, 0.8 - (y - 2) * 0.01, x, y) : Pix.tom(['#a07850', '#b8905e', '#c8a06a'], 0.6 + ((x * 7 + y * 3) % 5) * 0.04, x, y));
+  const papel = (x, y, w, h, linhas) => { p.ret(x, y, w, h, '#efe4c8'); p.ret(x, y + h - 1, w, 1, '#c8b890'); p.set(x + (w >> 1), y + 1, '#a83a2a'); for (let k = 0; k < linhas; k++) p.ret(x + 1, y + 3 + k * 2, w - 2 - (k % 2) * 2, 1, '#8a7a60'); };
+  papel(6, 7, 9, 11, 4); papel(7, 21, 8, 10, 3); papel(33, 6, 9, 9, 3); papel(34, 18, 8, 12, 4);
+  // cartaz do meio: um cogumelo e a palavra
+  p.ret(17, 6, 14, 26, '#f4ead0'); p.ret(17, 31, 14, 1, '#c8b890'); p.set(24, 7, '#a83a2a');
+  p.elipse(24, 14, 5, 3.5, (x, y, ex, ey) => (y > 14 ? null : ey < -0.3 ? '#e86a4a' : '#c83a2a')); p.set(22, 12, '#fff8ec'); p.set(26, 13, '#fff8ec');
+  p.ret(22, 15, 4, 4, '#e8dcc0'); p.set(23, 16, K); p.set(25, 16, K);
+  const esc = (t, x, y, cor) => desenharTexto({ fillStyle: cor, fillRect(px, py, w, h) { p.ret(Math.round(px), Math.round(py), w, h, this.fillStyle); } }, t, x, y, cor);
+  esc('XP', 20, 22, '#3a2a1a');
+  if (dobro) {   // carimbo vermelho torto
+    for (let k = 0; k < 15; k++) for (const d of [0, 1]) p.set(15 + k, 30 - k + d, k % 5 === 0 ? '#e85a4a' : undefined);
+    p.ret(26, 18, 14, 10, '#c82a2a'); p.ret(27, 19, 12, 8, '#e8483a'); esc('X2', 28, 20, '#fff4e0');
+  }
+  return p.contorno('#2a1a10');
+}
+
+registrarSprites({
+  encapuzado: () => spriteEncapuzado(),
+  beto: () => spriteBeto(),
+  'rede-beto': () => ({ quadros: [redeBeto(), redeBeto('ombro'), redeBeto('chapeu')], anims: { parado: { q: [0] }, ombro: { q: [1] }, chapeu: { q: [2] } }, sombra: false }),
+  'cogumelo-pipo': () => spriteAmigo('pipo'),
+  'cogumelo-lili': () => spriteAmigo('lili'),
+  'pergaminho-monstro': () => { const [a, ba] = pergaminho(), [c, bc] = pergaminho(true); return { quadros: [a, c], brilho: [ba, bc], anims: { parado: { q: [0] }, aceso: { q: [1, 0], fps: 3 } }, sombra: true }; },
+  'quadro-missoes': () => ({ quadros: [quadroMissoes(), quadroMissoes(true)], anims: { parado: { q: [0] }, dobro: { q: [1] } }, sombra: true }),
+}, { grupo: 'Isekai (o cogumelo Davi)', status: 'protótipo', descricoes: {
+  encapuzado: 'encapuzado da guilda (a organização do goblin): manto cinza até o chão, capuz fundo com o rosto na sombra, só o queixo velho aparece, amuleto de chama verde; parado, falando (dedo erguido), apontar, olhos (verdes acesos), extrair (mãos para a frente), andando',
+  beto: 'o Beto, novato que quer ser herói (túnica verde-oliva remendada); anda, senta e tem expressões; usar com a rede-beto',
+  'rede-beto': 'a rede do Beto (puçá de cabo de madeira com um buraco no meio), com "sobre" o Beto; estados parado, ombro e chapeu (com o chapéu do Davi dentro)',
+  'cogumelo-pipo': 'Pipo, amigo medroso do Davi (roxo, menor que ele); parado/andando/correndo/pulando, tremendo, abaixado(-tremendo), dormindo e expressões',
+  'cogumelo-lili': 'Lili, amiga mandona do Davi (verde, brotinho no chapéu); mesmos estados do Pipo',
+  'pergaminho-monstro': 'pergaminho num cavalete com a história da guilda: cogumelo gigante pisando na vila; parado, aceso (olhos vermelhos piscando)',
+  'quadro-missoes': 'quadro de missões da guilda com o cartaz da caça aos cogumelos; parado, dobro (carimbo vermelho X2)',
+} });
