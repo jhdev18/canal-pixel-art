@@ -23,7 +23,8 @@
     "vitrine": "node src/cli.js vitrine",
     "catalogo": "node src/cli.js catalogo",
     "conferir": "node src/cli.js conferir",
-    "mapa": "node src/cli.js mapa"
+    "mapa": "node src/cli.js mapa",
+    "legenda-srt": "node src/cli.js legenda-srt"
   },
   "engines": {
     "node": ">=18"

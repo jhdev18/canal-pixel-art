@@ -289,6 +289,7 @@ Gerador de vídeos pixel art (Three.js + GPU)
   npm run vitrine                   imagens das principais mudanças (projeto "vitrine")
   npm run catalogo                  lista todos os assets em biblioteca/CATALOGO.md
   npm run conferir -- meu-video     confere sem renderizar: gente coberta, continuidade, elenco, limites
+  npm run legenda-srt -- meu-video  legenda .srt para o YouTube (vídeo longo, que vai sem legenda gravada)
   npm run mapa -- meu-video         mapa segundo a segundo das cenas (para comparar com o gráfico de retenção)
   npm run lista [-- projeto]        lista fundos, sprites, sons e a biblioteca (personagens, cenários)
 
@@ -364,6 +365,7 @@ try {
     case 'catalogo': { const c = await gerarCatalogo(); console.log(`✔ ${c.arq}\n  ${c.sprites} sprites, ${c.personagens} personagens, ${c.cenarios} cenários`); break; }
     case 'conferir': { if (!pos[0]) throw new Error('Uso: npm run conferir -- nome-do-projeto'); const { conferir } = await import('./conferir.js'); await conferir(pos[0]); break; }
     case 'mapa': if (!pos[0]) throw new Error('Uso: npm run mapa -- nome-do-projeto'); await mapaCenas(pos[0]); break;
+    case 'legenda-srt': { if (!pos[0]) throw new Error('Uso: npm run legenda-srt -- nome-do-projeto'); const { gerarSrt } = await import('./srt.js'); await gerarSrt(pos[0]); break; }
     case 'lista': await lista(); break;
     default: console.log(AJUDA);
   }

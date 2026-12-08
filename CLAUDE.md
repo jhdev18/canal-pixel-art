@@ -118,6 +118,9 @@ Gerador de vídeos pixel art (Three.js no Chrome/Edge com GPU → FFmpeg/NVENC).
   Praça cheia (várias fileiras) não cabe toda: limitar a -2 e aceitar os pés da fileira da frente sob a legenda.
   `"legendaPosicao"` (0–1, no roteiro ou na cena) muda; `"auto"` desvia sozinho de quem está na cena (`lugarLegenda` em `motor/ui.js`).
   `"legendaEstilo": "caixa"` volta à legenda antiga; `"legendaLetras"` (padrão 16) muda o tamanho dos grupos.
+- **Vídeo LONGO (16:9) vai SEM legenda gravada** (decisão do usuário, 08/12/2026): `"legendasNarracao": false` no roteiro. A legenda vai
+  como arquivo para o YouTube (CC): `npm run legenda-srt -- <projeto>` gera `saida/legenda.srt` com os tempos reais da narração (rodar depois
+  de pôr o áudio). Assim o rodapé fica livre para os personagens e os closes. Shorts continua com a legenda palavra por palavra.
 - **Corte de enquadramento dentro da cena** (quebra de padrão a cada ~2 s sem trocar de lugar): ação
   `{ "tipo": "corte", "zoom": 2, "y": 1.5, "inicio" }` — troca instantânea (sem movimento lento), só com zoom redondo
   (1, 1.5, 2, 3); usar em cenas de 3–4 s, na palavra forte. Nos scripts do Claude: `a(0.5, 'corte', { zoom: 2, y: 1.5 })`.
@@ -609,6 +612,7 @@ fixo → **atualizar o `GUIA-ASSETS.md`** junto.
 - Conferir cortes da narração sem renderizar: `npm run narracao -- <ep> --verificar`
 - Conferir erros de cena sem renderizar (gente coberta, continuidade, elenco, limites): `npm run conferir -- <ep>`
 - Mapa das cenas no tempo (para comparar com o gráfico de retenção): `npm run mapa -- <ep>`
+- Legenda .srt para o YouTube (vídeo longo, sem legenda gravada): `npm run legenda-srt -- <ep>`
 - Cada cena pode ter um bloco `"vertical"` com o enquadramento do Shorts.
 - Transições curtas (0,2 s); cenas sem duração fixa (duram o tempo da fala/ações).
 - Narração sem `<break>` (um parágrafo por cena). Com o áudio, o corte é automático **pelo que é falado**

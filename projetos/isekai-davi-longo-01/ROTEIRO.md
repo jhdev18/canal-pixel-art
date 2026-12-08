@@ -1,6 +1,6 @@
 # Davi — episódio longo 1: "Reencarnei como o monstro mais fraco do jogo" (RASCUNHO para aprovação)
 
-**Formato:** longo 16:9, diorama, ~5 min (≈ 850 palavras, 109 cenas, 1 frase = 1 cena). Tom: aventura/comédia com um aperto.
+**Formato:** longo 16:9, diorama, **sem legenda gravada** (`"legendasNarracao": false`; CC pelo `npm run legenda-srt`), ~5 min (≈ 850 palavras, 109 cenas, 1 frase = 1 cena). Tom: aventura/comédia com um aperto.
 **Não é o ep. 1 esticado:** mesma premissa, mas com elenco, piadas, escalada e uma revelação nova (a mentira que os humanos contam).
 **Lore usada (1 revelação só):** os humanos acreditam que "cogumelo que cresce vira monstro e devora a vila" (ponto 4 da lore).
 O goblin aparece como pista em 3 momentos; as provas e a vila cogumelo ficam fora (não são lore ainda).
