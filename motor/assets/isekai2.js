@@ -159,21 +159,22 @@ function rostoMini(p, cx, cy, e, quem) {   // cy = linha dos olhos; olhos 2x2 em
   if (quem === 'lili' && !['feliz', 'rindo', 'chorando', 'dormindo', 'envergonhado'].includes(e)) cilios();
   if (boch) for (const x of [-4, 4]) set(x, 2, R);
 }
-function amigo(quem, { perna = 'parado', face = null, dy = 0, dx = 0, abaixado = false } = {}) {
+export function amigo(quem, { perna = 'parado', face = null, dy = 0, dx = 0, abaixado = false, forma = 'classico' } = {}) {
   const W = 24, H = 24, p = new Pix(W, H), pal = PAL[quem], cx = 12 + dx;
   const f = face ?? (quem === 'pipo' ? 'preocupado' : 'mandona');
-  const baixa = abaixado ? 3 : 0, sy = 15 + dy + baixa;
-  // caule CILÍNDRICO (o corpo clássico de cogumelo): coluna reta um pouco mais larga embaixo, cantos arredondados, luz à esquerda
-  const topo = 8 + dy + baixa, base = 21 + dy;
-  for (let yy = topo; yy <= base; yy++) {
-    const w = 4 + (yy > base - 4 ? 1 : 0);
-    for (let x = -w; x <= w; x++) {
-      if (yy === base && Math.abs(x) === w) continue;
-      p.set(cx + x, yy, Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.85 - (x + w) / (2 * w) * 0.7, cx + x, yy));
-    }
-  }
+  const baixa = abaixado ? 3 : 0;
+  // forma do corpo (em teste, o usuário escolhe): redondo (1ª versão), cilindro (caule alto até o chão),
+  // classico (caule curto e um pouco barrigudo, com as perninhas aparecendo, como os cogumelos da floresta), barril (curto e largo)
+  const LEG = '#6e4e34', SAP = '#5a3424';
   const pes = { parado: [[-2.5, 0], [1.5, 0]], a: [[-2.5, -1], [1.5, 0]], b: [[-2.5, 0], [1.5, -1]], pulo: [[-2.5, 1], [1.5, 1]] }[perna];
-  if (!abaixado) for (const [px, py] of pes) p.ret(cx + px - 0.5, 22 + py + dy, 2, 1, '#5a3424');   // pezinhos embaixo do caule
+  const caule = (topo, base, larg) => { for (let yy = topo; yy <= base; yy++) { const w = larg(yy); for (let x = -w; x <= w; x++) {
+    if ((yy === base) && Math.abs(x) >= w) continue; p.set(cx + x, yy, Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.85 - (x + w) / (2 * w) * 0.7, cx + x, yy)); } } };
+  const pernas = (y0) => { if (!abaixado) for (const [px, py] of pes) { p.ret(cx + px, y0 + py, 1, 22 - y0, LEG); p.ret(cx + px - 0.5, 22 + py + dy, 2, 1, SAP); } };
+  let sy;
+  if (forma === 'redondo') { sy = 15 + dy + baixa; p.elipse(cx, sy, 5, abaixado ? 3.5 : 5, (x, y, ex) => Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.8 - ex * 0.3, x, y)); pernas(20 + dy); sy -= 1; }
+  else if (forma === 'cilindro') { caule(8 + dy + baixa, 21 + dy, (yy) => 4 + (yy > 17 + dy ? 1 : 0)); if (!abaixado) for (const [px, py] of pes) p.ret(cx + px - 0.5, 22 + py + dy, 2, 1, SAP); sy = 15 + dy + baixa; }
+  else if (forma === 'barril') { const t = 8 + dy + baixa, bs = 18 + dy; caule(t, bs, (yy) => (yy === t || yy === bs ? 4 : 5)); pernas(19 + dy); sy = 14 + dy + baixa; }
+  else { const t = 8 + dy + baixa, bs = 18 + dy; caule(t, bs, (yy) => (yy >= bs - 1 ? 3 : yy > t + 3 && yy < bs - 2 ? 5 : 4)); pernas(19 + dy); sy = 14 + dy + baixa; }   // classico
   const cy = 8 + dy + baixa, rx = abaixado ? 10 : 9, ry = abaixado ? 6 : 6.5;
   p.elipse(cx, cy, rx, ry, (x, y, ex, ey) => (y > cy + 1 ? null : Pix.tom([pal.sombra, pal.base, pal.luz], 0.75 - ey * 0.55 - ex * 0.25, x, y)));
   for (const [bx, by, rr] of [[-4.5, -1.5, 1.6], [0.5, -4, 1.8], [4.8, -1.5, 1.4]]) p.circulo(cx + bx, cy + by, rr, (x, y, ex, ey) => (ex + ey > 0.6 ? pal.bolaSombra : pal.bola));
