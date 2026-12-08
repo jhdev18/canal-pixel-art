@@ -183,6 +183,7 @@ for (const c of C) {
 zoomShorts(C);
 cortesZoom(C, [[2, 'davi', 0.7], [3, 'davi', 0.7], [7, 'davi', 0.75], [10, 'davi', 0.5], [12, 'davi', 0.65]]);   // quebra de padrão: zoom 2 na palavra forte (números = cenas sem a abertura)
 R.tituloFixo = 'RENASCI COMO O MONSTRO MAIS FRACO';
+R.postado = true;   // postado no canal Pixelverso em 07/12/2026 — não regenerar nem alterar
 
 // ABERTURA (gancho, pedido do usuário 25/11/2026): ~1 s com a imagem mais forte do vídeo EM CLOSE, falando o começo da 1ª frase;
 // a cena 1 continua a frase ("continuaFrase": o mesmo parágrafo no ElevenLabs). Entra no começo só agora (os números de cena acima são da 1ª em diante).

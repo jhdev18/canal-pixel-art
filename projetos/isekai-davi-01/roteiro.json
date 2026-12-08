@@ -2,6 +2,7 @@
 // Narração: UM único áudio do narrador (narracao/narracao-completa.mp3). Texto: npm run narracao -- isekai-davi-01
 // Protótipos: motor/assets/isekai.js (cogumelo-davi, cogumelos, goblin, heróis + dormindo, espada, chapéu), ações golpe e esporos, floresta-isekai.
 {
+ "postado": true,
  "titulo": "E se você renascesse como o monstro mais fraco do jogo?",
  "narrador": "Narrador",
  "resolucao": [

@@ -221,6 +221,10 @@ abrir com gente parada, objeto pequeno dormindo ou cenário escuro. O `npm run c
   personagens pequenos**, e no celular isso não para o polegar. Próximos vídeos: **abrir com a imagem mais forte do vídeo em close**
   (zoom 2–3: o rosto/a anomalia enchendo a tela — ex.: o brinquedo gigante segurando a criança) por ~1 s, com SFX forte no quadro 0,
   e só depois voltar ao começo da história ("Nessa cidade..."). Medir de novo pelo "continuaram"; a meta é ≥ 65%.
+  **Isekai do Davi ep. 1** (postado 07/12/2026 à noite, 1º vídeo com abertura em close + faixa + zoom + cortes): com 1h48 só **37,1% continuaram**
+  (212 intencionais) — PIOR que brinquedos (48,6%) e avatar-v2 (54%). O formato novo sozinho não salvou: a abertura em close era uma
+  espadada num cogumelo pequeno na floresta (nada de rosto grande, tema "isekai/cogumelo" pouco claro no 1º quadro). Até agora o que mais
+  segurou foi o Roblox (avatar-v2). Próximo teste: o `nesse-mundo-pausa` (Roblox, mesmo formato) para separar "formato" de "tema".
   **Placar em 27/11/2026:** avatar-v2 (28 h) **1.330 vis., 54,2% continuaram, 0:29 de ~0:48, +8 inscritos** (parou de crescer no 1º dia);
   brinquedos (5 h) **1.329 vis., 48,8% continuaram, 0:31 de ~0:50**, ainda subindo em degraus (4 grupos de teste; chegou em 5 h onde o
   avatar levou 1 dia). Os dois sem o formato novo — o isekai/pausa/espera (abertura em close, faixa, zoom, cortes) são o próximo teste.
@@ -620,7 +624,7 @@ fixo → **atualizar o `GUIA-ASSETS.md`** junto.
   - Roblox da leva anterior, ainda não postados: `nesse-mundo-pausa` (comédia, 14 cenas, ~49 s) e `nesse-mundo-espera` (emocional,
     14 cenas, ~51 s); scripts `c14-pausa.mjs`, `c15-espera.mjs`.
   Cada um tem `ROTEIRO.md` (checklist de retenção) e `PUBLICACAO.md`; texto do ElevenLabs em `narracao/TEXTO-COMPLETO.txt`.
-- **Isekai (formato novo, série):** `isekai-davi-01` (ep. 1 do cogumelo Davi, 15 cenas com o final interativo, fala ~48 s; script `c18-davi-ep1.mjs`), aguardando o
+- **Isekai (formato novo, série):** `isekai-davi-01` (**POSTADO** em 07/12/2026, `"postado": true`; ep. 1 do cogumelo Davi, 15 cenas com o final interativo, fala ~48 s; script `c18-davi-ep1.mjs`), aguardando o
   usuário ver os protótipos (`npm run vitrine`, cenas 81–84), gravar a narração e renderizar. `npm run conferir`: só [atravessa] do chapéu
   (cenas 8 e 12), de propósito.
 - `projetos/exemplo` continua (é o exemplo de formato usado no README).
