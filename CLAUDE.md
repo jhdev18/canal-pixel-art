@@ -221,7 +221,7 @@ abrir com gente parada, objeto pequeno dormindo ou cenário escuro. O `npm run c
   personagens pequenos**, e no celular isso não para o polegar. Próximos vídeos: **abrir com a imagem mais forte do vídeo em close**
   (zoom 2–3: o rosto/a anomalia enchendo a tela — ex.: o brinquedo gigante segurando a criança) por ~1 s, com SFX forte no quadro 0,
   e só depois voltar ao começo da história ("Nessa cidade..."). Medir de novo pelo "continuaram"; a meta é ≥ 65%.
-  **Isekai do Davi ep. 1** (postado 07/12/2026 à noite, 1º vídeo com abertura em close + faixa + zoom + cortes): com 1h48 só **37,1% continuaram**
+  **Isekai do Davi ep. 1** (postado 07/12/2026 à noite, 1º vídeo com abertura em close + faixa + zoom + cortes): com 1h48 só **37,1% continuaram**, mas **624 visualizações** (o melhor alcance inicial do canal: brinquedos/avatar tinham ~390 em 1 h; 96,8% do feed, 1,3% da pesquisa)
   (212 intencionais) — PIOR que brinquedos (48,6%) e avatar-v2 (54%). O formato novo sozinho não salvou: a abertura em close era uma
   espadada num cogumelo pequeno na floresta (nada de rosto grande, tema "isekai/cogumelo" pouco claro no 1º quadro). Até agora o que mais
   segurou foi o Roblox (avatar-v2). Próximo teste: o `nesse-mundo-pausa` (Roblox, mesmo formato) para separar "formato" de "tema".
