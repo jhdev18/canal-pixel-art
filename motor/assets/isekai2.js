@@ -149,7 +149,7 @@ function rostoMini(p, cx, cy, e, quem) {   // cy = linha dos olhos; olhos 2x2 em
     case 'assustado':
       for (const ox of [-3, 2]) { set(ox, 0, W); set(ox + 1, 0, W); set(ox, 1, W); set(ox + 1, 1, W); set(ox + (ox < 0 ? 1 : 0), 1, K); }
       sobr([[-4, -2], [-2, -3], [4, -2], [2, -3]]); boca([[-2, 4], [-1, 3], [0, 4], [1, 3]]); set(-6, 0, L); boch = false; break;
-    case 'envergonhado': arcos(); boca([[-1, 3], [0, 3]]); for (const x of [-5, -4, 4, 5]) { set(x, 2, R); set(x, 3, R); } boch = false; break;
+    case 'envergonhado': arcos(); boca([[-1, 3], [0, 3]]); for (const x of [-4, 4]) { set(x, 2, R); set(x, 3, R); } boch = false; break;
     case 'pensativo': olhos(1, false); sobr([[3, -2], [4, -2]]); boca([[0, 3], [1, 3]]); break;
     case 'dormindo': fechados(); boca([[0, 3]]); break;
     case 'mandona': olhos(); sobr([[-4, -1], [-3, -1], [-2, -1], [2, -1], [3, -1], [4, -1]]); boca([[-1, 3], [0, 3], [1, 3]]); break;   // pálpebra baixa
@@ -157,21 +157,29 @@ function rostoMini(p, cx, cy, e, quem) {   // cy = linha dos olhos; olhos 2x2 em
     default: olhos(); boca([[-1, 3], [0, 3]]);
   }
   if (quem === 'lili' && !['feliz', 'rindo', 'chorando', 'dormindo', 'envergonhado'].includes(e)) cilios();
-  if (boch) for (const x of [-5, 4]) set(x, 2, R);
+  if (boch) for (const x of [-4, 4]) set(x, 2, R);
 }
 function amigo(quem, { perna = 'parado', face = null, dy = 0, dx = 0, abaixado = false } = {}) {
   const W = 24, H = 24, p = new Pix(W, H), pal = PAL[quem], cx = 12 + dx;
   const f = face ?? (quem === 'pipo' ? 'preocupado' : 'mandona');
-  const baixa = abaixado ? 3 : 0, sy = 15 + dy + baixa, r = 5;
-  p.elipse(cx, sy, r, abaixado ? r - 1.5 : r, (x, y, ex) => Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.8 - ex * 0.3, x, y));
+  const baixa = abaixado ? 3 : 0, sy = 15 + dy + baixa;
+  // caule CILÍNDRICO (o corpo clássico de cogumelo): coluna reta um pouco mais larga embaixo, cantos arredondados, luz à esquerda
+  const topo = 8 + dy + baixa, base = 21 + dy;
+  for (let yy = topo; yy <= base; yy++) {
+    const w = 4 + (yy > base - 4 ? 1 : 0);
+    for (let x = -w; x <= w; x++) {
+      if (yy === base && Math.abs(x) === w) continue;
+      p.set(cx + x, yy, Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.85 - (x + w) / (2 * w) * 0.7, cx + x, yy));
+    }
+  }
   const pes = { parado: [[-2.5, 0], [1.5, 0]], a: [[-2.5, -1], [1.5, 0]], b: [[-2.5, 0], [1.5, -1]], pulo: [[-2.5, 1], [1.5, 1]] }[perna];
-  if (!abaixado) for (const [px, py] of pes) { p.ret(cx + px, 20 + py + dy, 1, 2, '#6e4e34'); p.ret(cx + px - 0.5, 22 + py + dy, 2, 1, '#5a3424'); }
+  if (!abaixado) for (const [px, py] of pes) p.ret(cx + px - 0.5, 22 + py + dy, 2, 1, '#5a3424');   // pezinhos embaixo do caule
   const cy = 8 + dy + baixa, rx = abaixado ? 10 : 9, ry = abaixado ? 6 : 6.5;
   p.elipse(cx, cy, rx, ry, (x, y, ex, ey) => (y > cy + 1 ? null : Pix.tom([pal.sombra, pal.base, pal.luz], 0.75 - ey * 0.55 - ex * 0.25, x, y)));
   for (const [bx, by, rr] of [[-4.5, -1.5, 1.6], [0.5, -4, 1.8], [4.8, -1.5, 1.4]]) p.circulo(cx + bx, cy + by, rr, (x, y, ex, ey) => (ex + ey > 0.6 ? pal.bolaSombra : pal.bola));
   for (let x = Math.round(cx - rx + 1); x <= Math.round(cx + rx - 1); x++) p.set(x, cy + 1, pal.sombra);
   if (quem === 'lili') { const tx = cx + 1, ty = Math.round(cy - ry); p.set(tx, ty, '#3a6a2a'); p.set(tx, ty - 1, '#3a6a2a'); p.set(tx + 1, ty - 2, '#7ac850'); p.set(tx + 2, ty - 2, '#9ae070'); p.set(tx - 1, ty - 2, '#5aa840'); p.set(tx + 1, ty - 3, '#9ae070'); }
-  rostoMini(p, cx, sy - 2 + (abaixado ? -1 : 0), f, quem);
+  rostoMini(p, cx, sy - 1 + (abaixado ? -1 : 0), f, quem);
   return p.contorno(K);
 }
 function spriteAmigo(quem) {
