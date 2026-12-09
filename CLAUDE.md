@@ -228,6 +228,12 @@ abrir com gente parada, objeto pequeno dormindo ou cenário escuro. O `npm run c
   (212 intencionais) — PIOR que brinquedos (48,6%) e avatar-v2 (54%). O formato novo sozinho não salvou: a abertura em close era uma
   espadada num cogumelo pequeno na floresta (nada de rosto grande, tema "isekai/cogumelo" pouco claro no 1º quadro). Até agora o que mais
   segurou foi o Roblox (avatar-v2). Próximo teste: o `nesse-mundo-pausa` (Roblox, mesmo formato) para separar "formato" de "tema".
+  **Isekai com 38 h (09/12/2026):** 1,2 mil vis. (quase tudo nas primeiras horas; um degrau pequeno ~32 h), **43,1% continuaram**, +4 inscritos,
+  **duração média 1:02 de 0:57 = 107,6%** (o maior do canal: gente revendo em loop). Curva de retenção: começa acima de 150% (loops), cai
+  rápido só nos **primeiros ~5 s** (abertura + "como o monstro mais fraco do jogo?") e depois fica quase reta até ~0:50; aí cai na **votação
+  final** ("Para onde o Davi vai agora? Comenta...", últimos ~6 s) e despenca no fim. → **Regras novas:** (1) a história segura, o problema é
+  só o 1º segundo (o close precisa parar o polegar); (2) **votação curta (≤ 3 s) e por cima da última imagem da história** (o goblin), não
+  numa cena própria: quando a história acaba, o público sai e não volta ao loop; (3) terminar numa imagem que emende no começo ajuda o loop.
   **Placar em 27/11/2026:** avatar-v2 (28 h) **1.330 vis., 54,2% continuaram, 0:29 de ~0:48, +8 inscritos** (parou de crescer no 1º dia);
   brinquedos (5 h) **1.329 vis., 48,8% continuaram, 0:31 de ~0:50**, ainda subindo em degraus (4 grupos de teste; chegou em 5 h onde o
   avatar levou 1 dia). Os dois sem o formato novo — o isekai/pausa/espera (abertura em close, faixa, zoom, cortes) são o próximo teste.
