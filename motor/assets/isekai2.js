@@ -9,6 +9,7 @@ import { registrarSprites } from '../sprites.js';
 import { adicionarExpressoes } from '../expressoes.js';
 import { pessoaComSentado as pessoa } from './moradores.js';
 import { desenharTexto, larguraTexto } from '../fonte.js';
+import { deitar } from './isekai.js';
 
 const K = '#2a1a1a';
 const VERDE = ['#c8ffd8', '#7af0a0', '#2ec870'];
@@ -102,9 +103,29 @@ function spriteBeto() { const s = pessoa(BETO); s.quadros = s.quadros.map((q) =>
 
 // a rede do Beto: puçá de cabo de madeira, aro torto e um BURACO no meio (fios soltos). Vai na mão com "sobre"
 // (dx ~0.5, dy ~0.9). Estados: parado (em pé, ao lado), ombro (deitada no ombro), chapeu (com o chapéu do Davi dentro).
+// O MENORZINHO (cogumelinho, 12x12 de desenho): bem menor que os cogumelos comuns, olhos grandes. by = linha dos pés.
+// face: 'normal' | 'medo' | 'feliz' | 'apertado' (espremido no buraco); perna: 'parado' | 'a' | 'b'; cor 0 laranja, 1 roxo, 2 verde
+const PAL_MINI = [['#e0a060', '#b8743a', '#7a4a24', '#f6e4c0'], ['#c8a0e0', '#9a6ab8', '#5a3a7a', '#f0e4f8'], ['#a0d080', '#6aa850', '#3a6a2a', '#f0f8e0']];
+export function miniCogumelo(p, cx, by, { face = 'normal', perna = 'parado', cor = 0, abaixado = false } = {}) {
+  const [l, b, sb, bola] = PAL_MINI[cor], d = abaixado ? 2 : 0;
+  p.elipse(cx, by - 4 + d, 3, abaixado ? 2 : 3, (x, y, ex) => Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.8 - ex * 0.3, x, y));
+  if (!abaixado) { const pe = { parado: [0, 0], a: [-1, 0], b: [0, -1] }[perna]; p.set(cx - 2, by - 1 + pe[0], '#8a6a4a'); p.set(cx + 1, by - 1 + pe[1], '#8a6a4a'); p.set(cx - 2, by + pe[0], '#5a3424'); p.set(cx + 1, by + pe[1], '#5a3424'); }
+  const cy = by - 8 + d;
+  p.elipse(cx, cy, 5.5, 3.8, (x, y, ex, ey) => (y > cy + 1 ? null : Pix.tom([sb, b, l], 0.75 - ey * 0.55 - ex * 0.25, x, y)));
+  p.set(cx - 2, cy - 1, bola); p.set(cx + 1, cy - 2, bola); p.set(cx + 2, cy - 2, bola); p.set(cx + 3, cy, bola);
+  const ey = by - 5 + d;
+  if (face === 'feliz') { p.set(cx - 2, ey, K); p.set(cx + 1, ey, K); p.set(cx - 1, ey + 2, '#5a2020'); p.set(cx, ey + 2, '#5a2020'); }
+  else if (face === 'apertado') { p.set(cx - 2, ey, K); p.set(cx - 1, ey + 1, K); p.set(cx + 1, ey + 1, K); p.set(cx + 2, ey, K); p.set(cx, ey + 2, '#5a2020'); }   // > <
+  else { p.set(cx - 2, ey, K); p.set(cx - 2, ey - 1, K); p.set(cx + 1, ey, K); p.set(cx + 1, ey - 1, K); p.set(cx - 2, ey - 1, '#ffffff');
+    if (face === 'medo') { p.set(cx - 1, ey + 2, '#5a2020'); p.set(cx, ey + 3, '#5a2020'); p.set(cx + 3, ey - 1, '#9ad8ff'); } else p.set(cx, ey + 2, '#5a2020'); }
+}
+
 function redeBeto(estado = 'parado') {
   const W = 26, H = 38, p = new Pix(W, H), M = '#9a6a3a', m = '#6a4424', R = '#d8c8a0', r = '#a8946a';
+  const esc = { escapa1: 1, escapa2: 2, escapa3: 3 }[estado] || 0;   // o menorzinho escorregando pelo buraco (1 → 3)
   const saco = (cx, cy) => {
+    if (estado === 'pegou') { const t = new Pix(W, H); miniCogumelo(t, cx, cy + 7, { face: 'medo' }); t.contorno(K); colar(p, t); }
+    if (esc) { const t = new Pix(W, H); miniCogumelo(t, cx, cy + 6 + esc * 4, { face: esc === 3 ? 'medo' : 'apertado' }); t.contorno(K); colar(p, t); }
     if (estado === 'chapeu') {   // o chapéu vermelho do Davi aparecendo dentro do saco
       p.elipse(cx, cy + 3, 6, 4, (x, y, ex, ey) => (y < cy + 1 ? null : Pix.tom(['#a82a2a', '#e8483a', '#ff8a6a'], 0.7 - ey * 0.5, x, y)));
       p.set(cx - 2, cy + 4, '#fff8ec'); p.set(cx + 2, cy + 5, '#fff8ec');
@@ -117,12 +138,18 @@ function redeBeto(estado = 'parado') {
     for (let a = 0; a < 48; a++) { const t = (a / 48) * Math.PI * 2; if (Math.sin(t) < -0.1) p.set(cx + Math.cos(t) * 7, cy + 2 + Math.sin(t) * 2, R); }   // aro (torto)
     p.set(cx - 7, cy + 2, R); p.set(cx + 7, cy + 3, R); p.set(cx + 6, cy + 4, R);
   };
+  if (estado === 'golpe') {   // a rede descendo num golpe: cabo deitado na diagonal, o saco de boca para baixo na ponta
+    for (let k = 0; k < 16; k++) { p.set(3 + k, 36 - Math.round(k * 0.9), M); p.set(4 + k, 36 - Math.round(k * 0.9), m); }
+    saco(18, 14); return p.contorno('#3a2a18');
+  }
   if (estado === 'ombro') {
     for (let k = 0; k < 18; k++) { p.set(2 + k, 24 - Math.round(k * 0.55), M); p.set(2 + k, 25 - Math.round(k * 0.55), m); }
     saco(19, 7);
   } else { p.ret(12, 14, 2, 23, M); p.ret(13, 14, 1, 23, m); saco(13, 4); }
   return p.contorno('#3a2a18');
 }
+
+function colar(p, t) { for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) { const i = (y * t.w + x) * 4; if (t.d[i + 3]) p.set(x, y, [t.d[i], t.d[i + 1], t.d[i + 2]]); } }
 
 // ---------------------------------------------------------------- PIPO e LILI, os amigos do Davi (24x24, menores que ele)
 // Mesmo desenho dos cogumelos da floresta (chapéu com bolinhas, caule claro), com olhos de verdade, bochechas e expressões.
@@ -152,6 +179,7 @@ function rostoMini(p, cx, cy, e, quem) {   // cy = linha dos olhos; olhos 2x2 em
     case 'envergonhado': arcos(); boca([[-1, 3], [0, 3]]); for (const x of [-4, 4]) { set(x, 2, R); set(x, 3, R); } boch = false; break;
     case 'pensativo': olhos(1, false); sobr([[3, -2], [4, -2]]); boca([[0, 3], [1, 3]]); break;
     case 'dormindo': fechados(); boca([[0, 3]]); break;
+    case 'desmaio': for (const ox of [-3, 2]) { set(ox, 0, K); set(ox + 1, 1, K); set(ox + 1, 0, K); set(ox, 1, K); set(ox, 0, '#ffffff'); set(ox + 1, 1, '#ffffff'); } boca([[-1, 3], [0, 4], [1, 3]]); boch = false; break;   // olhos rodando
     case 'mandona': olhos(); sobr([[-4, -1], [-3, -1], [-2, -1], [2, -1], [3, -1], [4, -1]]); boca([[-1, 3], [0, 3], [1, 3]]); break;   // pálpebra baixa
     case 'preocupado': olhos(); sobr([[-3, -2], [-2, -3], [3, -2], [2, -3]]); boca([[-1, 3], [0, 3], [1, 4], [-2, 4]]); break;
     default: olhos(); boca([[-1, 3], [0, 3]]);
@@ -159,6 +187,7 @@ function rostoMini(p, cx, cy, e, quem) {   // cy = linha dos olhos; olhos 2x2 em
   if (quem === 'lili' && !['feliz', 'rindo', 'chorando', 'dormindo', 'envergonhado'].includes(e)) cilios();
   if (boch) for (const x of [-4, 4]) set(x, 2, R);
 }
+export { spriteHeroiNomeExp as spriteHeroiNome };
 export function amigo(quem, { perna = 'parado', face = null, dy = 0, dx = 0, abaixado = false, forma = 'comum' } = {}) {
   const W = 24, H = 27, p = new Pix(W, H), pal = PAL[quem], cx = 12 + dx;
   const f = face ?? (quem === 'pipo' ? 'preocupado' : 'mandona');
@@ -203,6 +232,9 @@ function spriteAmigo(quem) {
   anims.abaixado = { q: [add({ abaixado: true })], fps: 1 };   // escondido: chapéu baixo, quase no chão
   anims['abaixado-tremendo'] = { q: [add({ abaixado: true, face: 'assustado', dx: -1 }), add({ abaixado: true, face: 'assustado', dx: 1 })], fps: 16 };
   anims.dormindo = { q: [add({ face: 'dormindo' })], fps: 1 };
+  // leva 3: desmaiado (caiu de costas, deitado de lado, olhos em espiral = X) e batendo o pé (brava, um pé sobe e desce rápido)
+  { const n = add({ face: 'desmaio' }); quadros[n] = deitar(quadros[n], 1); anims.desmaiado = { q: [n], fps: 1 }; }
+  anims['batendo-pe'] = { q: [add({ face: 'bravo', perna: 'a' }), add({ face: 'bravo' })], fps: 8 };
   const s = { quadros, anims, sombra: true, personagem: true };
   adicionarExpressoes(s, (e) => [amigo(quem, { face: e }), amigo(quem, { face: e, dy: 1 })]);
   return s;
@@ -256,7 +288,8 @@ function quadroMissoes(dobro = false) {
 registrarSprites({
   encapuzado: () => spriteEncapuzado(),
   beto: () => spriteBeto(),
-  'rede-beto': () => ({ quadros: [redeBeto(), redeBeto('ombro'), redeBeto('chapeu')], anims: { parado: { q: [0] }, ombro: { q: [1] }, chapeu: { q: [2] } }, sombra: false }),
+  'rede-beto': () => ({ quadros: ['parado', 'ombro', 'chapeu', 'pegou', 'escapa1', 'escapa2', 'escapa3', 'golpe'].map((e) => redeBeto(e)),
+    anims: { parado: { q: [0] }, ombro: { q: [1] }, chapeu: { q: [2] }, pegou: { q: [3] }, escapa: { q: [3, 4, 5, 6, 0], fps: 5, unica: true }, golpe: { q: [7] } }, sombra: false }),
   'cogumelo-pipo': () => spriteAmigo('pipo'),
   'cogumelo-lili': () => spriteAmigo('lili'),
   'pergaminho-monstro': () => { const [a, ba] = pergaminho(), [c, bc] = pergaminho(true); return { quadros: [a, c], brilho: [ba, bc], anims: { parado: { q: [0] }, aceso: { q: [1, 0], fps: 3 } }, sombra: true }; },
@@ -264,7 +297,7 @@ registrarSprites({
 }, { grupo: 'Isekai (o cogumelo Davi)', status: 'protótipo', descricoes: {
   encapuzado: 'encapuzado da guilda (a organização do goblin): manto cinza até o chão, capuz fundo com o rosto na sombra, só o queixo velho aparece, amuleto de chama verde; parado, falando (dedo erguido), apontar, olhos (verdes acesos), extrair (mãos para a frente), andando',
   beto: 'o Beto, novato que quer ser herói (túnica verde-oliva remendada); anda, senta e tem expressões; usar com a rede-beto',
-  'rede-beto': 'a rede do Beto (puçá de cabo de madeira com um buraco no meio), com "sobre" o Beto; estados parado, ombro e chapeu (com o chapéu do Davi dentro)',
+  'rede-beto': 'a rede do Beto (puçá de cabo de madeira com um buraco no meio), com "sobre" o Beto; estados parado, ombro, chapeu (com o chapéu do Davi dentro), pegou (o menorzinho dentro), escapa (ele escorrega pelo buraco e cai; toca uma vez) e golpe (a rede descendo)',
   'cogumelo-pipo': 'Pipo, amigo medroso do Davi (roxo, menor que ele); parado/andando/correndo/pulando, tremendo, abaixado(-tremendo), dormindo e expressões',
   'cogumelo-lili': 'Lili, amiga mandona do Davi (verde, brotinho no chapéu); mesmos estados do Pipo',
   'pergaminho-monstro': 'pergaminho num cavalete com a história da guilda: cogumelo gigante pisando na vila; parado, aceso (olhos vermelhos piscando)',
@@ -310,6 +343,7 @@ function enfeitar(nome, q, costas = false) {
   }
   return q;
 }
+function spriteHeroiNomeExp(nome) { return spriteHeroiNome(nome); }
 function spriteHeroiNome(nome) {
   const s = pessoa(HEROIS_NOMES[nome]), costas = new Set(Object.entries(s.anims).filter(([k]) => k.includes('costas')).flatMap(([, a]) => a.q));
   s.quadros = s.quadros.map((q, i) => (q && q.d ? enfeitar(nome, q, costas.has(i)) : q)); return s;

@@ -14,7 +14,7 @@ export const PALETAS = {
   fria: ['#06081a', '#101838', '#1a2a5a', '#244080', '#2e5aa8', '#4a80c8', '#70a8e0', '#a0d0f0', '#e0f4ff', '#3a3060', '#5a5090', '#8a80c0'],
 };
 
-const TIPOS = { corte: 0, fade: 1, dither: 2, iris: 3, pixelizar: 4 };
+const TIPOS = { corte: 0, fade: 1, dither: 2, iris: 3, pixelizar: 4, branco: 5 };   // branco: a imagem some num pontilhado branco (morte/renascer no isekai)
 
 const FRAG = /* glsl */ `
 uniform sampler2D tCena;
@@ -78,6 +78,7 @@ void main() {
       if (length(px + 0.5 - uCentro) > raio) c = vec3(0.0);
     }
     else if (uTipo == 4) c *= 1.0 - smoothstep(0.6, 1.0, uFade);
+    else if (uTipo == 5) { if (bay < uFade * 1.02) c = vec3(1.0); else c = mix(c, vec3(1.0), uFade * 0.5); }
   }
 
   if (uFinal == 1 && uUsaPaleta > 0) {

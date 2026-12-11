@@ -11,7 +11,7 @@ Gerado por `npm run catalogo` (não edite à mão). ✅ = aprovado · 🧪 = pro
 
 Prioridade quando o nome se repete: projeto > biblioteca > protótipos.
 
-## Sprites (333)
+## Sprites (348)
 
 Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 
@@ -415,10 +415,10 @@ Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 
 | Sprite | Status | Estados | Tamanho |
 |---|---|---|---|
-| `cogumelo-davi` | 🧪 protótipo | parado, assustado, assustado-andando, assustado-correndo, assustado-pulando, tremendo, sem-chapeu, sem-chapeu-andando, sem-chapeu-correndo, sem-chapeu-pulando, sem-chapeu-tremendo, sem-chapeu-inspira, sem-chapeu-espirro, espirro-antes, espirro, feliz, feliz-andando, feliz-correndo, feliz-pulando, grande, grande-andando, grande-correndo, grande-pulando, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug, assustado-rosto-feliz, feliz-rosto-feliz, grande-rosto-feliz, sem-chapeu-rosto-feliz, assustado-rosto-rindo, feliz-rosto-rindo, grande-rosto-rindo, sem-chapeu-rosto-rindo, assustado-rosto-triste, feliz-rosto-triste, grande-rosto-triste, sem-chapeu-rosto-triste, assustado-rosto-chorando, feliz-rosto-chorando, grande-rosto-chorando, sem-chapeu-rosto-chorando, assustado-rosto-bravo, feliz-rosto-bravo, grande-rosto-bravo, sem-chapeu-rosto-bravo, assustado-rosto-surpreso, feliz-rosto-surpreso, grande-rosto-surpreso, sem-chapeu-rosto-surpreso, assustado-rosto-assustado, feliz-rosto-assustado, grande-rosto-assustado, sem-chapeu-rosto-assustado, assustado-rosto-envergonhado, feliz-rosto-envergonhado, grande-rosto-envergonhado, sem-chapeu-rosto-envergonhado, assustado-rosto-pensativo, feliz-rosto-pensativo, grande-rosto-pensativo, sem-chapeu-rosto-pensativo | 32×31 |
-| `cogumelo-comum` | 🧪 protótipo | parado | 18×20 |
-| `cogumelo-roxo` | 🧪 protótipo | parado | 18×20 |
-| `cogumelo-verde` | 🧪 protótipo | parado | 18×20 |
+| `cogumelo-davi` | 🧪 protótipo | parado, assustado, assustado-andando, assustado-correndo, assustado-pulando, tremendo, sem-chapeu, sem-chapeu-andando, sem-chapeu-correndo, sem-chapeu-pulando, sem-chapeu-tremendo, sem-chapeu-inspira, sem-chapeu-espirro, espirro-antes, espirro, feliz, feliz-andando, feliz-correndo, feliz-pulando, deitado, deitado-acordando, rolando, caido-lado, reverencia, empurrar, grande, grande-andando, grande-correndo, grande-pulando, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug, assustado-rosto-feliz, feliz-rosto-feliz, grande-rosto-feliz, sem-chapeu-rosto-feliz, assustado-rosto-rindo, feliz-rosto-rindo, grande-rosto-rindo, sem-chapeu-rosto-rindo, assustado-rosto-triste, feliz-rosto-triste, grande-rosto-triste, sem-chapeu-rosto-triste, assustado-rosto-chorando, feliz-rosto-chorando, grande-rosto-chorando, sem-chapeu-rosto-chorando, assustado-rosto-bravo, feliz-rosto-bravo, grande-rosto-bravo, sem-chapeu-rosto-bravo, assustado-rosto-surpreso, feliz-rosto-surpreso, grande-rosto-surpreso, sem-chapeu-rosto-surpreso, assustado-rosto-assustado, feliz-rosto-assustado, grande-rosto-assustado, sem-chapeu-rosto-assustado, assustado-rosto-envergonhado, feliz-rosto-envergonhado, grande-rosto-envergonhado, sem-chapeu-rosto-envergonhado, assustado-rosto-pensativo, feliz-rosto-pensativo, grande-rosto-pensativo, sem-chapeu-rosto-pensativo | 32×31 |
+| `cogumelo-comum` | 🧪 protótipo | parado, tremendo, abaixado, abaixado-tremendo | 18×20 |
+| `cogumelo-roxo` | 🧪 protótipo | parado, tremendo, abaixado, abaixado-tremendo | 18×20 |
+| `cogumelo-verde` | 🧪 protótipo | parado, tremendo, abaixado, abaixado-tremendo | 18×20 |
 | `goblin` | 🧪 protótipo | parado, anotando, feliz, rindo, alerta, conjurar | 30×48 |
 | `goblin-mago` | 🧪 protótipo | parado, anotando, feliz, rindo, alerta, conjurar | 30×48 |
 | `heroi-aventureiro` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
@@ -432,9 +432,9 @@ Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 | `chapeu-davi` | 🧪 protótipo | parado, grande | 32×16 |
 | `encapuzado` | 🧪 protótipo | parado, falando, apontar, olhos, extrair | 30×52 |
 | `beto` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
-| `rede-beto` | 🧪 protótipo | parado, ombro, chapeu | 26×38 |
-| `cogumelo-pipo` | 🧪 protótipo | parado, tremendo, abaixado, abaixado-tremendo, dormindo, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 24×27 |
-| `cogumelo-lili` | 🧪 protótipo | parado, tremendo, abaixado, abaixado-tremendo, dormindo, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 24×27 |
+| `rede-beto` | 🧪 protótipo | parado, ombro, chapeu, pegou, escapa, golpe | 26×38 |
+| `cogumelo-pipo` | 🧪 protótipo | parado, tremendo, abaixado, abaixado-tremendo, dormindo, desmaiado, batendo-pe, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 24×27 |
+| `cogumelo-lili` | 🧪 protótipo | parado, tremendo, abaixado, abaixado-tremendo, dormindo, desmaiado, batendo-pe, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 24×27 |
 | `pergaminho-monstro` | 🧪 protótipo | parado, aceso | 44×46 |
 | `quadro-missoes` | 🧪 protótipo | parado, dobro | 48×44 |
 | `heroi-brutos` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
@@ -447,6 +447,21 @@ Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 | `pedra-musgo` | 🧪 protótipo | parado | 24×14 |
 | `raio-luz` | 🧪 protótipo | parado | 40×96 |
 | `pergaminho-historia` | 🧪 protótipo | parado, monstro, aceso, caca | 232×144 |
+| `davi-humano` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
+| `menina-bola` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
+| `cogumelinho` | 🧪 protótipo | parado, tremendo, feliz, abaixado | 14×14 |
+| `cogumelinho-roxo` | 🧪 protótipo | parado, tremendo, feliz, abaixado | 14×14 |
+| `cogumelinho-verde` | 🧪 protótipo | parado, tremendo, feliz, abaixado | 14×14 |
+| `cogumelinhos-abraco` | 🧪 protótipo | parado, tremendo, feliz | 34×15 |
+| `heroi-brutos-dormindo` | 🧪 protótipo | parado | 52×34 |
+| `heroi-tina-dormindo` | 🧪 protótipo | parado | 52×30 |
+| `heroi-denis-dormindo` | 🧪 protótipo | parado | 52×30 |
+| `mosquito` | 🧪 protótipo | parado, voando, dormindo | 9×8 |
+| `passarinho` | 🧪 protótipo | parado, voando | 11×10 |
+| `folha-grande` | 🧪 protótipo | parado | 30×24 |
+| `folha-seca` | 🧪 protótipo | parado, seca, esfarela, terra, broto, virando | 16×14 |
+| `caneca` | 🧪 protótipo | parado | 9×10 |
+| `poca-reflexo` | 🧪 protótipo | parado, surpreso | 160×100 |
 
 ## Personagens
 
@@ -531,6 +546,9 @@ Uso: `{ "id": "x", "personagem": "nome" }`
 | `encapuzado` | 🧪 protótipo | `encapuzado` | 0.7 |
 | `beto` | 🧪 protótipo | `beto` | 1.25 |
 | `cogumelo-pipo` | 🧪 protótipo | `cogumelo-pipo` | 1.7 |
+| `davi-humano` | 🧪 protótipo | `davi-humano` | 1.2 |
+| `menina-bola` | 🧪 protótipo | `menina-bola` | 1.5 |
+| `cogumelinho` | 🧪 protótipo | `cogumelinho` | 1.9 |
 | `cogumelo-lili` | 🧪 protótipo | `cogumelo-lili` | 1.65 |
 | `heroi-brutos` | 🧪 protótipo | `heroi-brutos` | 0.8 |
 | `heroi-tina` | 🧪 protótipo | `heroi-tina` | 1.15 |

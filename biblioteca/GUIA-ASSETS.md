@@ -281,6 +281,17 @@ nem a moeda oficial do Roblox; o nome "Roblox" pode aparecer na narração/títu
 - **`taverna-guilda`**: a taverna com o quadro de missões, o pergaminho, estandarte e tocha. Encapuzado em x ~-0.6, z 2.6; gente na frente
   em z -0.4..1.6 (atrás das mesas fica coberta).
 
+### Isekai — leva 3 (episódio longo: mundo normal e primeiros dias) 🧪
+- **`davi-humano`**: o Davi antes de renascer (15 anos, pequeno; camiseta vermelha de bolinhas e mochila bege = as cores do cogumelo). Poses do gerador (andar, correr, espirro, expressões). **`menina-bola`**: a menina que ele salva (com o sprite `bola`).
+- **`cogumelo-davi`** ganhou `deitado` (olhos fechados), `deitado-acordando` (toca uma vez), `rolando` (gira, para a piada do toco), `caido-lado`, `reverencia` (o chapéu tomba para a frente; toca uma vez) e `empurrar` (inclinado, abrindo as redes com a cabeça).
+- **`cogumelinho`** (o menorzinho; também `-roxo`/`-verde` = os irmãos): parado, andando, correndo, tremendo, feliz, abaixado. **`cogumelinhos-abraco`**: os três abraçados (tremendo/feliz).
+- **`rede-beto`** ganhou `pegou` (o menorzinho dentro), `escapa` (ele escorrega pelo buraco; toca uma vez e a rede fica vazia — depois ponha o `cogumelinho` correndo no chão) e `golpe` (a rede descendo).
+- **`cogumelo-comum`** ganhou `tremendo`, `abaixado` e `abaixado-tremendo`. **`cogumelo-pipo`** `desmaiado`; **`cogumelo-lili`** `batendo-pe`.
+- **`heroi-brutos-dormindo`**, **`heroi-tina-dormindo`**, **`heroi-denis-dormindo`**: deitados com "zzz" subindo (cabeça à direita).
+- **`mosquito`** (voando/dormindo — a pista do espirro), **`passarinho`** (parado/voando), **`folha-grande`** (a sombrinha do Pipo), **`folha-seca`** (seca → esfarela → terra → broto; `virando` toca a sequência), **`caneca`** (na mão com `sobre`).
+- **`poca-reflexo`**: CLOSE com `"tela": true` + `"escurecer"` (160x100): o Davi refletido na água; parado e surpreso.
+- **Transição `"branco"`**: a cena some num pontilhado branco (a morte do Davi e o acordar no outro mundo). Folha de prévia: `prototipos/isekai-leva3.png`.
+
 ### Não usar sem pedido do usuário
 Cenários laterais (`escola`, `padaria`, `cidade-rpg`, `vila`...), a avenida e o modo 3D. Eles existem, mas a regra
 do canal é o diorama.

@@ -253,7 +253,7 @@ export async function conferir(nome) {
   } else {
     // sem "momento": heurística — mesmo lugar + mesmo enquadramento + sem pulo de tempo ("salto" ou iris/pixelizar)
     const mesmoLugar = (a, b) => local(a) === local(b) && Math.abs(camX(a) - camX(b)) < 6
-      && !bruto.cenas[b.indice]?.salto && b.transicao !== 'iris' && b.transicao !== 'pixelizar';
+      && !bruto.cenas[b.indice]?.salto && b.transicao !== 'iris' && b.transicao !== 'pixelizar' && b.transicao !== 'branco';
     // erro clássico: a pessoa está na cena, SOME na seguinte (sem sair) e REAPARECE logo depois, no mesmo lugar
     for (let i = 0; i + 2 < r.cenas.length; i++) {
       const a = r.cenas[i];

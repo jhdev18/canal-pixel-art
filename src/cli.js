@@ -253,7 +253,7 @@ SPRITES:     heroi, amiga, velho, guarda, crianca, pessoa (com "cores"), mago, s
 AÇÕES:       ${Object.keys(DURACAO_PADRAO).join(', ')}
 CLIMAS:      chuva, neve, vagalumes, brasas, poeira, folhas, calor, neblina, polen, nenhum
 VISTAS:      diorama (padrão: rua desenhada 2:1; com "comodo" = interior), lateral, 3d (guardado), avenida (perspectiva)
-TRANSIÇÕES:  dither, fade, iris, pixelizar, corte
+TRANSIÇÕES:  dither, fade, iris, pixelizar, branco, corte
 PALETAS:     nenhuma (padrão), posterizar, retro32, verde4, sepia, noir, quente, fria
 EMOÇÕES:     !, ?, coracao, ..., zzz
 EFEITOS:     ${NOMES_SONS.filter((n) => !AMBIENTES.includes(n)).join(', ')}

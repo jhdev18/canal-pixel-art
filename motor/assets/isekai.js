@@ -54,7 +54,28 @@ function rostoTico(p, cx, cy, e) {   // cy = linha dos olhos; olhos 2x2 em x -4.
   }
   if (boch) bochechas(false);
 }
-function tico({ chapeu = 'normal', perna = 'parado', face = 'normal', dy = 0, dx = 0 } = {}) {
+// ---------------------------------------------------------------- utilidades: girar / deitar / inclinar um quadro pronto
+export function girar(q, voltas = 1) {   // gira de 90 em 90 graus (sentido horário) num quadro quadrado (o centro não pula)
+  const L = Math.max(q.w, q.h), o = new Pix(L, L), ox = (L - q.w) >> 1, oy = L - q.h;
+  for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) { const i = (y * q.w + x) * 4; if (!q.d[i + 3]) continue;
+    let X = x + ox, Y = y + oy; for (let k = 0; k < ((voltas % 4) + 4) % 4; k++) [X, Y] = [L - 1 - Y, X];
+    o.set(X, Y, [q.d[i], q.d[i + 1], q.d[i + 2]]); }
+  return o;
+}
+export function deitar(q, voltas = 1) {   // gira e corta o vazio de baixo, para o corpo encostar no chão
+  const r = girar(q, voltas); let base = r.h - 1;
+  while (base > 0 && ![...Array(r.w).keys()].some((x) => r.d[(base * r.w + x) * 4 + 3])) base--;
+  let topo = 0; while (topo < base && ![...Array(r.w).keys()].some((x) => r.d[(topo * r.w + x) * 4 + 3])) topo++;   // e o vazio de cima
+  const t = new Pix(r.w, base - topo + 1); t.d.set(r.d.subarray(topo * r.w * 4, (base + 1) * r.w * 4)); return t;
+}
+export function inclinar(q, k) {   // o topo vai k px para o lado (o pé fica parado): empurrar, fazer força
+  const o = new Pix(q.w + Math.abs(k), q.h);
+  for (let y = 0; y < q.h; y++) { const d = Math.round(k * (1 - y / (q.h - 1))) + (k < 0 ? -k : 0);
+    for (let x = 0; x < q.w; x++) { const i = (y * q.w + x) * 4; if (q.d[i + 3]) o.set(x + d, y, [q.d[i], q.d[i + 1], q.d[i + 2]]); } }
+  return o;
+}
+
+function tico({ chapeu = 'normal', perna = 'parado', face = 'normal', dy = 0, dx = 0, curva = 0 } = {}) {
   const W = 32, H = 31, p = new Pix(W, H), cx = 16 + dx, oy = dy + (perna === 'pulo' ? -1 : 0);
   const cy = 13 + oy, r = 6.75, sy = cy + r + 0.5;   // centro do chapéu e do caule
   p.elipse(cx, sy, r, r, (x, y, ex, ey) => Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.8 - ex * 0.3, x, y));
@@ -67,6 +88,11 @@ function tico({ chapeu = 'normal', perna = 'parado', face = 'normal', dy = 0, dx
     const xq = cx + px, pe = y0 + 1 + ergue;   // perninha curta (pedido do usuário: menores)
     p.ret(xq, y0 - 1, 1, pe - (y0 - 1), '#6e4e34');
     p.elipse(xq + 0.5, pe + 0.2, 1.6, 1.2, (xx, yy, ex, ey) => (ey < -0.2 && ex < 0.2 ? '#8a5a3a' : '#5a3424'));
+  }
+  if (curva) {   // reverência: o rosto abaixa um pouco e o chapéu tomba para a frente, cobrindo os olhos
+    rostoTico(p, cx, Math.round(sy - 1.5) + 1, face);
+    chapeuTico(p, cx, cy + curva, false, CHAPEU);
+    return p.contorno(K);
   }
   if (chapeu === 'sem') {   // careca: topo do caule à mostra (cômico)
     p.elipse(cx, sy - r + 1.5, 6, 2.6, (x, y, ex, ey) => (ey < -0.2 ? CAULE.luz : CAULE.base));
@@ -98,6 +124,16 @@ function spriteTico() {
   anims['espirro-antes'] = { q: [add({ face: 'inspira', dy: -1 })], fps: 1 };   // ação "espirrar" (com chapéu)
   anims.espirro = { q: [add({ face: 'espirro', dy: 1 })], fps: 1 };
   grupo('feliz', 'normal', 'feliz');
+  // leva 3 (longo): acordar deitado no chão, rolar toco abaixo, caído de lado, reverência e empurrar a rede com a cabeça
+  anims.deitado = { q: [add({ face: 'dormindo' })].map((n) => n), fps: 1 }; quadros[anims.deitado.q[0]] = deitar(quadros[anims.deitado.q[0]], 3);
+  const acorda = [add({ face: 'dormindo' }), add({}), add({ face: 'surpreso' })]; acorda.forEach((n) => { quadros[n] = deitar(quadros[n], 3); });
+  anims['deitado-acordando'] = { q: [acorda[0], acorda[0], acorda[1], acorda[0], acorda[1], acorda[1], acorda[2]], fps: 4, unica: true };
+  const rola = [0, 1, 2, 3].map((k) => { const n = add({ face: 'assustado' }); quadros[n] = girar(quadros[n], k); return n; });
+  anims.rolando = { q: rola, fps: 12 };
+  anims['caido-lado'] = { q: [add({ face: 'assustado' })], fps: 1 }; quadros[anims['caido-lado'].q[0]] = deitar(quadros[anims['caido-lado'].q[0]], 1);
+  anims.reverencia = { q: [add({ face: 'feliz' }), add({ face: 'feliz', curva: 3 }), add({ face: 'feliz', curva: 5 })], fps: 5, unica: true };
+  const emp = [add({ face: 'bravo' }), add({ face: 'bravo', perna: 'a' }), add({ face: 'bravo', perna: 'b' })]; emp.forEach((n, i) => { quadros[n] = inclinar(quadros[n], i ? 4 : 3); });
+  anims.empurrar = { q: [emp[0], emp[1], emp[0], emp[2]], fps: 6 };
   grupo('grande', 'grande', 'feliz');
   const s = { quadros, anims, sombra: true, personagem: true };
   adicionarExpressoes(s, (e) => [tico({ face: e }), tico({ face: e, dy: 1 })]);
@@ -111,24 +147,29 @@ function spriteTico() {
 const ROSTOS_DAVI = ['feliz', 'rindo', 'triste', 'chorando', 'bravo', 'surpreso', 'assustado', 'envergonhado', 'pensativo'];
 
 // ---------------------------------------------------------------- cogumelo comum (os da floresta, 18x20)
-function cogumeloComum({ perna = 'parado', dy = 0, cor = 0 } = {}) {
-  const W = 18, H = 20, p = new Pix(W, H), cx = 9;
+function cogumeloComum({ perna = 'parado', dy = 0, cor = 0, dx = 0, abaixado = false, medo = false } = {}) {
+  const W = 18, H = 20, p = new Pix(W, H), cx = 9 + dx;
+  if (abaixado) dy += 3;   // escondido: chapéu quase no chão, pernas dobradas
   const pal = [{ luz: '#e0a060', base: '#b8743a', sombra: '#7a4a24', bola: '#f6e4c0', bolaSombra: '#d8c4a0' },
     { luz: '#c8a0e0', base: '#9a6ab8', sombra: '#5a3a7a', bola: '#f0e4f8', bolaSombra: '#d0c0e0' },
     { luz: '#a0d080', base: '#6aa850', sombra: '#3a6a2a', bola: '#f0f8e0', bolaSombra: '#d0e0c0' }][cor];
   p.elipse(cx, 13 + dy, 4.5, 4.5, (x, y, ex, ey) => Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.8 - ex * 0.3, x, y));
   const pernas = { parado: [[-2.5, 0], [1.5, 0]], a: [[-2.5, -1], [1.5, 0]], b: [[-2.5, 0], [1.5, -1]] }[perna];
-  for (const [px, py] of pernas) p.ret(cx + px, 17 + py + dy, 1.6, 2, '#8a6a4a');
+  if (!abaixado) for (const [px, py] of pernas) p.ret(cx + px, 17 + py + dy, 1.6, 2, '#8a6a4a');
   const cy = 6 + dy;
   p.elipse(cx, cy, 7.5, 5.5, (x, y, ex, ey) => (y > cy + 1 ? null : Pix.tom([pal.sombra, pal.base, pal.luz], 0.75 - ey * 0.55 - ex * 0.25, x, y)));
   for (const [bx, by, r] of [[-3.5, -1, 1.3], [0.5, -3, 1.5], [3.8, -1, 1.2]]) p.circulo(cx + bx, cy + by, r, pal.bola);
   for (let x = cx - 6; x <= cx + 6; x++) p.set(x, cy + 1, pal.sombra);
   p.set(cx - 2, 12 + dy, K); p.set(cx + 2, 12 + dy, K); p.set(cx, 14 + dy, '#5a2020');   // rostinho bobo
+  if (medo) { p.set(cx - 1, 14 + dy, '#5a2020'); p.set(cx + 1, 14 + dy, '#5a2020'); p.set(cx + 4, 11 + dy, '#9ad8ff'); }   // boca tremida e gota
   return p.contorno(K);
 }
 function spriteCogumeloComum(cor) {
   const quadros = [0, 1, 2, 3].map((k) => cogumeloComum({ cor, dy: k === 1 ? 1 : 0, perna: k === 2 ? 'a' : k === 3 ? 'b' : 'parado' }));
-  return { quadros, anims: { parado: { q: [0, 0, 1, 1], fps: 3 }, andando: { q: [2, 0, 3, 0], fps: 8 }, correndo: { q: [2, 0, 3, 0], fps: 14 }, pulando: { q: [2], fps: 1 } }, sombra: true, personagem: true };
+  quadros.push(cogumeloComum({ cor, medo: true, dx: -1 }), cogumeloComum({ cor, medo: true, dx: 1 }), cogumeloComum({ cor, abaixado: true }),
+    cogumeloComum({ cor, abaixado: true, medo: true, dx: -1 }), cogumeloComum({ cor, abaixado: true, medo: true, dx: 1 }));
+  return { quadros, anims: { parado: { q: [0, 0, 1, 1], fps: 3 }, andando: { q: [2, 0, 3, 0], fps: 8 }, correndo: { q: [2, 0, 3, 0], fps: 14 }, pulando: { q: [2], fps: 1 },
+    tremendo: { q: [4, 5], fps: 16 }, abaixado: { q: [6], fps: 1 }, 'abaixado-tremendo': { q: [7, 8], fps: 16 } }, sombra: true, personagem: true };
 }
 
 // ---------------------------------------------------------------- GOBLIN BRUXO, o rival da série (30x48)
@@ -264,6 +305,7 @@ function spriteGoblin(desenho) {
 
 // ---------------------------------------------------------------- heróis aventureiros (gerador de pessoas) + deitados (dormindo)
 // Desenho próprio: armadura de couro, capa curta, cabelos e cores diferentes (nada de túnica verde nem gorro pontudo).
+export { deitado as deitadoPreset, tico };
 export const HEROIS = {
   'heroi-aventureiro': { cores: { pele: '#f0c4a0', cabelo: '#c8562a', tronco: '#8a5a34', calca: '#3a3a4a', sapato: '#4a3424', capa: '#c8383a', cinto: '#4a2a1a' },
     cabelo: 'bagunçado', capa: true, cinto: true, baixo: 'calca' },

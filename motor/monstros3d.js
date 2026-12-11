@@ -577,6 +577,7 @@ export class Composicao {
             else if (uTipo == 2) vis = bay < uFade*1.02 ? 0.0 : 1.0 - uFade*0.5;
             else if (uTipo == 3) vis = length(cel + 0.5 - uCentro) > (1.0 - uFade)*length(uRes)*0.62 ? 0.0 : 1.0;
             else if (uTipo == 4) vis = 1.0 - smoothstep(0.6, 1.0, uFade);
+            else if (uTipo == 5) vis = bay < uFade*1.02 ? 0.0 : 1.0 - uFade*0.5;
           }
           m *= vis;
           m.rgb = mix(m.rgb, vec3(m.a), uFlash);
@@ -591,4 +592,4 @@ export class Composicao {
     this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   }
 }
-export const TIPOS_TRANSICAO = { corte: 0, fade: 1, dither: 2, iris: 3, pixelizar: 4 };
+export const TIPOS_TRANSICAO = { corte: 0, fade: 1, dither: 2, iris: 3, pixelizar: 4, branco: 5 };
