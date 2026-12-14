@@ -29,7 +29,7 @@ a **rede** (do Beto, furada → dos heróis, cheia → o Davi solta os amigos), 
 ---
 
 ## ATO 1 — Gancho (0:00–0:10)
-1. *(close zoom 2: espada descendo no Davi cogumelo, chapéu voando, SFX no quadro 0; título "REENCARNEI COMO COGUMELO" já no quadro 0)* E se você morresse e renascesse como o monstro mais fraco desse mundo?
+1. *(close zoom 2: espada descendo no Davi cogumelo, chapéu voando, SFX no quadro 0; título "REENCARNEI COMO COGUMELO" já no quadro 0)* E se você morresse e virasse o monstro mais fraco desse mundo?
 2. *(Davi correndo a passinhos, seis heróis atrás)* E o mundo inteiro estivesse tentando te capturar?
 3. *(close no rosto do Davi cogumelo, assustado → transição `branco` para o Davi humano no ponto de ônibus)* Esse é o Davi. Uma semana antes, ele era um garoto de quinze anos.
 

@@ -14,3 +14,4 @@ os roteiros deles receberam ajustes à mão depois do script. Para um vídeo nov
 - `cena()` + `salvar()` do `nm.mjs` centralizam a câmera do `vertical` sozinhos (mesma conta do `[centro]` do `npm run conferir`).
   `foco: 'id'` / `['a','b']` escolhe em quem centrar; figurantes não puxam a câmera.
 - Roteiros antigos ou feitos à mão: `node ferramentas/roteiros/centrar-shorts.mjs <projeto>` (`--ver` só mostra).
+- `c20-davi-longo.mjs`: isekai do Davi, EPISÓDIO LONGO 1 (16:9, ~6:15, 128 cenas, sem legenda gravada) → `projetos/isekai-davi-longo-01` (texto e direção no ROTEIRO.md).
