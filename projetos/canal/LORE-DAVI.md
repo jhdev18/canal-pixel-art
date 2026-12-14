@@ -172,7 +172,11 @@ Os esporos podem ganhar cores novas com o despertar (amarelo, rosa...), mas semp
   com os dois renascidos.
 - **Os dois "campeões" se enfrentam** (o aluno do ancião × o aluno do goblin) — o confronto de uma temporada futura.
 - Pode ter sido escolhido pelo goblin justamente por ser de fora ("conhece as regras do jogo" — faz anotações, fala de níveis e XP).
-- Não usar antes de fechar a 1ª temporada (pedido do usuário: ideia guardada).
+- **Quem é: o Vítor** (plantado no ep. longo 1, ato 1b — pedido do usuário, 14/12/2026): o maior da turma do Davi, que **sempre pegava o lugar de
+  alguém** (o oposto do Davi, que sempre entrava na frente dos outros — o mesmo par "dá × tira" do rei e do goblin). Foi ele quem chutou a bola
+  da menina para a rua, e era o único parado olhando quando tudo ficou branco. Nada é explicado no ep. 1: como e quando ele morre/renasce,
+  e por que o goblin o escolhe, ficam para depois. Sprite humano: a criar (moletom escuro com um detalhe verde, a cor do goblin).
+- Não usar antes de fechar a 1ª temporada (pedido do usuário: ideia guardada) — fora a semente do Vítor no ato 1b.
 
 ## Ordem das revelações (uma por episódio)
 | Ep. | Revelação nova | Gancho |
