@@ -124,8 +124,6 @@ function redeBeto(estado = 'parado') {
   const W = 26, H = 38, p = new Pix(W, H), M = '#9a6a3a', m = '#6a4424', R = '#d8c8a0', r = '#a8946a';
   const esc = { escapa1: 1, escapa2: 2, escapa3: 3 }[estado] || 0;   // o menorzinho escorregando pelo buraco (1 → 3)
   const saco = (cx, cy) => {
-    if (estado === 'pegou') { const t = new Pix(W, H); miniCogumelo(t, cx, cy + 7, { face: 'medo' }); t.contorno(K); colar(p, t); }
-    if (esc) { const t = new Pix(W, H); miniCogumelo(t, cx, cy + 6 + esc * 4, { face: esc === 3 ? 'medo' : 'apertado' }); t.contorno(K); colar(p, t); }
     if (estado === 'chapeu') {   // o chapéu vermelho do Davi aparecendo dentro do saco
       p.elipse(cx, cy + 3, 6, 4, (x, y, ex, ey) => (y < cy + 1 ? null : Pix.tom(['#a82a2a', '#e8483a', '#ff8a6a'], 0.7 - ey * 0.5, x, y)));
       p.set(cx - 2, cy + 4, '#fff8ec'); p.set(cx + 2, cy + 5, '#fff8ec');
@@ -137,6 +135,12 @@ function redeBeto(estado = 'parado') {
     });
     for (let a = 0; a < 48; a++) { const t = (a / 48) * Math.PI * 2; if (Math.sin(t) < -0.1) p.set(cx + Math.cos(t) * 7, cy + 2 + Math.sin(t) * 2, R); }   // aro (torto)
     p.set(cx - 7, cy + 2, R); p.set(cx + 7, cy + 3, R); p.set(cx + 6, cy + 4, R);
+    // o menorzinho, por cima da malha para dar para ver: preso no saco (pegou) ou escorregando pelo buraco e caindo para o lado (escapa 1 → 3)
+    const mini = (x, y, face) => { const t = new Pix(W, H); miniCogumelo(t, x, y, { face }); t.contorno(K); colar(p, t); };
+    if (estado === 'pegou') mini(cx, cy + 7, 'medo');
+    if (esc === 1) mini(cx, cy + 9, 'apertado');
+    if (esc === 2) mini(cx + 3, cy + 14, 'apertado');
+    if (esc === 3) mini(cx + 7, cy + 22, 'medo');
   };
   if (estado === 'golpe') {   // a rede descendo num golpe: cabo deitado na diagonal, o saco de boca para baixo na ponta
     for (let k = 0; k < 16; k++) { p.set(3 + k, 36 - Math.round(k * 0.9), M); p.set(4 + k, 36 - Math.round(k * 0.9), m); }
