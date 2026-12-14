@@ -113,11 +113,12 @@ export function miniCogumelo(p, cx, by, { face = 'normal', perna = 'parado', cor
   const cy = by - 8 + d;
   p.elipse(cx, cy, 5.5, 3.8, (x, y, ex, ey) => (y > cy + 1 ? null : Pix.tom([sb, b, l], 0.75 - ey * 0.55 - ex * 0.25, x, y)));
   p.set(cx - 2, cy - 1, bola); p.set(cx + 1, cy - 2, bola); p.set(cx + 2, cy - 2, bola); p.set(cx + 3, cy, bola);
-  const ey = by - 5 + d;
-  if (face === 'feliz') { p.set(cx - 2, ey, K); p.set(cx + 1, ey, K); p.set(cx - 1, ey + 2, '#5a2020'); p.set(cx, ey + 2, '#5a2020'); }
-  else if (face === 'apertado') { p.set(cx - 2, ey, K); p.set(cx - 1, ey + 1, K); p.set(cx + 1, ey + 1, K); p.set(cx + 2, ey, K); p.set(cx, ey + 2, '#5a2020'); }   // > <
-  else { p.set(cx - 2, ey, K); p.set(cx - 2, ey - 1, K); p.set(cx + 1, ey, K); p.set(cx + 1, ey - 1, K); p.set(cx - 2, ey - 1, '#ffffff');
-    if (face === 'medo') { p.set(cx - 1, ey + 2, '#5a2020'); p.set(cx, ey + 3, '#5a2020'); p.set(cx + 3, ey - 1, '#9ad8ff'); } else p.set(cx, ey + 2, '#5a2020'); }
+  // rosto simétrico (o caule ocupa cx-3..cx+2): olhos de 1 px em cx-2 e cx+1, boca de 2 px em cx-1..cx
+  const ey = by - 5 + d, B = '#5a2020', olho = (y0, alto) => { for (const x of [cx - 2, cx + 1]) for (let k = 0; k < alto; k++) p.set(x, y0 + k, K); };
+  if (face === 'feliz') { olho(ey, 1); p.set(cx - 1, ey + 2, B); p.set(cx, ey + 2, B); p.set(cx - 3, ey + 1, '#f08a8a'); p.set(cx + 2, ey + 1, '#f08a8a'); }
+  else if (face === 'apertado') { olho(ey, 1); p.set(cx - 3, ey - 1, K); p.set(cx + 2, ey - 1, K); p.set(cx - 1, ey + 2, B); p.set(cx, ey + 2, B); }   // > < espremido
+  else if (face === 'medo') { olho(ey - 1, 2); p.set(cx - 1, ey + 2, K); p.set(cx, ey + 2, K); p.set(cx - 3, ey - 1, '#9ad8ff'); }   // boca aberta escura e gota de suor
+  else { olho(ey - 1, 2); p.set(cx - 1, ey + 2, '#c86a6a'); p.set(cx, ey + 2, '#c86a6a'); }
 }
 
 function redeBeto(estado = 'parado') {
