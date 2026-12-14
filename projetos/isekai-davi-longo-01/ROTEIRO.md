@@ -19,12 +19,12 @@ O goblin aparece como pista em 3 momentos; as provas e a vila cogumelo ficam for
 | outros 3 heróis | mesmos sprites, `figurante` | completam os seis |
 | goblin bruxo | `goblin` + `fogo-fatuo` verde | pista/ameaça escondida |
 | Davi humano | `davi-humano` (protótipo) | o Davi antes de morrer (ato 1b) |
-| Vítor | **sprite novo (perguntar)** — enquanto isso um morador genérico | o maior da turma, que sempre pega o lugar de alguém; **semente do futuro aprendiz do goblin** (ver a lore); só aparece no ato 1b, sem explicação |
+| Vítor | `vitor-humano` (protótipo) | o maior da turma, que sempre pega o lugar de alguém; **semente do futuro aprendiz do goblin** (ver a lore); só aparece no ato 1b, sem explicação |
 | menina da bola | `menina-bola` (protótipo) | a menina que o Davi salva |
 **Lugares:** `rua-transito` (o mundo normal, só no ato 1b, de dia), `floresta-isekai` (quase tudo), `vila-medieval` (a vila dos humanos, de dia), `taverna-diorama` (a guilda/reunião).
 **Objetos que contam a história (3+ vezes):** o **chapéu do Davi** (apresentado → arrancado → volta maior → callback com o Beto),
 a **rede** (do Beto, furada → dos heróis, cheia → o Davi solta os amigos), as **almas verdes** (pista → ameaça → fim).
-**Asset novo? SIM, 1 (perguntar antes):** o **Vítor humano** (maior e mais largo que o Davi, moletom escuro com um detalhe verde — a cor do goblin, como pista). O Davi humano e a menina já existem (protótipos).
+**Assets novos (protótipos):** `davi-humano`, `vitor-humano`, `menina-bola`, cogumelinhos, poça e o resto da leva 3.
 
 ---
 

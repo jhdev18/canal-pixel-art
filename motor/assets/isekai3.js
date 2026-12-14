@@ -1,6 +1,6 @@
 // PROTÓTIPOS (aguardando aprovação) — série ISEKAI do Davi, leva 3 (episódio longo, pedido do usuário em 11/12/2026):
 //   davi-humano (o Davi antes de renascer: garoto pequeno, camiseta vermelha de bolinhas e mochila bege — as cores do cogumelo),
-//   menina-bola (a menina que ele salva), cogumelinho (o "menorzinho" e os irmãos) + cogumelinhos-abraco (os três tremendo),
+//   vitor-humano (o maior da turma, moletom cinza com faixa verde), menina-bola (a menina que ele salva), cogumelinho (o "menorzinho" e os irmãos) + cogumelinhos-abraco (os três tremendo),
 //   heróis com nome dormindo (heroi-brutos/-tina/-denis-dormindo, com "zzz"), mosquito, passarinho, folha-grande (a sombra
 //   que o Pipo divide), folha-seca (folha morta → terra → broto), poca-reflexo (a poça enchendo a tela: o Davi se vendo) e caneca.
 //   Estilo próprio (nada copiado de jogos): contorno escuro, poucas cores.
@@ -23,6 +23,19 @@ function bolinhas(q) {   // pontinhos brancos na camiseta vermelha (achada pela 
   return q;
 }
 function spriteDaviHumano() { const s = pessoa(DAVI_H); s.quadros = s.quadros.map((q) => (q && q.d ? bolinhas(q) : q)); return s; }
+// Vítor: o maior da turma, que sempre pega o lugar de alguém (semente do futuro aprendiz do goblin).
+// Moletom cinza-escuro com uma faixa verde no peito (a cor do goblin, como pista), corpo largo, cabelo curto, jeans.
+const VITOR = { cores: { pele: '#d8a07a', cabelo: '#1e1a16', tronco: '#3c3c40', calca: '#3a5a8a', sapato: '#e8e4dc' },
+  cabelo: 'curto', baixo: 'calca', corpo: 'largo' };
+function faixaVerde(q) {   // faixa verde no peito do moletom (achado pela cor cinza do tronco)
+  let y0 = -1, y1 = -1;
+  for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) if (q.d[(y * q.w + x) * 4 + 3]) { if (y0 < 0) y0 = y; y1 = y; }
+  const a = y0 + Math.round((y1 - y0) * 0.52), b = a + 1;
+  for (let y = a; y <= b; y++) for (let x = 0; x < q.w; x++) { const i = (y * q.w + x) * 4, r = q.d[i], g = q.d[i + 1], bl = q.d[i + 2];
+    if (q.d[i + 3] && Math.abs(r - g) < 14 && Math.abs(g - bl) < 18 && r > 28 && r < 110) q.set(x, y, y === a ? '#4ac86a' : '#2e9a4e'); }
+  return q;
+}
+function spriteVitor() { const s = pessoa(VITOR); s.quadros = s.quadros.map((q) => (q && q.d ? faixaVerde(q) : q)); return s; }
 const MENINA = { cores: { pele: '#f0c4a0', cabelo: '#c8622a', tronco: '#f8d040', calca: '#3a8ac8', sapato: '#e84a6a', meia: '#f4f4f4' },
   cabelo: 'rabo-alto', baixo: 'saia', meias: true, mangaCurta: true, corpo: 'crianca' };
 
@@ -155,6 +168,7 @@ function poca(face, onda) {
 registrarSprites({
   'davi-humano': () => spriteDaviHumano(),
   'menina-bola': () => pessoa(MENINA),
+  'vitor-humano': () => spriteVitor(),
   cogumelinho: () => spriteCogumelinho(0),
   'cogumelinho-roxo': () => spriteCogumelinho(1),
   'cogumelinho-verde': () => spriteCogumelinho(2),
@@ -173,6 +187,7 @@ registrarSprites({
     return { quadros, anims: { parado: { q: [0, 1, 2], fps: 3 }, surpreso: { q: [3, 4, 5], fps: 3 }, assustado: { q: [6, 7, 8], fps: 3 } }, sombra: false }; },
 }, { grupo: 'Isekai (o cogumelo Davi)', status: 'protótipo', descricoes: {
   'davi-humano': 'o Davi antes de renascer (15 anos, pequeno para a idade): camiseta vermelha de bolinhas e mochila bege, as cores do cogumelo; poses do gerador (andar, correr, espirro, expressões)',
+  'vitor-humano': 'o Vítor (colega do Davi, o maior da turma, que sempre pega o lugar de alguém): moletom cinza-escuro com faixa verde no peito — a cor do goblin, pista do futuro aprendiz do necromante; poses do gerador',
   'menina-bola': 'a menina pequena que corre atrás da bola (use com o sprite "bola"); rosto-chorando/assustado no susto',
   cogumelinho: 'o MENORZINHO da floresta (bem menor que o cogumelo comum): parado, andando, correndo, tremendo, feliz, abaixado; também cogumelinho-roxo e -verde (os irmãos)',
   'cogumelinhos-abraco': 'os três irmãos cogumelinhos abraçados (o do meio é o menorzinho); parado, tremendo, feliz',

@@ -11,7 +11,7 @@ Gerado por `npm run catalogo` (não edite à mão). ✅ = aprovado · 🧪 = pro
 
 Prioridade quando o nome se repete: projeto > biblioteca > protótipos.
 
-## Sprites (348)
+## Sprites (349)
 
 Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 
@@ -449,6 +449,7 @@ Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 | `pergaminho-historia` | 🧪 protótipo | parado, monstro, aceso, caca | 232×144 |
 | `davi-humano` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
 | `menina-bola` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
+| `vitor-humano` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |
 | `cogumelinho` | 🧪 protótipo | parado, tremendo, feliz, abaixado | 14×14 |
 | `cogumelinho-roxo` | 🧪 protótipo | parado, tremendo, feliz, abaixado | 14×14 |
 | `cogumelinho-verde` | 🧪 protótipo | parado, tremendo, feliz, abaixado | 14×14 |
@@ -547,6 +548,7 @@ Uso: `{ "id": "x", "personagem": "nome" }`
 | `beto` | 🧪 protótipo | `beto` | 1.25 |
 | `cogumelo-pipo` | 🧪 protótipo | `cogumelo-pipo` | 1.7 |
 | `davi-humano` | 🧪 protótipo | `davi-humano` | 1.2 |
+| `vitor-humano` | 🧪 protótipo | `vitor-humano` | 0.9 |
 | `menina-bola` | 🧪 protótipo | `menina-bola` | 1.5 |
 | `cogumelinho` | 🧪 protótipo | `cogumelinho` | 1.9 |
 | `cogumelo-lili` | 🧪 protótipo | `cogumelo-lili` | 1.65 |

@@ -283,6 +283,7 @@ nem a moeda oficial do Roblox; o nome "Roblox" pode aparecer na narração/títu
 
 ### Isekai — leva 3 (episódio longo: mundo normal e primeiros dias) 🧪
 - **`davi-humano`**: o Davi antes de renascer (15 anos, pequeno; camiseta vermelha de bolinhas e mochila bege = as cores do cogumelo). Poses do gerador (andar, correr, espirro, expressões). **`menina-bola`**: a menina que ele salva (com o sprite `bola`).
+- **`vitor-humano`**: o Vítor, colega do Davi no mundo normal (o maior da turma, que sempre pega o lugar de alguém): moletom cinza-escuro com faixa verde no peito (a cor do goblin, pista do futuro aprendiz do necromante — ver a lore), jeans, tênis claro. Poses do gerador. Só no ato 1b do longo, sem explicação.
 - **`cogumelo-davi`** ganhou `deitado` (olhos fechados), `deitado-acordando` (toca uma vez), `rolando` (gira, para a piada do toco), `caido-lado`, `reverencia` (o chapéu tomba para a frente; toca uma vez) e `empurrar` (inclinado, abrindo as redes com a cabeça).
 - **`cogumelinho`** (o menorzinho; também `-roxo`/`-verde` = os irmãos): parado, andando, correndo, tremendo, feliz, abaixado. **`cogumelinhos-abraco`**: os três abraçados (tremendo/feliz).
 - **`rede-beto`** ganhou `pegou` (o menorzinho dentro), `escapa` (ele escorrega pelo buraco; toca uma vez e a rede fica vazia — depois ponha o `cogumelinho` correndo no chão) e `golpe` (a rede descendo).
