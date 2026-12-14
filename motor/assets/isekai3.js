@@ -2,7 +2,7 @@
 //   davi-humano (o Davi antes de renascer: garoto pequeno, camiseta vermelha de bolinhas e mochila bege — as cores do cogumelo),
 //   menina-bola (a menina que ele salva), cogumelinho (o "menorzinho" e os irmãos) + cogumelinhos-abraco (os três tremendo),
 //   heróis com nome dormindo (heroi-brutos/-tina/-denis-dormindo, com "zzz"), mosquito, passarinho, folha-grande (a sombra
-//   que o Pipo divide), folha-seca (folha morta → terra → broto), poca-reflexo (close: o Davi se vendo na poça) e caneca.
+//   que o Pipo divide), folha-seca (folha morta → terra → broto), poca-reflexo (a poça enchendo a tela: o Davi se vendo) e caneca.
 //   Estilo próprio (nada copiado de jogos): contorno escuro, poucas cores.
 import { Pix } from '../pixel.js';
 import { registrarSprites } from '../sprites.js';
@@ -119,23 +119,36 @@ function caneca() {
   return p.contorno('#2a1a10');
 }
 
-// ---------------------------------------------------------------- A POÇA (close com "tela": true; 160x100)
-// A água da floresta com o reflexo do Davi (o sprite dele, de cabeça para baixo e ondulando) — o momento em que ele descobre que virou cogumelo.
+// ---------------------------------------------------------------- A POÇA (close que OCUPA A TELA INTEIRA, como o pergaminho; 320x180)
+// Pedido do usuário: o reflexo enche a tela. Água por todo o quadro (céu e copas das árvores refletidos), beirada de lama e capim
+// só nas bordas, uma folha boiando e o Davi refletido grande (4x), ondulando com os anéis da água. Use "tela": true.
+const AGUA = ['#2a5a7a', '#3a7aa0', '#5aa0c8', '#8ac8e8'];
 function poca(face, onda) {
-  const W = 160, H = 100, p = new Pix(W, H), cx = 80, cy = 52;
-  p.elipse(cx, cy + 3, 74, 40, (x, y, ex, ey) => Pix.tom(['#3a2a1a', '#5a4428', '#6e5634'], 0.5 + ey * 0.3, x, y));           // lama da beirada
-  p.elipse(cx, cy, 68, 35, (x, y, ex, ey) => Pix.tom(['#2a5a7a', '#3a7aa0', '#5aa0c8', '#8ac8e8'], 0.75 - ey * 0.35 - Math.abs(ex) * 0.15, x, y));   // água e céu refletido
-  // reflexo do Davi: o sprite real ampliado 2x, em pé (como quem olha para baixo e se vê), só dentro da água e ondulando de leve
-  const q = tico({ face: face === 'surpreso' ? 'surpreso' : 'normal' }), naAgua = (X, Y) => ((X + 0.5 - cx) / 68) ** 2 + ((Y + 0.5 - cy) / 35) ** 2 <= 0.92;
+  const W = 320, H = 180, p = new Pix(W, H), cx = 160, cy = 96;
+  const borda = (x, y) => {   // distância até a beirada irregular (negativo = fora da água)
+    const ex = (x - cx) / 150, ey = (y - cy) / 84, r = Math.sqrt(ex * ex + ey * ey);
+    return 1 - r + Math.sin(x * 0.11) * 0.025 + Math.cos(y * 0.17 + x * 0.05) * 0.02;
+  };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const b = borda(x, y);
+    if (b < -0.06) p.set(x, y, Pix.tom(['#2e5a24', '#3e7430', '#558c3c'], 0.5 + Math.sin(x * 0.7 + y) * 0.2, x, y));      // capim em volta
+    else if (b < 0.015) p.set(x, y, Pix.tom(['#3a2a1a', '#5a4428', '#6e5634'], 0.5 + b * 4, x, y));                      // lama da beirada
+    else p.set(x, y, Pix.tom(AGUA, 0.95 - (y / H) * 0.75 - Math.abs(x - cx) / W * 0.2, x, y));                      // água: céu claro no alto, fundo escuro embaixo
+  }
+  // copas das árvores refletidas nos cantos de cima (silhuetas escuras na água)
+  for (const [x0, y0, r] of [[52, 40, 30], [268, 38, 34], [96, 26, 18], [226, 26, 16]]) p.elipse(x0, y0, r, 16, (x, y) => (borda(x, y) > 0.02 && (x + y) % 2 === 0 ? '#2a4a5a' : borda(x, y) > 0.02 ? '#34586a' : undefined));
+  // anéis da água (crescem com a onda) em volta do Davi
+  for (const k of [0, 1]) { const R = 80 + onda * 10 + k * 24; for (let a = 0; a < 360; a += 1.2) { const t = a * Math.PI / 180, X = cx + Math.cos(t) * R, Y = cy + 8 + Math.sin(t) * R * 0.32;
+    if (borda(X, Y) > 0.03 && Math.floor(a / 6) % 2 === 0) p.set(X, Y, '#b8e4f8'); } }
+  // o Davi refletido, 4x, ondulando de leve (as linhas de baixo balançam mais)
+  const q = tico({ face }), E = 4;
   for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) { const i = (y * q.w + x) * 4; if (!q.d[i + 3]) continue;
-    const off = onda ? Math.round(Math.sin(y * 0.9) * 1) : 0;
-    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) {
-      const X = cx - q.w + x * 2 + a + off, Y = cy - q.h + 4 + y * 2 + b;
-      if (!naAgua(X, Y)) continue;
-      const c = [q.d[i], q.d[i + 1], q.d[i + 2]].map((v, k) => Math.round(v * 0.85 + [58, 122, 160][k] * 0.15));   // levemente tingido de água
-      p.set(X, Y, c); } }
-  for (const [x, y, w] of [[30, 30, 14], [104, 70, 18], [58, 76, 10], [118, 34, 8]]) for (let k = 0; k < w; k++) if ((k + onda) % 3) p.set(x + k, y, '#c8ecff');   // brilhos
-  for (const [x, y] of [[20, 70], [138, 40], [12, 48]]) { p.ret(x, y, 6, 3, '#3a7a2a'); p.ret(x + 1, y - 2, 2, 2, '#6aac44'); }   // matinhos na beirada
+    const off = Math.round(Math.sin(y * 0.6 + onda * 2.1) * (y / q.h) * 2);
+    const c = [q.d[i], q.d[i + 1], q.d[i + 2]].map((v, k) => Math.round(v * 0.86 + [58, 122, 160][k] * 0.14));
+    for (let a = 0; a < E; a++) for (let b = 0; b < E; b++) p.set(cx - (q.w * E) / 2 + x * E + a + off, cy - (q.h * E) / 2 + 2 + y * E + b, c); }
+  // folha boiando e brilhos
+  const fx = 236 + onda * 2, fy = 128; p.elipse(fx, fy, 9, 4, (x, y, ex, ey) => Pix.tom(['#a86a34', '#c8904a', '#e0b060'], 0.7 - ey * 0.4, x, y)); for (let k = -7; k <= 7; k++) p.set(fx + k, fy, '#7a4a24');
+  for (const [x, y, w] of [[54, 64, 16], [250, 58, 12], [70, 140, 12], [214, 156, 18], [120, 40, 8]]) for (let k = 0; k < w; k++) if ((k + onda) % 3) p.set(x + k, y, '#d8f2ff');
   return p;
 }
 
@@ -156,8 +169,8 @@ registrarSprites({
   'folha-seca': () => { const est = ['seca', 'esfarela', 'terra', 'broto'];
     return { quadros: est.map(folhaSeca), anims: { parado: { q: [0] }, seca: { q: [0] }, esfarela: { q: [1] }, terra: { q: [2] }, broto: { q: [3] }, virando: { q: [0, 1, 2, 3], fps: 3, unica: true } }, sombra: false }; },
   caneca: () => ({ quadros: [caneca()], anims: { parado: { q: [0] } }, sombra: false }),
-  'poca-reflexo': () => ({ quadros: [poca('parado', 0), poca('parado', 1), poca('surpreso', 0), poca('surpreso', 1)],
-    anims: { parado: { q: [0, 1], fps: 3 }, surpreso: { q: [2, 3], fps: 3 } }, sombra: false }),
+  'poca-reflexo': () => { const f = ['normal', 'surpreso', 'assustado'], quadros = f.flatMap((e) => [0, 1, 2].map((o) => poca(e, o)));
+    return { quadros, anims: { parado: { q: [0, 1, 2], fps: 3 }, surpreso: { q: [3, 4, 5], fps: 3 }, assustado: { q: [6, 7, 8], fps: 3 } }, sombra: false }; },
 }, { grupo: 'Isekai (o cogumelo Davi)', status: 'protótipo', descricoes: {
   'davi-humano': 'o Davi antes de renascer (15 anos, pequeno para a idade): camiseta vermelha de bolinhas e mochila bege, as cores do cogumelo; poses do gerador (andar, correr, espirro, expressões)',
   'menina-bola': 'a menina pequena que corre atrás da bola (use com o sprite "bola"); rosto-chorando/assustado no susto',
@@ -169,5 +182,5 @@ registrarSprites({
   'folha-grande': 'folha larga com cabo, usada de sombrinha (o Pipo divide com o Davi); x/z = pé do cabo',
   'folha-seca': 'folha morta que vira terra e brota (o trabalho dos cogumelos): seca, esfarela, terra, broto e virando (toca a sequência uma vez)',
   caneca: 'caneca de madeira com espuma, na mão com "sobre" (comemoração na taverna)',
-  'poca-reflexo': 'CLOSE da poça (use "tela": true + "escurecer"; 160x100): o reflexo do Davi de ponta-cabeça ondulando; parado e surpreso',
+  'poca-reflexo': 'a poça OCUPANDO A TELA INTEIRA (320x180, como o pergaminho; use "tela": true): o Davi refletido grande, ondulando com os anéis da água, folha boiando; parado, surpreso, assustado',
 } });

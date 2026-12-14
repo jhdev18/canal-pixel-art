@@ -289,7 +289,7 @@ nem a moeda oficial do Roblox; o nome "Roblox" pode aparecer na narração/títu
 - **`cogumelo-comum`** ganhou `tremendo`, `abaixado` e `abaixado-tremendo`. **`cogumelo-pipo`** `desmaiado`; **`cogumelo-lili`** `batendo-pe`.
 - **`heroi-brutos-dormindo`**, **`heroi-tina-dormindo`**, **`heroi-denis-dormindo`**: deitados com "zzz" subindo (cabeça à direita).
 - **`mosquito`** (voando/dormindo — a pista do espirro), **`passarinho`** (parado/voando), **`folha-grande`** (a sombrinha do Pipo), **`folha-seca`** (seca → esfarela → terra → broto; `virando` toca a sequência), **`caneca`** (na mão com `sobre`).
-- **`poca-reflexo`**: CLOSE com `"tela": true` + `"escurecer"` (160x100): o Davi refletido na água; parado e surpreso.
+- **`poca-reflexo`**: a poça OCUPANDO A TELA INTEIRA (320x180, como o pergaminho; `"tela": true`): o Davi refletido grande, ondulando com os anéis; parado, surpreso, assustado.
 - **Transição `"branco"`**: a cena some num pontilhado branco (a morte do Davi e o acordar no outro mundo). Folha de prévia: `prototipos/isekai-leva3.png`.
 
 ### Não usar sem pedido do usuário

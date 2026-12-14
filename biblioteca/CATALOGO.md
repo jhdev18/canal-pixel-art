@@ -461,7 +461,7 @@ Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 | `folha-grande` | 🧪 protótipo | parado | 30×24 |
 | `folha-seca` | 🧪 protótipo | parado, seca, esfarela, terra, broto, virando | 16×14 |
 | `caneca` | 🧪 protótipo | parado | 9×10 |
-| `poca-reflexo` | 🧪 protótipo | parado, surpreso | 160×100 |
+| `poca-reflexo` | 🧪 protótipo | parado, surpreso, assustado | 320×180 |
 
 ## Personagens
 
