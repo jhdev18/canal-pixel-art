@@ -497,7 +497,7 @@ function pergaminhoHistoria(estado = 'monstro') {
     for (const fx of [-24, 10]) { p.ret(cx + fx, chao - 7, 14, 7, '#f0e0bc'); p.ret(cx + fx, chao - 7, 14, 1, TINTA); p.ret(cx + fx, chao - 7, 1, 7, TINTA); p.ret(cx + fx + 13, chao - 7, 1, 7, TINTA); }
     for (const [x, y] of [[cx - 28, chao - 3], [cx - 30, chao - 6], [cx + 26, chao - 4], [cx + 29, chao - 7], [cx - 32, chao - 1]]) p.set(x, y, TINTA);   // estilhaços
     for (const [x, y, l] of [[cx - 54, capY - 8, 5], [cx + 50, capY - 6, 5], [cx - 50, capY + 14, 4], [cx + 48, capY + 18, 4]]) for (let k = 0; k < l; k++) p.set(x + (x < cx ? -k : k), y + k * 0.5, TINTA);   // traços de tremor
-    centro(p, 'SE UM COGUMELO CRESCER, ELE VOLTA.', 124, VERM[0]);
+    centro(p, 'SE UM COGUMELO CRESCER, VIRA MONSTRO.', 124, VERM[0]);
   }
   return [p, b];
 }

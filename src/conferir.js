@@ -151,7 +151,7 @@ export async function conferir(nome) {
         const chave = A.e.id + '|' + B.e.id;
         if (ja.has(chave)) continue;
         const wa = tam(A.e.sprite).w * (A.e.escala || 1) / PPU, wb = tam(B.e.sprite).w * (B.e.escala || 1) / PPU;
-        if (Math.abs(A.s.x - B.s.x) < (wa + wb) * 0.3 && Math.abs((A.e.z ?? 0) - (B.e.z ?? 0)) < 0.35) {
+        if (Math.abs(A.s.x - B.s.x) < (wa + wb) * 0.3 && Math.abs((A.s.z ?? A.e.z ?? 0) - (B.s.z ?? B.e.z ?? 0)) < 0.35) {
           ja.add(chave); aviso(c.numero, 'atravessa', `"${A.e.id}" e "${B.e.id}" ocupam o mesmo lugar em ~${t.toFixed(1)} s (um passa por dentro do outro) — use outra faixa de "z" ou outro caminho`);
         }
       }

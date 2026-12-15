@@ -549,6 +549,12 @@ Uso: `{ "id": "x", "personagem": "nome" }`
 | `cogumelo-pipo` | 🧪 protótipo | `cogumelo-pipo` | 1.7 |
 | `davi-humano` | 🧪 protótipo | `davi-humano` | 1.2 |
 | `vitor-humano` | 🧪 protótipo | `vitor-humano` | 0.9 |
+| `cogumelinho-roxo` | 🧪 protótipo | `cogumelinho-roxo` | 1.9 |
+| `cogumelinho-verde` | 🧪 protótipo | `cogumelinho-verde` | 1.9 |
+| `cogumelinhos-abraco` | 🧪 protótipo | `cogumelinhos-abraco` | 1.9 |
+| `heroi-brutos-dormindo` | 🧪 protótipo | `heroi-brutos-dormindo` |  |
+| `heroi-tina-dormindo` | 🧪 protótipo | `heroi-tina-dormindo` |  |
+| `heroi-denis-dormindo` | 🧪 protótipo | `heroi-denis-dormindo` |  |
 | `menina-bola` | 🧪 protótipo | `menina-bola` | 1.5 |
 | `cogumelinho` | 🧪 protótipo | `cogumelinho` | 1.9 |
 | `cogumelo-lili` | 🧪 protótipo | `cogumelo-lili` | 1.65 |

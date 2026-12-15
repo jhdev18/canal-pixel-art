@@ -240,12 +240,13 @@ export function cenaNoTempo(roteiro, T) {
   return null;
 }
 
-function destino(a, x, y) {
+// "para": número (x) | [x, altura] | { x, y (altura), z } — PROTÓTIPO: o objeto com "z" anda também na profundidade do diorama
+function destino(a, x, y, z) {
   const p = a.para;
-  if (p == null) return [x, y];
-  if (typeof p === 'number') return [p, y];
-  if (Array.isArray(p)) return [p[0] ?? x, p[1] ?? y];
-  return [p.x ?? x, p.y ?? y];
+  if (p == null) return [x, y, z];
+  if (typeof p === 'number') return [p, y, z];
+  if (Array.isArray(p)) return [p[0] ?? x, p[1] ?? y, z];
+  return [p.x ?? x, p.y ?? y, p.z ?? z];
 }
 
 // Estado de um elemento no tempo local t da cena.
@@ -294,18 +295,18 @@ function estadoLivre(cena, el, t, _prof = 0) {
     const p = clamp((t - a.inicio) / dur);
     switch (a.tipo) {
       case 'andar': case 'correr': case 'mover': {
-        const [tx, ty] = destino(a, x, y);
+        const [tx, ty, tz] = destino(a, x, y, z);
         if (a.tipo !== 'mover' && Math.abs(tx - x) > 1e-4) virado = tx < x ? -1 : 1;
         const ease = a.tipo === 'mover' ? (EASINGS[a.easing] || easeInOut) : (EASINGS[a.easing] || ((v) => v));
-        x = lerp(x, tx, ease(p)); y = lerp(y, ty, ease(p));
+        x = lerp(x, tx, ease(p)); y = lerp(y, ty, ease(p)); z = lerp(z, tz, ease(p));
         if (p < 1 && a.tipo !== 'mover') anim = a.tipo === 'correr' ? 'correndo' : 'andando';
         break;
       }
       case 'pular': {
         const h = a.altura ?? 1.5;
-        const [tx, ty] = destino(a, x, y);
+        const [tx, ty, tz] = destino(a, x, y, z);
         if (Math.abs(tx - x) > 1e-4) virado = tx < x ? -1 : 1;
-        x = lerp(x, tx, p); y = lerp(y, ty, p);
+        x = lerp(x, tx, p); y = lerp(y, ty, p); z = lerp(z, tz, p);
         if (p < 1) { offY += 4 * h * p * (1 - p); anim = 'pulando'; fasePulo = p; }
         break;
       }

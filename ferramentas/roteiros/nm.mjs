@@ -77,7 +77,7 @@ export function cena(texto, o) {
     return ac;
   });
   const c = { narracaoTexto: texto };
-  for (const k of ['cenario', 'vista', 'rua', 'comodo', 'fundo', 'transicao', 'clima', 'paleta', 'titulo', 'subtitulo', 'tituloInicio', 'tituloDuracao', 'remover', 'ambiente', 'seguir', 'momento', 'saiDeCena', 'salto', 'continuaFrase', 'tituloSemEntrada', 'tituloPosicao']) if (o[k] != null) c[k] = o[k];
+  for (const k of ['cenario', 'vista', 'rua', 'comodo', 'fundo', 'transicao', 'clima', 'paleta', 'titulo', 'subtitulo', 'tituloInicio', 'tituloDuracao', 'remover', 'ambiente', 'seguir', 'momento', 'saiDeCena', 'salto', 'continuaFrase', 'tituloSemEntrada', 'tituloPosicao', 'foco16']) if (o[k] != null) c[k] = o[k];
   // praça: as árvores da frente (arvore3/arvore4) cobrem quem está na frente; saem por padrão
   if (/^praca/.test(o.cenario || '') && !o.remover) c.remover = ['arvore3', 'arvore4'];
   if (o.camera) c.camera = o.camera;
@@ -134,13 +134,14 @@ export function cortesZoom(C, lista, zoom = 2) {
     const c = C[n - 1], e = (c.elementos || []).find((el) => el.id === id);
     if (!e) throw new Error(`cortesZoom: cena ${n} não tem "${id}"`);
     const t = INI + f * c.narracaoTexto.length * SEG;
-    let x = e.x ?? 0;
+    let x = e.x ?? 0, z = e.z ?? 0;
     for (const ac of (c.acoes || []).filter((ac) => ac.alvo === id && ['andar', 'correr', 'mover', 'pular'].includes(ac.tipo) && ac.para != null).sort((p, q) => p.inicio - q.inicio)) {
-      const px = Array.isArray(ac.para) ? ac.para[0] : ac.para, d = ac.duracao || 1;
-      if (t >= ac.inicio + d) x = px; else if (t > ac.inicio) x += (px - x) * (t - ac.inicio) / d;
+      const o = typeof ac.para === 'object' && !Array.isArray(ac.para) ? ac.para : null;
+      const px = o ? (o.x ?? x) : Array.isArray(ac.para) ? ac.para[0] : ac.para, pz = o?.z ?? z, d = ac.duracao || 1;
+      if (t >= ac.inicio + d) { x = px; z = pz; } else if (t > ac.inicio) { const k = (t - ac.inicio) / d; x += (px - x) * k; z += (pz - z) * k; }
     }
     const base = CENARIOS[c.cenario] || {}, comodo = !!(base.comodo || c.comodo || /-diorama$/.test(c.cenario || ''));
-    const camZ = c.camera?.z ?? base.camera?.z ?? 0, z = e.z ?? 0;
+    const camZ = c.camera?.z ?? base.camera?.z ?? 0;
     const cx = +xCentrado(x, z, camZ, comodo).toFixed(2);
     const i = (comodo ? 4.2 : 6.25) - z, ic = (comodo ? 2.5 : 3.5) - camZ;
     const pes = -((i - x) - (ic - cx)) / 2 + (e.y ?? 0);   // altura do mundo que cai nos pés (mesma conta do yTela)
@@ -248,4 +249,75 @@ export function centroShorts(C, ajustes) {
     const cam = { ...(c.camera || {}), ...(v.camera || {}) };
     v.camera = { ...cam, x: +((cam.x ?? 0) + dx).toFixed(2) };
   }
+}
+
+// ---- Enquadramento do 16:9 (vídeo longo; pedido do usuário, 08/12/2026: "trabalhar melhor o zoom e o enquadramento").
+// Depois do salvar(): resolve o roteiro e, em cada cena sem panorâmica, move a câmera base (x e y) para o grupo de quem tem papel
+// (sem figurantes/"sobre"/"tela"; ou "foco16": [ids] na cena) ficar no meio da tela, inteiro: cabeça com folga para o ícone em cima
+// (14 px), pés dentro (6 px) e ≥ 8% das bordas. Quem está todo fora do quadro o tempo todo não conta (ficou fora de propósito), a não
+// ser que esteja no "foco16". Grupo que não cabe: centra no meio do grupo e, na altura, prioriza as cabeças. Os cortes de zoom não mudam.
+// Uso: salvar(...); await enquadrar16(nome, cabecalho, R)   (grava de novo; "camera": { "travado": true } = não mexer)
+export async function enquadrar16(nome, cabecalho, roteiro) {
+  const { Pix } = await import('../../motor/pixel.js');
+  Pix.prototype.paraCanvas = function () { return this; };
+  const { obterSprite } = await import('../../motor/sprites.js');
+  await import('../../motor/assets/index.js');
+  const cache = new Map();
+  const tam = (n) => { if (!cache.has(n)) { let s = null; try { s = obterSprite(n); } catch { s = null; } cache.set(n, s ? { w: s.quadros[0].w, h: s.quadros[0].h, p: !!s.personagem } : null); } return cache.get(n); };
+  const dir = path.join(RAIZ_PROJ, 'projetos', nome);
+  const r = resolverRoteiro(lerRoteiro(dir), new Map(), { fps: 30 });
+  const [W, H] = r.resolucao, TOPO = 14, BASE = 6, MARG = Math.round(W * 0.08);
+  const mudou = [];
+  roteiro.cenas.forEach((cb, i) => {
+    const c = r.cenas[i];
+    if (!c || (c.vista !== 'diorama' && c.vista !== 'diagonal') || temPanoramica(cb) || cb.camera?.travado) return;
+    const foco = cb.foco16 || null, comodo = !!c.comodo;
+    const quem = c.elementos.filter((e) => e.sprite && !e.tela && !e.sobre && !e.vida && tam(e.sprite)?.p && (foco ? foco.includes(e.id) : !e.figurante));
+    if (!quem.length) return;
+    const cam = { x: 0, y: 3.5, zoom: 1, ...(c.camera || {}) };
+    let zoomAtual = cam.zoom ?? 1;
+    const caixas = (cm) => {
+      const porId = new Map();
+      for (let k = 0; k <= 8; k++) {
+        const t = (c.duracao * k) / 8 * 0.98;
+        for (const e of quem) {
+          const st = estadoElemento(c, e, t);
+          if (!st.visivel || (st.alpha ?? 1) < 0.2) continue;
+          const tm = tam(e.sprite), es = (e.escala || 1) * (st.escala || 1), z = st.z ?? e.z ?? 0;
+          const zoom = zoomAtual, pe = yTela(st.x, z, st.y ?? 0, cm, comodo, H), topo = pe - tm.h * es * zoom;
+          const xc = W / 2 + (xCentrado(st.x, z, cm.z ?? 0, comodo) - (cm.x ?? 0)) * 16 * zoom, mw = tm.w * es * zoom * 0.4;
+          const b = porId.get(e.id) || { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9, dentro: false };
+          b.x0 = Math.min(b.x0, xc - mw); b.x1 = Math.max(b.x1, xc + mw); b.y0 = Math.min(b.y0, topo); b.y1 = Math.max(b.y1, pe);
+          if (xc + mw > 0 && xc - mw < W && pe > 0 && topo < H) b.dentro = true;
+          porId.set(e.id, b);
+        }
+      }
+      return [...porId].filter(([id, b]) => b.dentro || (foco && foco.includes(id))).map(([, b]) => b);
+    };
+    let nova = { ...cam };
+    for (let it = 0; it < 4; it++) {
+      const bs = caixas(nova);
+      if (!bs.length) return;
+      const X0 = Math.min(...bs.map((b) => b.x0)), X1 = Math.max(...bs.map((b) => b.x1)), Y0 = Math.min(...bs.map((b) => b.y0)), Y1 = Math.max(...bs.map((b) => b.y1));
+      // sem "foco16", o grupo todo tem papel: se não cabe no zoom 2, abre para o zoom 1 (os cortes continuam dando o close)
+      if (!foco && (nova.zoom ?? 1) > 1 && (Y1 - Y0 > H - TOPO - BASE || X1 - X0 > W * 0.84)) {
+        nova = { ...nova, zoom: 1 }; zoomAtual = 1; it = -1; continue;
+      }
+      const dx = (X0 + X1) / 2 - W / 2;                                                  // + = grupo à direita → câmera vai à direita (MARG: o grupo cabe → fica no meio)
+      let dy;                                                                            // + = descer o grupo na tela
+      if (Y1 - Y0 <= H - TOPO - BASE) dy = (H * 0.54) - (Y0 + Y1) / 2, dy = Math.min(Math.max(dy, TOPO - Y0), H - BASE - Y1);
+      else dy = TOPO - Y0;
+      const zoom = zoomAtual, nx = Math.round(((nova.x ?? 0) + dx / (16 * zoom)) * 16) / 16, ny = Math.round(((nova.y ?? 0) + dy / (16 * zoom)) * 16) / 16;
+      if (nx === nova.x && ny === nova.y) break;
+      nova = { ...nova, x: nx, y: ny };
+    }
+    if (Math.abs(nova.x - (cam.x ?? 0)) < 1 / 32 && Math.abs(nova.y - (cam.y ?? 0)) < 1 / 32 && (nova.zoom ?? 1) === (cam.zoom ?? 1)) return;
+    mudou.push(`${i + 1}: x ${cam.x}→${nova.x}, y ${cam.y}→${nova.y}${nova.zoom !== cam.zoom ? `, zoom ${cam.zoom}→${nova.zoom}` : ''}`);
+    cb.camera = { ...(cb.camera || {}), x: nova.x, y: nova.y };
+    if ((nova.zoom ?? 1) === 1) delete cb.camera.zoom; else cb.camera.zoom = nova.zoom;
+  });
+  for (const cb of roteiro.cenas) delete cb.foco16;
+  salvar(nome, cabecalho, roteiro);
+  console.log(`enquadrar16: ${mudou.length} câmeras ajustadas`);
+  return mudou;
 }

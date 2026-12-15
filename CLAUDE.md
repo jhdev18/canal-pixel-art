@@ -425,7 +425,12 @@ Em TODA cena nova (vídeo ou teste mostrado ao usuário):
    objeto na mão (`sobre`).
 4. **Detalhe que o público precisa LER/VER** (pergaminho, cartaz, celular): close cobrindo a tela com `"tela": true` + `"escurecer"`, não o
    objeto pequeno no cenário.
-5. Quando o usuário permitir fotos, conferir uma por cena e corrigir antes de mostrar. Ao montar o longo, ensinar o `npm run conferir` a
+5. Quando o usuário permitir fotos, conferir uma por cena e corrigir antes de mostrar.
+6. **Automático no longo (16:9):** `enquadrar16(nome, CAB, R)` do `nm.mjs` (depois do `salvar`) move a câmera de cada cena para pôr quem tem
+   papel inteiro e no meio (cabeça e pés dentro); `foco16: ['id', ...]` na cena escolhe em quem centrar; sem `foco16`, se o grupo não cabe no
+   zoom 2 a cena abre para o zoom 1 (os cortes de zoom continuam dando o close). Usado no `c20-davi-longo.mjs`.
+7. **Andar na profundidade (🧪):** `andar`/`correr`/`mover`/`pular` aceitam `"para": { "x", "z" }` (o objeto com `z` anda também em `z`;
+   `[x, y]` continua sendo altura). Use para ir até alguém sem atravessar a fila (descer na própria coluna e depois ir de lado). Ao montar o longo, ensinar o `npm run conferir` a
    cobrar isso também no 16:9 (hoje o `[centro]`/`[legenda]` olham o Shorts).
 
 ## Formato "Isekai" (série de Shorts, aventura — pedido do usuário)
