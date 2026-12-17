@@ -839,11 +839,13 @@ C.push(cena('"Ele cresceu", sussurrou. E as chamas verdes tremeram em volta dele
   acoes: [a(0.05, 'falar', { alvo: 'gob', texto: 'Ele cresceu.' }), a(0.45, 'trocar', { alvo: 'gob', estado: 'conjurar', som: 'magia' }), a(0.46, 'flash', { intensidade: 0.35, cor: '#7af0a0' }),
     a(0.5, 'tremer', { intensidade: 0.15, durF: 0.2 })],
 }));
-// votação curta POR CIMA do goblin (regra nova: ≤ 3 s, sem cena própria parada) — opções ainda as do ROTEIRO.md
+// votação curta (≤ 3 s) de volta no Davi (pedido do usuário): ele e os amigos na clareira, o Davi em dúvida ("?")
 C.push(cena('E agora? O Davi vai atrás dos cogumelos da floresta ou procura o Beto na vila? Comenta.', {
-  cenario: FL, camera: { ...PERTO(GX - 1.25, 3.8), travado: true }, momento: 'goblin', elementos: [...GOB({ almas: true, gob: { pose: 'rindo' } })],
+  cenario: FL, camera: { x: 0.375, z: 2.2, y: 0.85, zoom: 2, travado: true }, salto: true,
+  elementos: [davi(-1.0, 3.6, { pose: 'grande' }), pipo(0.4, 2.6), lili(-2.4, 4.8)],
   acoes: [a(0.02, 'placar', { estilo: 'escolha', opcoes: ['FLORESTA', 'VILA'], icones: ['arvore', 'casa'], cores: ['#3ac860', '#f0a040'], durF: 0.96 }),
-    a(0.1, 'pular', { alvo: 'alma0', altura: 0.2, durF: 0.2 }), a(0.5, 'pular', { alvo: 'alma2', altura: 0.2, durF: 0.2 })],
+    a(0.05, 'emocao', { alvo: 'davi', icone: '?' }), a(0.35, 'pular', { alvo: 'pipo', altura: 0.2, durF: 0.15 }), a(0.55, 'pular', { alvo: 'davi', altura: 0.25, durF: 0.15 }),
+    a(0.75, 'pular', { alvo: 'lili', altura: 0.2, durF: 0.15 })],
 }));
 
 // ---------- expressões (as reações descritas no ROTEIRO.md) e cortes de zoom (~1 a cada 3 cenas)

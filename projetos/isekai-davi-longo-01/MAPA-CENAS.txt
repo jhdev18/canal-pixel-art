@@ -128,6 +128,6 @@ Reencarnei como o monstro mais fraco desse mundo — tempos ESTIMADOS (sem narra
   6:17.1  6:20.7   96%  125   mov 87%mov                      «dormido» f0.83       Mas alguém, naquela floresta, não tinha dormido.
   6:20.7  6:23.3   97%  126   mov corte 24%mov                «tudo» f0.9           Escondido na moita, um goblin bruxo anotava tudo.
   6:23.3  6:26.8   98%  127   PARADA balão flash 0%mov        «dele» f0.9           "Ele cresceu", sussurrou. E as chamas verdes tremeram em volta dele.
-  6:26.8  6:32.8   98%  128   mov 38%mov                      «Comenta» f0.9        E agora? O Davi vai atrás dos cogumelos da floresta ou procura o Beto 
+  6:26.8  6:32.8   98%  128   mov 43%mov                      «Comenta» f0.9        E agora? O Davi vai atrás dos cogumelos da floresta ou procura o Beto 
 
   Compare com o gráfico de retenção (YouTube Studio > Análise > Retenção): onde a linha cai, veja a cena desse segundo.

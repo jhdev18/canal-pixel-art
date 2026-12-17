@@ -22394,45 +22394,33 @@
   {
    "narracaoTexto": "E agora? O Davi vai atrás dos cogumelos da floresta ou procura o Beto na vila? Comenta.",
    "cenario": "floresta-isekai-viva",
-   "momento": "goblin",
+   "salto": true,
    "camera": {
-    "x": 8.55,
+    "x": 0.375,
     "z": 2.2,
-    "y": 3.8,
+    "y": 0.85,
     "zoom": 2,
     "travado": true
    },
    "elementos": [
     {
-     "id": "gob",
-     "personagem": "goblin",
-     "x": 9.8,
-     "z": 6.2,
-     "pose": "rindo"
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": -1,
+     "z": 3.6,
+     "pose": "grande"
     },
     {
-     "id": "alma0",
-     "sprite": "fogo-fatuo",
-     "x": 9,
-     "z": 6,
-     "y": 1.5,
-     "pose": "verde"
+     "id": "pipo",
+     "personagem": "cogumelo-pipo",
+     "x": 0.4,
+     "z": 2.6
     },
     {
-     "id": "alma1",
-     "sprite": "fogo-fatuo",
-     "x": 10.600000000000001,
-     "z": 5.9,
-     "y": 1.7,
-     "pose": "verde"
-    },
-    {
-     "id": "alma2",
-     "sprite": "fogo-fatuo",
-     "x": 9.8,
-     "z": 6.8,
-     "y": 2.2,
-     "pose": "verde"
+     "id": "lili",
+     "personagem": "cogumelo-lili",
+     "x": -2.4,
+     "z": 4.8
     }
    ],
    "acoes": [
@@ -22455,25 +22443,38 @@
      "duracao": 5.43
     },
     {
-     "tipo": "pular",
-     "alvo": "alma0",
-     "altura": 0.2,
-     "inicio": 0.87,
-     "duracao": 1.13
+     "tipo": "emocao",
+     "alvo": "davi",
+     "icone": "?",
+     "inicio": 0.58
     },
     {
      "tipo": "pular",
-     "alvo": "alma2",
+     "alvo": "pipo",
      "altura": 0.2,
-     "inicio": 3.13,
-     "duracao": 1.13
+     "inicio": 2.28,
+     "duracao": 0.85
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "altura": 0.25,
+     "inicio": 3.41,
+     "duracao": 0.85
+    },
+    {
+     "tipo": "pular",
+     "alvo": "lili",
+     "altura": 0.2,
+     "inicio": 4.54,
+     "duracao": 0.85
     }
    ],
    "vertical": {
     "camera": {
-     "x": 8.55,
+     "x": 0.25,
      "z": 2.2,
-     "y": 3.8,
+     "y": 0.85,
      "zoom": 2,
      "travado": true
     }
