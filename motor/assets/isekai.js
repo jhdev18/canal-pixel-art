@@ -63,6 +63,27 @@ function rostoDeitado(p, cx, cy, e) {
   for (const ox of [-3, 2]) { set(ox, -1); set(ox + 1, -1); set(ox, 0); set(ox + 1, 0); set(ox, -1, W); }   // olhos 2x2 com brilho
   if (e === 'surpreso') { set(0, 2, B); set(0, 3, B); set(-1, 2, B); set(-1, 3, B); } else { set(-1, 2, B); set(0, 3, B); set(1, 2, B); }
 }
+// caído DE COSTAS (substitui o "deitado de lado" com o corpo girado, que o usuário achou estranho): o chapéu fica no chão,
+// achatado, atrás; o caule fica por cima, de frente para a câmera, com o rosto normal; as perninhas apontam para o alto.
+// perna: 'parado' | 'a' (uma perninha mexe) | 'mole' (dormindo: pernas caídas para os lados). Retorna o Pix já com contorno.
+export function deCostas({ W = 32, H = 31, r = 6.75, rx = 13, cores = CHAPEU, rosto, perna = 'parado', broto = false } = {}) {
+  const p = new Pix(W, H), cx = W >> 1, chao = H - 2;
+  const hy = chao - 4.5;                                   // centro do chapéu achatado no chão
+  p.elipse(cx, hy, rx, 5.2, (x, y, ex, ey) => Pix.tom([cores.sombra, cores.base, cores.luz], 0.75 - ey * 0.5 - ex * 0.2, x, y));
+  for (const [bx, by] of [[-0.75, -0.2], [0.68, -0.1], [-0.5, 0.5], [0.45, 0.55]]) { const x = Math.round(cx + bx * rx), y = Math.round(hy + by * 5); p.set(x, y, cores.bola); p.set(x + 1, y, cores.bola); }
+  if (broto) { const x = Math.round(cx - rx + 1), y = Math.round(hy); p.set(x - 1, y, '#3a6a2a'); p.set(x - 2, y - 1, '#7ac850'); p.set(x - 2, y + 1, '#5aa840'); p.set(x - 3, y, '#9ae070'); }
+  const sy = chao - r - 0.5;                               // caule por cima do chapéu, encostando no chão
+  const LEG = '#6e4e34';                                   // perninhas para o alto, saindo de trás do caule
+  const pes = perna === 'mole' ? [[-4, -3, -2], [3, 3, -2]] : perna === 'a' ? [[-4, -1, -4], [3, 2, -2]] : [[-4, -1, -4], [3, 1, -4]];
+  for (const [px, inc, alt] of pes) {
+    const x0 = cx + px, yTopo = Math.round(sy - r) + 3;
+    for (let k = 0; k <= -alt; k++) p.set(x0 + Math.round(inc * k / -alt), yTopo - k, LEG);
+    p.elipse(x0 + inc + 0.5, yTopo + alt - 0.5, 1.6, 1.2, (xx, yy, ex, ey) => (ey < -0.2 && ex < 0.2 ? '#8a5a3a' : '#5a3424'));
+  }
+  p.elipse(cx, sy, r, r, (x, y, ex) => Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.8 - ex * 0.3, x, y));
+  rosto(p, cx, Math.round(sy - 0.5));
+  return p.contorno(K);
+}
 // ---------------------------------------------------------------- utilidades: girar / deitar / inclinar um quadro pronto
 export function girar(q, voltas = 1) {   // gira de 90 em 90 graus (sentido horário) num quadro quadrado (o centro não pula)
   const L = Math.max(q.w, q.h), o = new Pix(L, L), ox = (L - q.w) >> 1, oy = L - q.h;
@@ -159,16 +180,16 @@ function spriteTico() {
   anims.espirro = { q: [add({ face: 'espirro', dy: 1 })], fps: 1 };
   grupo('feliz', 'normal', 'feliz');
   // leva 3 (longo): acordar deitado no chão, rolar toco abaixo, caído de lado, reverência e empurrar a rede com a cabeça
-  // deitado / caído: o corpo gira, o rosto fica em pé (deitarComRosto); "caindo-lado" mostra a queda (tomba aos poucos) e fica no chão
-  const deitado = (face, voltas, op = {}) => { quadros.push(deitarComRosto(tico({ ...op, face }), tico({ ...op, face: 'nenhum' }), voltas, { desloca: -2, desenhar: (p, x, y) => rostoDeitado(p, x, y, face) })); return quadros.length - 1; };
+  // deitado / caído DE COSTAS (deCostas): chapéu no chão atrás, rosto de frente, perninhas para o alto; a queda tomba aos poucos
+  const costas = (face, perna = 'parado') => { quadros.push(deCostas({ perna, rosto: (p, x, y) => rostoTico(p, x, y, face) })); return quadros.length - 1; };
   const tomba = (face, k) => { quadros.push(inclinar(tico({ face }), k)); return quadros.length - 1; };
-  anims.deitado = { q: [deitado('dormindo', 3), deitado('dormindo', 3), deitado('dormindo', 3, { dy: -1 })], fps: 2 };
-  const acorda = [deitado('dormindo', 3), deitado('normal', 3), deitado('surpreso', 3)];
+  anims.deitado = { q: [costas('dormindo', 'mole'), costas('dormindo', 'mole'), costas('dormindo', 'parado')], fps: 2 };
+  const acorda = [costas('dormindo', 'mole'), costas('normal', 'parado'), costas('surpreso', 'a')];
   anims['deitado-acordando'] = { q: [acorda[0], acorda[0], acorda[1], acorda[0], acorda[1], acorda[1], acorda[2]], fps: 4, unica: true };
   const rola = [0, 1, 2, 3].map((k) => { const n = add({ face: 'assustado' }); quadros[n] = girar(quadros[n], k); return n; });
   anims.rolando = { q: rola, fps: 12 };
-  const caido = deitado('assustado', 1);
-  anims['caido-lado'] = { q: [caido, caido, caido, deitado('assustado', 1, { perna: 'a' })], fps: 4 };   // no chão, uma perninha mexendo
+  const caido = costas('assustado');
+  anims['caido-lado'] = { q: [caido, caido, caido, costas('assustado', 'a')], fps: 4 };   // no chão, uma perninha mexendo
   anims['caindo-lado'] = { q: [tomba('assustado', 3), tomba('assustado', 7), caido], fps: 10, unica: true };
   anims.reverencia = { q: [add({ face: 'feliz' }), add({ face: 'feliz', curva: 3 }), add({ face: 'feliz', curva: 5 })], fps: 5, unica: true };
   const emp = [add({ face: 'bravo' }), add({ face: 'bravo', perna: 'a' }), add({ face: 'bravo', perna: 'b' })]; emp.forEach((n, i) => { quadros[n] = inclinar(quadros[n], i ? 4 : 3); });

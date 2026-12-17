@@ -9,7 +9,7 @@ import { registrarSprites } from '../sprites.js';
 import { adicionarExpressoes } from '../expressoes.js';
 import { pessoaComSentado as pessoa } from './moradores.js';
 import { desenharTexto, larguraTexto } from '../fonte.js';
-import { deitar, deitarComRosto, inclinar } from './isekai.js';
+import { deitar, deCostas, inclinar } from './isekai.js';
 
 const K = '#2a1a1a';
 const VERDE = ['#c8ffd8', '#7af0a0', '#2ec870'];
@@ -239,7 +239,7 @@ function spriteAmigo(quem) {
   anims['abaixado-tremendo'] = { q: [add({ abaixado: true, face: 'assustado', dx: -1 }), add({ abaixado: true, face: 'assustado', dx: 1 })], fps: 16 };
   anims.dormindo = { q: [add({ face: 'dormindo' })], fps: 1 };
   // leva 3: desmaiado (caiu de costas, deitado de lado, olhos em espiral = X) e batendo o pé (brava, um pé sobe e desce rápido)
-  { const n = quadros.push(deitarComRosto(amigo(quem, { face: 'desmaio' }), amigo(quem, { face: 'nenhum' }), 1, { desloca: 2, tirar: ['#f08a8a', '#9ad8ff'] })) - 1;   // deitado de lado, rosto em pé
+  { const n = quadros.push(deCostas({ W: 26, H: 27, r: 6, rx: 11, cores: PAL[quem], broto: quem === 'lili', perna: 'mole', rosto: (p, x, y) => rostoMini(p, x, y, 'desmaio', quem) })) - 1;   // caído de costas, rosto de frente
     const t = (k) => quadros.push(inclinar(amigo(quem, { face: 'assustado' }), k)) - 1;
     anims.desmaiado = { q: [n], fps: 1 }; anims.desmaiando = { q: [t(3), t(6), n], fps: 10, unica: true }; }
   anims['batendo-pe'] = { q: [add({ face: 'bravo', perna: 'a' }), add({ face: 'bravo' })], fps: 8 };
