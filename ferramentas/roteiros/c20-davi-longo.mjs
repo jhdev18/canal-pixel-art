@@ -741,15 +741,13 @@ C.push(cena('Um por um, os cogumelos voltaram.', {
     ...COGS_VOLTA.map((_, k) => a(0.08 + k * 0.12, 'aparecer', { alvo: 'v' + k, som: k % 2 ? null : 'puf' }))],
 }));
 // 110b. o furo da votação "resgatar os levados": os primeiros capturados já iam numa carroça, lá no fundo, puxada pelo caçador do ato 2
-const CARGA = [[0.15, 0.55], [0.75, 0.6], [1.3, 0.55]];
 C.push(cena('Mas os primeiros já iam numa carroça para a vila.', {
   cenario: FL, camera: { x: 2.75, z: 2.2, y: -1.0, travado: true }, momento: 'circulo',
   elementos: [...DORMINDO({ dx: JUNTO_L[0], dz: JUNTO_L[1], vazias: HEROIS.map(([id]) => 'rc-' + id) }), ...AMIGOS(), ...COGS_VOLTA.map(([x, z], k) => P('v' + k, COMUNS[k % 3], x, z, F)),
-    S('carroca', 'carroca', 4.2, 3.7), P('cacador', 'cavaleiro', 6.6, 3.9, { virado: 'direita' }),
-    ...CARGA.map(([dx, dy], k) => P('preso' + k, COMUNS[k % 3], 0, 0, { pose: 'tremendo', sobre: { id: 'carroca', dx, dy } }))],
-  acoes: [a(0, 'mover', { alvo: 'carroca', para: { x: 9.2, z: 3.7 }, durF: 1 }), a(0, 'andar', { alvo: 'cacador', para: { x: 11.6, z: 3.9 }, durF: 1 }),
+    S('carroca', 'carroca-jaula', 4.2, 3.7), P('cacador', 'cavaleiro', 6.0, 3.25, { virado: 'direita' })],
+  acoes: [a(0, 'mover', { alvo: 'carroca', para: { x: 9.2, z: 3.7 }, durF: 1 }), a(0, 'andar', { alvo: 'cacador', para: { x: 11.0, z: 3.25 }, durF: 1 }),
     a(0.3, 'emocao', { alvo: 'lili', icone: '!' }), a(0.45, 'expressao', { alvo: 'davi', rosto: 'assustado', durF: 0.5 }), a(0.55, 'emocao', { alvo: 'pipo', icone: 'gota' })],
-  saiDeCena: ['carroca', 'cacador', 'preso0', 'preso1', 'preso2'],
+  saiDeCena: ['carroca', 'cacador'],
 }));
 // do 111 em diante: o Davi vai para a frente, entre os amigos e o Beto (que chega pela direita, na frente)
 const DF = [1.6, 1.0];

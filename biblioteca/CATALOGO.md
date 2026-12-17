@@ -11,7 +11,7 @@ Gerado por `npm run catalogo` (não edite à mão). ✅ = aprovado · 🧪 = pro
 
 Prioridade quando o nome se repete: projeto > biblioteca > protótipos.
 
-## Sprites (349)
+## Sprites (350)
 
 Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 
@@ -462,6 +462,7 @@ Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 | `folha-grande` | 🧪 protótipo | parado | 30×24 |
 | `folha-seca` | 🧪 protótipo | parado, seca, esfarela, terra, broto, virando | 16×14 |
 | `caneca` | 🧪 protótipo | parado | 9×10 |
+| `carroca-jaula` | 🧪 protótipo | parado, vazia | 78×52 |
 | `poca-reflexo` | 🧪 protótipo | parado, surpreso, assustado | 320×180 |
 
 ## Personagens

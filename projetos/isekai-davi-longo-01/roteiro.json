@@ -19069,10 +19069,7 @@
    "momento": "circulo",
    "saiDeCena": [
     "carroca",
-    "cacador",
-    "preso0",
-    "preso1",
-    "preso2"
+    "cacador"
    ],
    "camera": {
     "x": 2.75,
@@ -19246,52 +19243,16 @@
     },
     {
      "id": "carroca",
-     "sprite": "carroca",
+     "sprite": "carroca-jaula",
      "x": 4.2,
      "z": 3.7
     },
     {
      "id": "cacador",
      "personagem": "cavaleiro",
-     "x": 6.6,
-     "z": 3.9,
+     "x": 6,
+     "z": 3.25,
      "virado": "direita"
-    },
-    {
-     "id": "preso0",
-     "personagem": "cogumelo-comum",
-     "x": 0,
-     "z": 0,
-     "pose": "tremendo",
-     "sobre": {
-      "id": "carroca",
-      "dx": 0.15,
-      "dy": 0.55
-     }
-    },
-    {
-     "id": "preso1",
-     "personagem": "cogumelo-roxo",
-     "x": 0,
-     "z": 0,
-     "pose": "tremendo",
-     "sobre": {
-      "id": "carroca",
-      "dx": 0.75,
-      "dy": 0.6
-     }
-    },
-    {
-     "id": "preso2",
-     "personagem": "cogumelo-verde",
-     "x": 0,
-     "z": 0,
-     "pose": "tremendo",
-     "sobre": {
-      "id": "carroca",
-      "dx": 1.3,
-      "dy": 0.55
-     }
     }
    ],
    "acoes": [
@@ -19309,8 +19270,8 @@
      "tipo": "andar",
      "alvo": "cacador",
      "para": {
-      "x": 11.6,
-      "z": 3.9
+      "x": 11,
+      "z": 3.25
      },
      "inicio": 0.29,
      "duracao": 3.19
@@ -19337,7 +19298,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 4.6,
+     "x": 4.63,
      "z": 2.2,
      "y": -1,
      "travado": true

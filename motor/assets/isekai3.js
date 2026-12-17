@@ -165,6 +165,39 @@ function poca(face, onda) {
   return p;
 }
 
+// ---------------------------------------------------------------- CARROÇA-JAULA (os primeiros capturados indo para a vila)
+// vista de lado, andando para a direita (o varal de puxar fica à direita); três cogumelos presos tremendo atrás das grades;
+// as rodas giram (2 quadros). x/z = centro do pé, como os personagens.
+function carrocaJaula(f, vazia = false) {
+  const W = 78, H = 52, p = new Pix(W, H);
+  const MAD = ['#d8a46a', '#a8743e', '#6e4626'], ESC = '#4a2e18';
+  // rodas
+  for (const cx of [17, 55]) {
+    p.circulo(cx, 43, 8, (x, y, dx, dy) => { const r = Math.hypot(dx, dy); return r > 0.78 ? ESC : r > 0.62 ? MAD[2] : null; });
+    const raios = f ? [[1, 1], [1, -1]] : [[1, 0], [0, 1]];
+    for (const [ax, ay] of raios) for (let k = -5; k <= 5; k++) p.set(Math.round(cx + ax * k * (ax && ay ? 0.7 : 1)), Math.round(43 + ay * k * (ax && ay ? 0.7 : 1)), MAD[1]);
+    p.circulo(cx, 43, 2, () => ESC);
+  }
+  // varal de puxar (para a direita)
+  for (let x = 64; x < W - 1; x++) { const y = Math.round(34 - (x - 64) * 0.35); p.set(x, y, MAD[2]); p.set(x, y + 1, ESC); }
+  // piso de tábuas
+  for (let y = 31; y <= 37; y++) for (let x = 5; x <= 66; x++) p.set(x, y, y === 31 ? MAD[0] : y === 37 ? ESC : (x % 9 === 0 ? MAD[2] : y < 34 ? MAD[1] : MAD[2]));
+  // palha no chão da jaula
+  for (let x = 8; x <= 63; x++) { p.set(x, 30, (x * 7) % 5 ? '#e8cc6a' : '#c8a848'); if ((x * 3) % 4 === 0) p.set(x, 29, '#f0d878'); }
+  // fundo da jaula (sombra lá dentro, para os cogumelos se destacarem)
+  for (let y = 10; y <= 29; y++) for (let x = 8; x <= 63; x++) if (!p.opaco(x, y)) p.set(x, y, y < 13 ? '#3a2a22' : '#5a4434');
+  // os presos (tremendo: cada quadro mexe 1 px para um lado)
+  if (!vazia) [[20, 0], [36, 1], [51, 2]].forEach(([cx, cor], k) => miniCogumelo(p, cx + ((k + f) % 2 ? 1 : -1) * 0, 29 + ((k + f) % 2), { face: 'medo', cor }));
+  const q = p.contorno(K);
+  // grades e vigas por cima (sem contorno extra, para ficarem finas)
+  const barra = (x, y0, y1, c = MAD[2]) => { for (let y = y0; y <= y1; y++) q.set(x, y, c); };
+  for (let x = 13; x <= 59; x += 6) { barra(x, 10, 30, MAD[1]); barra(x + 1, 10, 30, ESC); }
+  for (const x of [6, 7, 64, 65]) barra(x, 6, 31, x === 6 || x === 64 ? MAD[1] : ESC);   // postes dos cantos
+  for (let x = 5; x <= 66; x++) { q.set(x, 7, MAD[0]); q.set(x, 8, MAD[1]); q.set(x, 9, ESC); }   // viga de cima
+  for (const x of [5, 66]) for (let y = 6; y <= 37; y++) if (!q.opaco(x - (x === 5 ? 1 : -1), y)) q.set(x - (x === 5 ? 1 : -1), y, K);
+  for (let x = 4; x <= 67; x++) q.set(x, 6, K);
+  return q;
+}
 registrarSprites({
   'davi-humano': () => spriteDaviHumano(),
   'menina-bola': () => pessoa(MENINA),
@@ -183,6 +216,7 @@ registrarSprites({
   'folha-seca': () => { const est = ['seca', 'esfarela', 'terra', 'broto'];
     return { quadros: est.map(folhaSeca), anims: { parado: { q: [0] }, seca: { q: [0] }, esfarela: { q: [1] }, terra: { q: [2] }, broto: { q: [3] }, virando: { q: [0, 1, 2, 3], fps: 3, unica: true } }, sombra: false }; },
   caneca: () => ({ quadros: [caneca()], anims: { parado: { q: [0] } }, sombra: false }),
+  'carroca-jaula': () => ({ quadros: [carrocaJaula(0), carrocaJaula(1), carrocaJaula(0, true), carrocaJaula(1, true)], anims: { parado: { q: [0, 1], fps: 8 }, vazia: { q: [2, 3], fps: 8 } }, sombra: true }),
   'poca-reflexo': () => { const f = ['normal', 'surpreso', 'assustado'], quadros = f.flatMap((e) => [0, 1, 2].map((o) => poca(e, o)));
     return { quadros, anims: { parado: { q: [0, 1, 2], fps: 3 }, surpreso: { q: [3, 4, 5], fps: 3 }, assustado: { q: [6, 7, 8], fps: 3 } }, sombra: false }; },
 }, { grupo: 'Isekai (o cogumelo Davi)', status: 'protótipo', descricoes: {
@@ -196,6 +230,7 @@ registrarSprites({
   passarinho: 'passarinho laranja da floresta: parado e voando',
   'folha-grande': 'folha larga com cabo, usada de sombrinha (o Pipo divide com o Davi); x/z = pé do cabo',
   'folha-seca': 'folha morta que vira terra e brota (o trabalho dos cogumelos): seca, esfarela, terra, broto e virando (toca a sequência uma vez)',
+  'carroca-jaula': 'carroça-jaula vista de lado (andando para a direita, varal à direita): três cogumelos presos tremendo atrás das grades, rodas girando; parado (com os presos) e vazia',
   caneca: 'caneca de madeira com espuma, na mão com "sobre" (comemoração na taverna)',
   'poca-reflexo': 'a poça OCUPANDO A TELA INTEIRA (320x180, como o pergaminho; use "tela": true): o Davi refletido grande, ondulando com os anéis da água, folha boiando; parado, surpreso, assustado',
 } });
