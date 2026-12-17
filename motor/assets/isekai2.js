@@ -239,7 +239,7 @@ function spriteAmigo(quem) {
   anims['abaixado-tremendo'] = { q: [add({ abaixado: true, face: 'assustado', dx: -1 }), add({ abaixado: true, face: 'assustado', dx: 1 })], fps: 16 };
   anims.dormindo = { q: [add({ face: 'dormindo' })], fps: 1 };
   // leva 3: desmaiado (caiu de costas, deitado de lado, olhos em espiral = X) e batendo o pé (brava, um pé sobe e desce rápido)
-  { const n = quadros.push(deCostas({ W: 26, H: 27, r: 6, rx: 11, cores: PAL[quem], broto: quem === 'lili', perna: 'mole', rosto: (p, x, y) => rostoMini(p, x, y, 'desmaio', quem) })) - 1;   // caído de costas, rosto de frente
+  { const n = quadros.push(deitar(amigo(quem, { face: 'desmaio' }), 1)) - 1;   // deitado de lado, rosto junto com o corpo
     const t = (k) => quadros.push(inclinar(amigo(quem, { face: 'assustado' }), k)) - 1;
     anims.desmaiado = { q: [n], fps: 1 }; anims.desmaiando = { q: [t(3), t(6), n], fps: 10, unica: true }; }
   anims['batendo-pe'] = { q: [add({ face: 'bravo', perna: 'a' }), add({ face: 'bravo' })], fps: 8 };

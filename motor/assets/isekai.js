@@ -180,11 +180,12 @@ function spriteTico() {
   anims.espirro = { q: [add({ face: 'espirro', dy: 1 })], fps: 1 };
   grupo('feliz', 'normal', 'feliz');
   // leva 3 (longo): acordar deitado no chão, rolar toco abaixo, caído de lado, reverência e empurrar a rede com a cabeça
-  // deitado / caído DE COSTAS (deCostas): chapéu no chão atrás, rosto de frente, perninhas para o alto; a queda tomba aos poucos
-  const costas = (face, perna = 'parado') => { quadros.push(deCostas({ perna, rosto: (p, x, y) => rostoTico(p, x, y, face) })); return quadros.length - 1; };
+  // deitado / caído de lado: o corpo INTEIRO gira, com o rosto junto (pedido do usuário: o rosto acompanha o corpo, de lado);
+  // a queda tomba aos poucos. (deCostas fica guardado como alternativa.)
+  const costas = (face, perna = 'parado', voltas = 1) => { quadros.push(deitar(tico({ face, perna: perna === 'mole' ? 'parado' : perna }), voltas)); return quadros.length - 1; };
   const tomba = (face, k) => { quadros.push(inclinar(tico({ face }), k)); return quadros.length - 1; };
-  anims.deitado = { q: [costas('dormindo', 'mole'), costas('dormindo', 'mole'), costas('dormindo', 'parado')], fps: 2 };
-  const acorda = [costas('dormindo', 'mole'), costas('normal', 'parado'), costas('surpreso', 'a')];
+  anims.deitado = { q: [costas('dormindo', 'parado', 3), costas('dormindo', 'parado', 3), costas('dormindo', 'a', 3)], fps: 2 };
+  const acorda = [costas('dormindo', 'parado', 3), costas('normal', 'parado', 3), costas('surpreso', 'a', 3)];
   anims['deitado-acordando'] = { q: [acorda[0], acorda[0], acorda[1], acorda[0], acorda[1], acorda[1], acorda[2]], fps: 4, unica: true };
   const rola = [0, 1, 2, 3].map((k) => { const n = add({ face: 'assustado' }); quadros[n] = girar(quadros[n], k); return n; });
   anims.rolando = { q: rola, fps: 12 };
