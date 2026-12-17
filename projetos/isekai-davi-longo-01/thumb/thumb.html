@@ -1,0 +1,189 @@
+<!doctype html>
+<!-- Thumb do isekai-davi-longo-01 (arte 2D desenhada, sem o motor): o Davi fugindo dos caçadores.
+     Gerar o PNG 1280x720: node projetos/isekai-davi-longo-01/thumb/gerar.mjs -->
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Bangers'; src: url('bangers.ttf'); }
+  html, body { margin: 0; background: #000; }
+  svg { display: block; }
+</style></head>
+<body>
+<svg id="t" width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const K = '#2b1b1e', L = 'stroke="' + K + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+
+// ---------------------------------------------------------------- fundo: floresta de dia
+function fundo() {
+  let s = `
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f7c4"/><stop offset="0.45" stop-color="#9fd67e"/><stop offset="1" stop-color="#4f9a4f"/>
+    </linearGradient>
+    <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fbf5a"/><stop offset="1" stop-color="#3d8a3f"/>
+    </linearGradient>
+    <linearGradient id="trilha" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8c48a"/><stop offset="1" stop-color="#c38f55"/>
+    </linearGradient>
+    <radialGradient id="chapeu" cx="0.38" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ff8a6c"/><stop offset="0.55" stop-color="#e8443a"/><stop offset="1" stop-color="#a8222a"/>
+    </radialGradient>
+    <radialGradient id="caule" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#fffbef"/><stop offset="0.7" stop-color="#f6e6c6"/><stop offset="1" stop-color="#dcc39a"/>
+    </radialGradient>
+    <radialGradient id="luz" cx="0.2" cy="0" r="0.9">
+      <stop offset="0" stop-color="#fffbd0" stop-opacity="0.75"/><stop offset="1" stop-color="#fffbd0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titulo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6a8"/><stop offset="0.5" stop-color="#ffd83a"/><stop offset="1" stop-color="#ff9f1c"/>
+    </linearGradient>
+    <pattern id="malha" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="26" height="26" fill="none"/>
+      <path d="M0 0 H26 M0 0 V26" stroke="#7a5230" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#ceu)"/>`;
+  // árvores do fundo (troncos e copas em camadas)
+  const troncos = [[60, 40, '#6b4a35'], [250, 34, '#7a5640'], [640, 30, '#6b4a35'], [880, 38, '#5e4130'], [1130, 44, '#6b4a35'], [1240, 30, '#7a5640']];
+  for (const [x, w, c] of troncos) s += `<rect x="${x - w / 2}" y="120" width="${w}" height="380" rx="10" fill="${c}" opacity="0.85"/>`;
+  const copas = [[0, 60, 170, '#3f8f48'], [170, 20, 150, '#4b9e50'], [360, 50, 140, '#3a8443'], [560, 10, 170, '#4b9e50'], [780, 40, 160, '#3f8f48'],
+    [990, 0, 170, '#4b9e50'], [1180, 50, 160, '#3a8443'], [100, 160, 110, '#5aae58'], [700, 150, 100, '#5aae58'], [1080, 170, 110, '#5aae58']];
+  for (const [x, y, r, c] of copas) s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  // raios de luz
+  s += `<polygon points="120,0 300,0 620,720 380,720" fill="#fffbd0" opacity="0.16"/>
+        <polygon points="420,0 520,0 860,720 720,720" fill="#fffbd0" opacity="0.12"/>
+        <rect width="1280" height="720" fill="url(#luz)"/>`;
+  // chão, moitas e trilha
+  s += `<path d="M0 470 Q 320 430 640 450 T 1280 440 V720 H0 Z" fill="url(#chao)"/>
+        <path d="M-40 720 Q 380 560 760 520 T 1320 470 L1320 560 Q 900 600 560 720 Z" fill="url(#trilha)" opacity="0.95"/>`;
+  const moitas = [[30, 470, 70], [150, 480, 55], [700, 455, 60], [1000, 450, 55], [1230, 455, 70]];
+  for (const [x, y, r] of moitas) s += `<ellipse cx="${x}" cy="${y}" rx="${r * 1.4}" ry="${r * 0.7}" fill="#3a8a40"/><ellipse cx="${x - r * 0.3}" cy="${y - r * 0.25}" rx="${r * 0.8}" ry="${r * 0.4}" fill="#56aa52"/>`;
+  // florzinhas
+  const flores = [[90, 600], [200, 660], [60, 690], [610, 690], [700, 640], [980, 600], [1180, 560], [330, 520], [860, 560]];
+  for (const [x, y] of flores) s += `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map((a) => `<circle cx="${7 * Math.cos(a * Math.PI / 180)}" cy="${7 * Math.sin(a * Math.PI / 180)}" r="6" fill="#fff"/>`).join('')}<circle r="5" fill="#ffd23a"/></g>`;
+  return s;
+}
+
+// ---------------------------------------------------------------- caçadores (correndo para a esquerda)
+function cacador(x, y, sc, o) {
+  const { pele, cabelo, camisa, calca, bota = '#4a2e22' } = o;
+  let s = `<g transform="translate(${x} ${y}) scale(${sc})">`;
+  s += `<ellipse cx="0" cy="0" rx="90" ry="16" fill="#000" opacity="0.18"/>`;
+  // perna de trás e braço de trás
+  s += `<path d="M10 -140 L60 -70 L95 -40" fill="none" stroke="${K}" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 -140 L60 -70 L95 -40" fill="none" stroke="${calca}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="102" cy="-38" rx="28" ry="16" fill="${bota}" ${L}/>`;
+  s += `<path d="M20 -250 L70 -205 L95 -230" fill="none" stroke="${K}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 -250 L70 -205 L95 -230" fill="none" stroke="${camisa}" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // perna da frente
+  s += `<path d="M-10 -140 L-55 -80 L-60 -10" fill="none" stroke="${K}" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-10 -140 L-55 -80 L-60 -10" fill="none" stroke="${calca}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="-74" cy="-8" rx="32" ry="17" fill="${bota}" ${L}/>`;
+  // tronco
+  s += `<path d="M-55 -270 Q -60 -200 -45 -130 L 45 -130 Q 60 -200 50 -270 Q 0 -290 -55 -270 Z" fill="${camisa}" ${L}/>
+        <rect x="-50" y="-150" width="100" height="18" rx="5" fill="#5a3a24" ${L}/><rect x="-12" y="-152" width="22" height="22" rx="4" fill="#ffd25a" ${L}/>`;
+  if (o.lenco) s += `<path d="M-40 -272 Q 0 -250 40 -272 L 30 -250 Q 0 -238 -30 -250 Z" fill="${o.lenco}" ${L}/><path d="M25 -255 L70 -235 L55 -220 Z" fill="${o.lenco}" ${L}/>`;
+  // cabeça (olhando para a esquerda, determinado)
+  s += `<ellipse cx="-8" cy="-335" rx="58" ry="62" fill="${pele}" ${L}/>
+        <ellipse cx="42" cy="-332" rx="12" ry="16" fill="${pele}" ${L}/>`;
+  if (o.cabeloTipo === 'rabo') s += `<path d="M-62 -350 Q -60 -410 0 -405 Q 55 -400 52 -345 Q 40 -380 -5 -375 Q -45 -372 -62 -350 Z" fill="${cabelo}" ${L}/>
+        <path d="M48 -370 Q 110 -380 120 -320 Q 95 -345 50 -345 Z" fill="${cabelo}" ${L}/>`;
+  else s += `<path d="M-64 -345 Q -66 -405 -2 -408 Q 60 -405 56 -340 Q 40 -370 0 -372 Q -40 -370 -64 -345 Z" fill="${cabelo}" ${L}/>`;
+  if (o.elmo) s += `<path d="M-70 -350 Q -70 -425 -5 -428 Q 62 -425 62 -350 L 55 -345 Q -5 -360 -66 -343 Z" fill="#a9b3c2" ${L}/>
+        <path d="M-10 -428 Q 10 -470 40 -455 Q 20 -440 10 -425" fill="#d84040" ${L}/>
+        <path d="M-60 -352 Q -5 -366 55 -350" fill="none" stroke="#e8eef6" stroke-width="5"/>`;
+  // rosto: sobrancelhas para baixo, olhos para a esquerda, sorriso de quem achou a presa
+  s += `<path d="M-58 -352 L-30 -345 M-12 -345 L14 -352" stroke="${K}" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="-46" cy="-332" rx="7" ry="10" fill="${K}"/><ellipse cx="-4" cy="-332" rx="7" ry="10" fill="${K}"/>
+        <circle cx="-48" cy="-336" r="2.6" fill="#fff"/><circle cx="-6" cy="-336" r="2.6" fill="#fff"/>
+        <path d="M-50 -305 Q -25 -285 5 -303 Q -22 -296 -50 -305 Z" fill="#fff" ${L}/>
+        <ellipse cx="-56" cy="-314" rx="9" ry="5" fill="#ff8f8f" opacity="0.55"/>`;
+  // braço da frente esticado (segura o item nas mãos em (-110, -230))
+  s += `<path d="M-30 -255 L-75 -225 L-110 -232" fill="none" stroke="${K}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-30 -255 L-75 -225 L-110 -232" fill="none" stroke="${camisa}" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-114" cy="-232" r="16" fill="${pele}" ${L}/>`;
+  return s + '</g>';
+}
+// rede: cabo das mãos (hx, hy) até o aro, aro inclinado e o saco de malha
+function rede(hx, hy, ax, ay, rx, ry, rot, sacoX, sacoY, cor = '#8a5a34') {
+  return `<line x1="${hx}" y1="${hy}" x2="${ax + rx * Math.cos(rot * Math.PI / 180)}" y2="${ay + rx * Math.sin(rot * Math.PI / 180)}" stroke="${K}" stroke-width="20" stroke-linecap="round"/>
+    <line x1="${hx}" y1="${hy}" x2="${ax + rx * Math.cos(rot * Math.PI / 180)}" y2="${ay + rx * Math.sin(rot * Math.PI / 180)}" stroke="${cor}" stroke-width="12" stroke-linecap="round"/>
+    <g transform="rotate(${rot} ${ax} ${ay})">
+      <path d="M${ax - rx} ${ay} Q ${ax - rx * 0.6 + sacoX} ${ay + sacoY} ${ax + sacoX * 0.5} ${ay + sacoY * 1.05} Q ${ax + rx * 0.6 + sacoX} ${ay + sacoY} ${ax + rx} ${ay} Z" fill="url(#malha)" stroke="#7a5230" stroke-width="4" opacity="0.95"/>
+      <ellipse cx="${ax}" cy="${ay}" rx="${rx}" ry="${ry}" fill="none" stroke="${K}" stroke-width="17"/>
+      <ellipse cx="${ax}" cy="${ay}" rx="${rx}" ry="${ry}" fill="none" stroke="#c98a4a" stroke-width="10"/>
+    </g>`;
+}
+function espada(hx, hy, ang) {
+  return `<g transform="translate(${hx} ${hy}) rotate(${ang})">
+    <path d="M-9 -20 L-9 -215 L0 -245 L9 -215 L9 -20 Z" fill="#dfe7f1" ${L}/><path d="M0 -30 L0 -225" stroke="#9aa8ba" stroke-width="4"/>
+    <rect x="-34" y="-24" width="68" height="16" rx="6" fill="#d9a13a" ${L}/><rect x="-8" y="-8" width="16" height="36" rx="5" fill="#6a3f26" ${L}/>
+    <circle cx="0" cy="34" r="9" fill="#d9a13a" ${L}/></g>`;
+}
+
+// ---------------------------------------------------------------- o Davi (cogumelo apavorado, correndo para a esquerda)
+function davi(x, y, sc) {
+  let s = `<g transform="translate(${x} ${y}) scale(${sc}) rotate(-7)">`;
+  s += `<ellipse cx="10" cy="8" rx="150" ry="22" fill="#000" opacity="0.2"/>`;
+  // nuvenzinhas de poeira atrás
+  for (const [px, py, r] of [[150, -10, 34], [205, -30, 26], [245, -8, 20]]) s += `<circle cx="${px}" cy="${py}" r="${r}" fill="#f4e6c8" opacity="0.9" ${L}/>`;
+  // perninhas: uma esticada para a frente, outra para trás
+  s += `<path d="M-30 -70 L-75 -25" stroke="${K}" stroke-width="30" stroke-linecap="round"/><path d="M-30 -70 L-75 -25" stroke="#7a5236" stroke-width="20" stroke-linecap="round"/>
+        <ellipse cx="-92" cy="-20" rx="30" ry="17" fill="#5a3424" ${L}/>
+        <path d="M35 -70 L85 -40" stroke="${K}" stroke-width="30" stroke-linecap="round"/><path d="M35 -70 L85 -40" stroke="#7a5236" stroke-width="20" stroke-linecap="round"/>
+        <ellipse cx="102" cy="-44" rx="28" ry="16" fill="#5a3424" ${L} transform="rotate(25 102 -44)"/>`;
+  // caule (o corpo) com o rosto
+  s += `<path d="M-115 -150 Q -125 -60 -60 -45 Q 0 -35 60 -45 Q 125 -60 115 -150 Q 0 -175 -115 -150 Z" fill="url(#caule)" ${L}/>`;
+  // rosto apavorado, olhando para trás (para os caçadores)
+  s += `<ellipse cx="-38" cy="-118" rx="30" ry="36" fill="#fff" ${L}/><ellipse cx="38" cy="-118" rx="30" ry="36" fill="#fff" ${L}/>
+        <ellipse cx="-24" cy="-114" rx="13" ry="17" fill="${K}"/><ellipse cx="52" cy="-114" rx="13" ry="17" fill="${K}"/>
+        <circle cx="-28" cy="-121" r="5" fill="#fff"/><circle cx="48" cy="-121" r="5" fill="#fff"/>
+        <path d="M-25 -78 Q 0 -98 25 -78 Q 30 -50 0 -48 Q -30 -50 -25 -78 Z" fill="#7a1f2a" ${L}/>
+        <path d="M-14 -58 Q 0 -70 14 -58 Q 0 -50 -14 -58 Z" fill="#ff7a8a"/>
+        <ellipse cx="-86" cy="-92" rx="16" ry="9" fill="#ff9a9a" opacity="0.6"/><ellipse cx="86" cy="-92" rx="16" ry="9" fill="#ff9a9a" opacity="0.6"/>`;
+  // chapéu grande vermelho de bolinhas
+  s += `<path d="M-205 -140 Q -215 -330 0 -345 Q 215 -330 205 -140 Q 0 -110 -205 -140 Z" fill="url(#chapeu)" ${L}/>
+        <path d="M-200 -142 Q 0 -112 200 -142" fill="none" stroke="#8a1c22" stroke-width="9"/>
+        <ellipse cx="-95" cy="-225" rx="44" ry="34" fill="#fff8ec" ${L}/><ellipse cx="20" cy="-290" rx="48" ry="30" fill="#fff8ec" ${L}/>
+        <ellipse cx="120" cy="-215" rx="38" ry="30" fill="#fff8ec" ${L}/><ellipse cx="-160" cy="-170" rx="20" ry="16" fill="#fff8ec" ${L}/>
+        <ellipse cx="30" cy="-195" rx="22" ry="17" fill="#fff8ec" ${L}/>
+        <path d="M-150 -260 Q -110 -310 -40 -322" fill="none" stroke="#ffc2a8" stroke-width="10" stroke-linecap="round" opacity="0.8"/>`;
+  // gotas de suor voando
+  for (const [px, py, r] of [[-150, -110, 1], [-175, -60, 0.8], [140, -120, 0.9]]) s += `<path transform="translate(${px} ${py}) scale(${r})" d="M0 -22 Q 14 -2 10 8 Q 0 18 -10 8 Q -14 -2 0 -22 Z" fill="#8fd4ff" ${L}/>`;
+  return s + '</g>';
+}
+// linhas de velocidade (atrás do Davi)
+function velocidade() {
+  return [[520, 360, 120], [540, 410, 160], [500, 460, 110], [560, 520, 140]].map(([x, y, w]) =>
+    `<path d="M${x} ${y} L${x + w} ${y - 14}" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.85"/>`).join('');
+}
+
+// ---------------------------------------------------------------- título
+function titulo() {
+  return `<g font-family="Bangers" text-anchor="start">
+    <text x="44" y="138" font-size="150" letter-spacing="3" fill="#2b1b1e" stroke="#2b1b1e" stroke-width="30" stroke-linejoin="round" transform="rotate(-3 44 138)">VIREI COGUMELO!</text>
+    <text x="44" y="138" font-size="150" letter-spacing="3" fill="url(#titulo)" stroke="#2b1b1e" stroke-width="6" stroke-linejoin="round" transform="rotate(-3 44 138)">VIREI COGUMELO!</text>
+    <g transform="rotate(-3 60 200)">
+      <rect x="56" y="160" width="660" height="66" rx="12" fill="#d8323a" stroke="#2b1b1e" stroke-width="7"/>
+      <text x="84" y="210" font-size="50" letter-spacing="2" fill="#fff">E TODO HERÓI QUER ME PEGAR</text>
+    </g>
+  </g>`;
+}
+
+const svg = document.getElementById('t');
+svg.innerHTML = fundo()
+  // Dênis com a espada erguida
+  + cacador(1075, 515, 0.62, { pele: '#e8b48c', cabelo: '#3a2a22', camisa: '#3a5aa8', calca: '#3a3a4a' })
+  + espada(1075 - 0.62 * 114, 515 - 0.62 * 232, 12)
+  // Tina com a rede
+  + rede(960 - 0.78 * 114, 640 - 0.78 * 232, 780, 400, 62, 26, -18, 0, 95)
+  + cacador(960, 640, 0.78, { pele: '#c98a5e', cabelo: '#1e1a22', cabeloTipo: 'rabo', camisa: '#4a7a3a', calca: '#3e3a32', lenco: '#d83a3a' })
+  // o Davi correndo (e a rede do Brutos descendo em cima dele)
+  + velocidade()
+  + davi(330, 650, 1.0)
+  + cacador(1180, 800, 1.05, { pele: '#8a5636', cabelo: '#2a1a14', camisa: '#8a96a8', calca: '#4a3a2e', elmo: true })
+  + rede(1180 - 1.05 * 114, 800 - 1.05 * 232, 470, 250, 160, 62, -14, -10, 170)
+  + titulo();
+document.fonts.ready.then(() => { window.pronto = true; });
+</script>
+</body></html>
