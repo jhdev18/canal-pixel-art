@@ -10,6 +10,6 @@ npm run final-musica -- nesse-mundo-pausa --musica minha-musica.mp3 --volume 0.3
 
 - Gera `saida/final-musica.mp4` (16:9) e `saida/final-shorts-musica.mp4` (Shorts). O `final.mp4` padrão (sem música) não muda.
 - Se o `final.mp4` já existe, o vídeo é reaproveitado e só o áudio é refeito (leva segundos). `--renderizar` força renderizar de novo.
-- A música entra no lugar da trilha gerada, em loop, com entrada suave, saída no fim e abaixando sozinha quando o narrador fala.
+- A música entra no lugar da trilha gerada, em loop (cada volta emenda na anterior com 3 s de transição suave, sem corte seco), com entrada suave, saída no fim e abaixando sozinha quando o narrador fala.
 - `--volume` (0 a 1; padrão 0.25 ou `"volumeMusica"` no roteiro) e `--abaixar` (0 a 1: quanto abaixa na fala; padrão 0.5 ou `"abaixarMusica"`).
 - Sem `--musica`, usa a primeira música (em ordem alfabética) da pasta do vídeo e, se não houver, a primeira daqui.
