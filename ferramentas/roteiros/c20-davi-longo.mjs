@@ -716,7 +716,7 @@ C.push(cena('Só um herói não dormiu: o que tinha ido longe demais atrás do m
 const JUNTO_P = [0.9, 1.7], JUNTO_L = [-1.1, 2.3];
 C.push(cena('O Davi não tinha braços. Então abriu as redes com a cabeça.', {
   cenario: FL, camera: CAM(0.0), momento: 'circulo', elementos: DORMINDO(),
-  acoes: [a(0, 'esporos', { alvo: 'davi', cor: 'azul', tamanho: 'flutuando' }), a(0.1, 'andar', { alvo: 'davi', para: { x: JUNTO_P[0], z: JUNTO_P[1] }, durF: 0.3 }), a(0.45, 'trocar', { alvo: 'davi', estado: 'empurrar' }),
+  acoes: [a(0, 'esporos', { alvo: 'davi', cor: 'azul', tamanho: 'flutuando' }), a(0.1, 'andar', { alvo: 'davi', para: { x: JUNTO_P[0], z: JUNTO_P[1] }, durF: 0.3 }), a(0.45, 'trocar', { alvo: 'davi', estado: 'sem-chapeu-empurrar' }),
     a(0.65, 'trocar', { alvo: 'rc-brutos', estado: 'vazia', som: 'item' }), a(0.8, 'trocar', { alvo: 'davi', estado: 'sem-chapeu' })],
 }));
 const PIPO_F = [-0.2, 0.6], LILI_FIM = [-1.8, 0.6];
@@ -727,7 +727,7 @@ C.push(cena('O Pipo saiu rolando.', {
 C.push(cena('A Lili saiu e olhou para ele de um jeito diferente.', {
   cenario: FL, camera: CAM(0.0), momento: 'circulo', foco16: ['davi', 'pipo', 'lili'],
   elementos: [...DORMINDO({ dx: JUNTO_P[0], dz: JUNTO_P[1], vazias: ['rc-brutos'] }), pipo(PIPO_F[0], PIPO_F[1]), lili(-3.2, 1.2, { oculto: true })],
-  acoes: [a(0.02, 'andar', { alvo: 'davi', para: { x: JUNTO_L[0], z: JUNTO_L[1] }, durF: 0.2 }), a(0.24, 'trocar', { alvo: 'davi', estado: 'empurrar' }), a(0.3, 'trocar', { alvo: 'rc-tina', estado: 'vazia', som: 'item' }),
+  acoes: [a(0.02, 'andar', { alvo: 'davi', para: { x: JUNTO_L[0], z: JUNTO_L[1] }, durF: 0.2 }), a(0.24, 'trocar', { alvo: 'davi', estado: 'sem-chapeu-empurrar' }), a(0.3, 'trocar', { alvo: 'rc-tina', estado: 'vazia', som: 'item' }),
     a(0.32, 'aparecer', { alvo: 'lili', som: 'puf' }), a(0.36, 'pular', { alvo: 'lili', para: { x: LILI_FIM[0], z: LILI_FIM[1] }, altura: 0.25, durF: 0.15 }),
     a(0.4, 'trocar', { alvo: 'davi', estado: 'sem-chapeu' }), a(0.55, 'expressao', { alvo: 'lili', rosto: 'surpreso', durF: 0.4 })],
 }));
@@ -817,8 +817,12 @@ C.push(cena('Não costurou.', {
   acoes: [a(0.05, 'trocar', { alvo: 'rb', estado: 'ombro' }), a(0.2, 'expressao', { alvo: 'beto', rosto: 'feliz', durF: 0.75 })],
 }));
 // 125–128: o goblin na moita (de dia), com a última imagem do Davi ao fundo; a votação curta por cima do goblin
-const ALMAS = [[5.0, 4.6, 1.4], [7.2, 4.4, 1.8], [5.8, 5.6, 2.2]];
-const GOB = (o = {}) => [P('gob', 'goblin', 6.2, 5.0, o.gob || {}), ...ALMAS.map(([x, z, y], k) => S('alma' + k, 'fogo-fatuo', x, z, { y, pose: 'verde', ...(o.almas ? {} : { oculto: true }) })), S('moita3', 'mato', 5.4, 4.2)];
+const ALMAS = [[5.9, 5.4, 1.5], [7.4, 5.3, 1.7], [6.6, 6.2, 2.2]];
+// o goblin bem escondido: no fundo, atrás de uma parede de samambaias (só o capuz e os olhos aparecem por cima das folhas)
+const GX = 6.6, GZ = 5.6;
+const MATO_G = [[-1.1, -0.5, 0], [-0.4, -0.55, 0], [0.3, -0.5, 0], [-0.8, -0.4, 0.45], [-0.1, -0.4, 0.45], [-0.5, -0.3, 0.8], [0.15, -0.3, 0.75]];
+const GOB = (o = {}) => [P('gob', 'goblin', GX, GZ, o.gob || {}), ...ALMAS.map(([x, z, y], k) => S('alma' + k, 'fogo-fatuo', x, z, { y, pose: 'verde', ...(o.almas ? {} : { oculto: true }) })),
+  ...MATO_G.map(([dx, dz, y], k) => S('mg' + k, 'samambaia', GX + dx, GZ + dz, { y }))];
 C.push(cena('Mas alguém, naquela floresta, não tinha dormido.', {
   cenario: FL, camera: CAM(5.0), momento: 'goblin', elementos: [davi(1.4, 3.0, { pose: 'grande' }), ...GOB()],
   acoes: [a(0, 'esporos', { alvo: 'davi', cor: 'azul', tamanho: 'flutuando' }), ...ALMAS.map((_, k) => a(0.3 + k * 0.15, 'aparecer', { alvo: 'alma' + k, som: k ? null : 'fantasma' }))],

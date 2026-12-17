@@ -18411,7 +18411,7 @@
     {
      "tipo": "trocar",
      "alvo": "davi",
-     "estado": "empurrar",
+     "estado": "sem-chapeu-empurrar",
      "inicio": 2.03
     },
     {
@@ -18747,7 +18747,7 @@
     {
      "tipo": "trocar",
      "alvo": "davi",
-     "estado": "empurrar",
+     "estado": "sem-chapeu-empurrar",
      "inicio": 1.1
     },
     {
@@ -22071,9 +22071,9 @@
    "cenario": "floresta-isekai-viva",
    "momento": "goblin",
    "camera": {
-    "x": 4.75,
+    "x": 4.625,
     "z": 2.2,
-    "y": 1
+    "y": 1.3125
    },
    "elementos": [
     {
@@ -22086,41 +22086,84 @@
     {
      "id": "gob",
      "personagem": "goblin",
-     "x": 6.2,
-     "z": 5
+     "x": 6.6,
+     "z": 5.6
     },
     {
      "id": "alma0",
      "sprite": "fogo-fatuo",
-     "x": 5,
-     "z": 4.6,
-     "y": 1.4,
+     "x": 5.9,
+     "z": 5.4,
+     "y": 1.5,
      "pose": "verde",
      "oculto": true
     },
     {
      "id": "alma1",
      "sprite": "fogo-fatuo",
-     "x": 7.2,
-     "z": 4.4,
-     "y": 1.8,
+     "x": 7.4,
+     "z": 5.3,
+     "y": 1.7,
      "pose": "verde",
      "oculto": true
     },
     {
      "id": "alma2",
      "sprite": "fogo-fatuo",
-     "x": 5.8,
-     "z": 5.6,
+     "x": 6.6,
+     "z": 6.2,
      "y": 2.2,
      "pose": "verde",
      "oculto": true
     },
     {
-     "id": "moita3",
-     "sprite": "mato",
-     "x": 5.4,
-     "z": 4.2
+     "id": "mg0",
+     "sprite": "samambaia",
+     "x": 5.5,
+     "z": 5.1,
+     "y": 0
+    },
+    {
+     "id": "mg1",
+     "sprite": "samambaia",
+     "x": 6.199999999999999,
+     "z": 5.05,
+     "y": 0
+    },
+    {
+     "id": "mg2",
+     "sprite": "samambaia",
+     "x": 6.8999999999999995,
+     "z": 5.1,
+     "y": 0
+    },
+    {
+     "id": "mg3",
+     "sprite": "samambaia",
+     "x": 5.8,
+     "z": 5.199999999999999,
+     "y": 0.45
+    },
+    {
+     "id": "mg4",
+     "sprite": "samambaia",
+     "x": 6.5,
+     "z": 5.199999999999999,
+     "y": 0.45
+    },
+    {
+     "id": "mg5",
+     "sprite": "samambaia",
+     "x": 6.1,
+     "z": 5.3,
+     "y": 0.8
+    },
+    {
+     "id": "mg6",
+     "sprite": "samambaia",
+     "x": 6.75,
+     "z": 5.3,
+     "y": 0.75
     }
    ],
    "acoes": [
@@ -22152,7 +22195,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 4.75,
+     "x": 4.65,
      "z": 2.2,
      "y": 2.2
     }
@@ -22164,9 +22207,9 @@
    "cenario": "floresta-isekai-viva",
    "momento": "goblin",
    "camera": {
-    "x": 6.125,
+    "x": 5.9375,
     "z": 2.2,
-    "y": 1.8125,
+    "y": 2.375,
     "zoom": 2
    },
    "elementos": [
@@ -22180,38 +22223,81 @@
     {
      "id": "gob",
      "personagem": "goblin",
-     "x": 6.2,
-     "z": 5
+     "x": 6.6,
+     "z": 5.6
     },
     {
      "id": "alma0",
      "sprite": "fogo-fatuo",
-     "x": 5,
-     "z": 4.6,
-     "y": 1.4,
+     "x": 5.9,
+     "z": 5.4,
+     "y": 1.5,
      "pose": "verde"
     },
     {
      "id": "alma1",
      "sprite": "fogo-fatuo",
-     "x": 7.2,
-     "z": 4.4,
-     "y": 1.8,
+     "x": 7.4,
+     "z": 5.3,
+     "y": 1.7,
      "pose": "verde"
     },
     {
      "id": "alma2",
      "sprite": "fogo-fatuo",
-     "x": 5.8,
-     "z": 5.6,
+     "x": 6.6,
+     "z": 6.2,
      "y": 2.2,
      "pose": "verde"
     },
     {
-     "id": "moita3",
-     "sprite": "mato",
-     "x": 5.4,
-     "z": 4.2
+     "id": "mg0",
+     "sprite": "samambaia",
+     "x": 5.5,
+     "z": 5.1,
+     "y": 0
+    },
+    {
+     "id": "mg1",
+     "sprite": "samambaia",
+     "x": 6.199999999999999,
+     "z": 5.05,
+     "y": 0
+    },
+    {
+     "id": "mg2",
+     "sprite": "samambaia",
+     "x": 6.8999999999999995,
+     "z": 5.1,
+     "y": 0
+    },
+    {
+     "id": "mg3",
+     "sprite": "samambaia",
+     "x": 5.8,
+     "z": 5.199999999999999,
+     "y": 0.45
+    },
+    {
+     "id": "mg4",
+     "sprite": "samambaia",
+     "x": 6.5,
+     "z": 5.199999999999999,
+     "y": 0.45
+    },
+    {
+     "id": "mg5",
+     "sprite": "samambaia",
+     "x": 6.1,
+     "z": 5.3,
+     "y": 0.8
+    },
+    {
+     "id": "mg6",
+     "sprite": "samambaia",
+     "x": 6.75,
+     "z": 5.3,
+     "y": 0.75
     }
    ],
    "acoes": [
@@ -22231,18 +22317,18 @@
     {
      "tipo": "corte",
      "zoom": 2,
-     "x": 6.15,
-     "y": 1.74,
+     "x": 5.95,
+     "y": 2.34,
      "inicio": 1.26,
      "vertical": {
-      "x": 6.15,
-      "y": 2.17
+      "x": 5.95,
+      "y": 2.77
      }
     }
    ],
    "vertical": {
     "camera": {
-     "x": 4.75,
+     "x": 4.65,
      "z": 2.2,
      "y": 2,
      "zoom": 2
@@ -22255,9 +22341,9 @@
    "cenario": "floresta-isekai-viva",
    "momento": "goblin",
    "camera": {
-    "x": 6.125,
+    "x": 5.9375,
     "z": 2.2,
-    "y": 1.8125,
+    "y": 2.375,
     "zoom": 2
    },
    "elementos": [
@@ -22271,38 +22357,81 @@
     {
      "id": "gob",
      "personagem": "goblin",
-     "x": 6.2,
-     "z": 5
+     "x": 6.6,
+     "z": 5.6
     },
     {
      "id": "alma0",
      "sprite": "fogo-fatuo",
-     "x": 5,
-     "z": 4.6,
-     "y": 1.4,
+     "x": 5.9,
+     "z": 5.4,
+     "y": 1.5,
      "pose": "verde"
     },
     {
      "id": "alma1",
      "sprite": "fogo-fatuo",
-     "x": 7.2,
-     "z": 4.4,
-     "y": 1.8,
+     "x": 7.4,
+     "z": 5.3,
+     "y": 1.7,
      "pose": "verde"
     },
     {
      "id": "alma2",
      "sprite": "fogo-fatuo",
-     "x": 5.8,
-     "z": 5.6,
+     "x": 6.6,
+     "z": 6.2,
      "y": 2.2,
      "pose": "verde"
     },
     {
-     "id": "moita3",
-     "sprite": "mato",
-     "x": 5.4,
-     "z": 4.2
+     "id": "mg0",
+     "sprite": "samambaia",
+     "x": 5.5,
+     "z": 5.1,
+     "y": 0
+    },
+    {
+     "id": "mg1",
+     "sprite": "samambaia",
+     "x": 6.199999999999999,
+     "z": 5.05,
+     "y": 0
+    },
+    {
+     "id": "mg2",
+     "sprite": "samambaia",
+     "x": 6.8999999999999995,
+     "z": 5.1,
+     "y": 0
+    },
+    {
+     "id": "mg3",
+     "sprite": "samambaia",
+     "x": 5.8,
+     "z": 5.199999999999999,
+     "y": 0.45
+    },
+    {
+     "id": "mg4",
+     "sprite": "samambaia",
+     "x": 6.5,
+     "z": 5.199999999999999,
+     "y": 0.45
+    },
+    {
+     "id": "mg5",
+     "sprite": "samambaia",
+     "x": 6.1,
+     "z": 5.3,
+     "y": 0.8
+    },
+    {
+     "id": "mg6",
+     "sprite": "samambaia",
+     "x": 6.75,
+     "z": 5.3,
+     "y": 0.75
     }
    ],
    "acoes": [
@@ -22334,7 +22463,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 4.75,
+     "x": 4.65,
      "z": 2.2,
      "y": 2,
      "zoom": 2
@@ -22347,9 +22476,9 @@
    "cenario": "floresta-isekai-viva",
    "momento": "goblin",
    "camera": {
-    "x": 6.125,
+    "x": 5.9375,
     "z": 2.2,
-    "y": 1.8125,
+    "y": 2.375,
     "zoom": 2
    },
    "elementos": [
@@ -22363,39 +22492,82 @@
     {
      "id": "gob",
      "personagem": "goblin",
-     "x": 6.2,
-     "z": 5,
+     "x": 6.6,
+     "z": 5.6,
      "pose": "rindo"
     },
     {
      "id": "alma0",
      "sprite": "fogo-fatuo",
-     "x": 5,
-     "z": 4.6,
-     "y": 1.4,
+     "x": 5.9,
+     "z": 5.4,
+     "y": 1.5,
      "pose": "verde"
     },
     {
      "id": "alma1",
      "sprite": "fogo-fatuo",
-     "x": 7.2,
-     "z": 4.4,
-     "y": 1.8,
+     "x": 7.4,
+     "z": 5.3,
+     "y": 1.7,
      "pose": "verde"
     },
     {
      "id": "alma2",
      "sprite": "fogo-fatuo",
-     "x": 5.8,
-     "z": 5.6,
+     "x": 6.6,
+     "z": 6.2,
      "y": 2.2,
      "pose": "verde"
     },
     {
-     "id": "moita3",
-     "sprite": "mato",
-     "x": 5.4,
-     "z": 4.2
+     "id": "mg0",
+     "sprite": "samambaia",
+     "x": 5.5,
+     "z": 5.1,
+     "y": 0
+    },
+    {
+     "id": "mg1",
+     "sprite": "samambaia",
+     "x": 6.199999999999999,
+     "z": 5.05,
+     "y": 0
+    },
+    {
+     "id": "mg2",
+     "sprite": "samambaia",
+     "x": 6.8999999999999995,
+     "z": 5.1,
+     "y": 0
+    },
+    {
+     "id": "mg3",
+     "sprite": "samambaia",
+     "x": 5.8,
+     "z": 5.199999999999999,
+     "y": 0.45
+    },
+    {
+     "id": "mg4",
+     "sprite": "samambaia",
+     "x": 6.5,
+     "z": 5.199999999999999,
+     "y": 0.45
+    },
+    {
+     "id": "mg5",
+     "sprite": "samambaia",
+     "x": 6.1,
+     "z": 5.3,
+     "y": 0.8
+    },
+    {
+     "id": "mg6",
+     "sprite": "samambaia",
+     "x": 6.75,
+     "z": 5.3,
+     "y": 0.75
     }
    ],
    "acoes": [
@@ -22434,7 +22606,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 4.75,
+     "x": 4.65,
      "z": 2.2,
      "y": 2,
      "zoom": 2

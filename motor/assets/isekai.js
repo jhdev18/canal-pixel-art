@@ -195,6 +195,8 @@ function spriteTico() {
   anims.reverencia = { q: [add({ face: 'feliz' }), add({ face: 'feliz', curva: 3 }), add({ face: 'feliz', curva: 5 })], fps: 5, unica: true };
   const emp = [add({ face: 'bravo' }), add({ face: 'bravo', perna: 'a' }), add({ face: 'bravo', perna: 'b' })]; emp.forEach((n, i) => { quadros[n] = inclinar(quadros[n], i ? 4 : 3); });
   anims.empurrar = { q: [emp[0], emp[1], emp[0], emp[2]], fps: 6 };
+  { const e2 = [add({ chapeu: 'sem', face: 'bravo' }), add({ chapeu: 'sem', face: 'bravo', perna: 'a' }), add({ chapeu: 'sem', face: 'bravo', perna: 'b' })]; e2.forEach((n, i) => { quadros[n] = inclinar(quadros[n], i ? 4 : 3); });
+    anims['sem-chapeu-empurrar'] = { q: [e2[0], e2[1], e2[0], e2[2]], fps: 6 }; }   // abrir as redes com a cabeça SEM o chapéu (o chapéu está com o Beto)
   grupo('grande', 'grande', 'feliz');
   const s = { quadros, anims, sombra: true, personagem: true };
   adicionarExpressoes(s, (e) => [tico({ face: e }), tico({ face: e, dy: 1 })]);
