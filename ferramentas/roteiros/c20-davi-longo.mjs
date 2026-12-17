@@ -51,60 +51,63 @@ C.push(cena('Esse é o Davi. Uma semana antes, ele era um garoto de quinze anos.
 }));
 
 // ===================================================================== ATO 1b — O DAVI DE ANTES (rua-transito, de dia; zoom 2)
-// Fila do ponto de ônibus na calçada da frente (z 0.1/0.6/1.1), à ESQUERDA do abrigo (x ≥ 3.6): ninguém fica atrás dele.
+// Mundo normal: rua de bairro de dia; a fila fica na calçada da frente.
 // Cada um numa coluna da tela (x − z) a ≥ 1,4 do vizinho; a câmera é acertada pelo enquadrar16 (grupo no meio).
-const RT = 'rua-transito';
+const RT = 'rua-bairro';   // rua de bairro, de dia (casas e biblioteca no fundo): sem ponto de ônibus, sem trânsito nem gente passando
 const RUA2 = (x) => ({ x, z: 0, y: 1.4, zoom: 2 });
-const dh = (x, z = 0.6, ex = {}) => P('dh', 'davi-humano', x, z, ex);
-const vitor = (x, z = 1.1, ex = {}) => P('vitor', 'vitor-humano', x, z, ex);
-// 4. o Davi chega no ponto (o menor da fila) e espirra
+// todos na CALÇADA DA FRENTE (z -0.75..0.75), em faixas: 0.6 (atrás), 0.15 (fila), -0.3 (na frente); só a bola, a menina e o carro vão ao asfalto
+const dh = (x, z = 0.15, ex = {}) => P('dh', 'davi-humano', x, z, ex);
+const vitor = (x, z = 0.6, ex = {}) => P('vitor', 'vitor-humano', x, z, ex);
+// 4. o Davi chega na fila (o menor de todos) e espirra
 C.push(cena('O menor da turma. Espirrava quando ficava nervoso.', {
-  cenario: RT, transicao: 'branco', camera: RUA2(1.0), elementos: [dh(-2.4), P('menino', 'aluno', 2.6, 0.1)],
-  acoes: [a(0, 'andar', { alvo: 'dh', para: 0.8, durF: 0.5 }), a(0.6, 'espirrar', { alvo: 'dh', duracao: 1, inspira: 0.6 })],
+  cenario: RT, transicao: 'branco', camera: RUA2(0.6), foco16: ['dh', 'menino'], elementos: [dh(-2.0), P('menino', 'aluno', 1.6, 0.15)],
+  acoes: [a(0, 'andar', { alvo: 'dh', para: 0.0, durF: 0.5 }), a(0.6, 'espirrar', { alvo: 'dh', duracao: 1, inspira: 0.6 })],
 }));
-// 5. o Vítor fura a fila e empurra o menino; o Davi entra na frente do menino
+// 5. o Vítor fura a fila (vem por trás e entra na frente do menino, que tropeça para fora); o Davi entra na frente do menino
 C.push(cena('E sempre entrava na frente dos outros.', {
-  cenario: RT, camera: RUA2(1.0), elementos: [dh(0.8), P('menino', 'aluno', 2.6, 0.1), vitor(-4.0)],
-  acoes: [a(0, 'andar', { alvo: 'vitor', para: 3.4, durF: 0.35 }), a(0.3, 'andar', { alvo: 'menino', para: -0.8, durF: 0.25 }), a(0.32, 'emocao', { alvo: 'menino', icone: 'gota' }),
-    a(0.58, 'andar', { alvo: 'dh', para: 1.3, durF: 0.2 }), a(0.85, 'emocao', { alvo: 'vitor', icone: 'raiva' })],
+  cenario: RT, camera: RUA2(0.6), foco16: ['dh', 'menino', 'vitor'], elementos: [dh(0.0), P('menino', 'aluno', 1.6, 0.15), vitor(-4.0)],
+  acoes: [a(0, 'andar', { alvo: 'vitor', para: { x: 3.2, z: 0.6 }, durF: 0.3 }), a(0.3, 'andar', { alvo: 'vitor', para: { x: 3.2, z: 0.15 }, durF: 0.06 }),
+    a(0.36, 'pular', { alvo: 'menino', para: { x: -0.4, z: -0.3 }, altura: 0.2, durF: 0.14 }), a(0.4, 'emocao', { alvo: 'menino', icone: 'gota' }),
+    a(0.58, 'andar', { alvo: 'dh', para: { x: 1.6, z: 0.15 }, durF: 0.2 }), a(0.85, 'emocao', { alvo: 'vitor', icone: 'raiva' })],
 }));
-// 6. o Vítor no lugar do menino; o Davi entre os dois
+// 6. o Vítor no lugar do menino; o Davi entre os dois; o menino vai embora
 C.push(cena('Principalmente na frente do Vítor, que sempre pegava o lugar de alguém.', {
-  cenario: RT, camera: RUA2(1.0), elementos: [dh(1.3), vitor(3.4), P('menino', 'aluno', -0.8, 0.1)],
-  acoes: [a(0.1, 'andar', { alvo: 'menino', para: -3.4, durF: 0.4 }), a(0.5, 'pular', { alvo: 'dh', altura: 0.15, durF: 0.1 })],
-  momento: 'ponto',
+  cenario: RT, camera: RUA2(1.6), foco16: ['dh', 'vitor'], elementos: [dh(1.6), vitor(3.2, 0.15), P('menino', 'aluno', -0.4, -0.3)],
+  acoes: [a(0.1, 'andar', { alvo: 'menino', para: -4.4, durF: 0.4 }), a(0.5, 'pular', { alvo: 'dh', altura: 0.15, durF: 0.1 }), a(0.7, 'expressao', { alvo: 'vitor', rosto: 'bravo', durF: 0.3 })],
+  momento: 'ponto', saiDeCena: ['menino'],
 }));
-// 7. terça: o Vítor chuta a bola da menina para a rua; ela corre atrás (a bola e ela vão para o asfalto: "para" com z)
+// 7. terça: o Vítor chuta a bola da menina para a rua; ela corre atrás (a bola e ela vão para o asfalto)
 const BOLA = (x, z, ex = {}) => S('bola', 'bola', x, z, ex);
 C.push(cena('Até que, numa terça, o Vítor chutou a bola de uma menina para a rua.', {
-  cenario: RT, camera: RUA2(1.0), salto: true,
-  elementos: [dh(4.6), vitor(1.2), P('menina', 'menina-bola', -1.0, 0.5), BOLA(0.6, 1.6)],
-  acoes: [a(0.45, 'andar', { alvo: 'vitor', para: 0.9, durF: 0.08 }), a(0.53, 'pular', { alvo: 'bola', para: { x: 2.4, z: 2.2 }, altura: 0.6, durF: 0.12 }),
+  cenario: RT, camera: RUA2(1.0), salto: true, foco16: ['vitor', 'menina'],
+  elementos: [dh(4.8), vitor(-2.8), P('menina', 'menina-bola', -1.4, 0.15), BOLA(0.4, 0.15)],
+  acoes: [a(0.3, 'andar', { alvo: 'vitor', para: -0.4, durF: 0.2 }), a(0.53, 'pular', { alvo: 'bola', para: { x: 2.4, z: 2.2 }, altura: 0.6, durF: 0.12 }),
     a(0.66, 'mover', { alvo: 'bola', para: { x: 4.2, z: 2.6 }, durF: 0.25 }), a(0.58, 'emocao', { alvo: 'vitor', icone: 'nota' }),
-    a(0.9, 'andar', { alvo: 'vitor', para: -1.4, durF: 0.1 }), a(0.72, 'correr', { alvo: 'menina', para: { x: 2.2, z: 0.5 }, durF: 0.12 }), a(0.84, 'correr', { alvo: 'menina', para: { x: 3.4, z: 2.6 }, durF: 0.14 })],
+    a(0.72, 'correr', { alvo: 'menina', para: { x: 2.4, z: 0.15 }, durF: 0.12 }), a(0.84, 'correr', { alvo: 'menina', para: { x: 3.4, z: 2.6 }, durF: 0.14 }),
+    a(0.9, 'andar', { alvo: 'vitor', para: -1.4, durF: 0.1 })],
 }));
 // 8. vinha um carro (pela direita, no asfalto); a menina parada no meio da rua com a bola
 const CARRO = (x, ex = {}) => S('carro', 'carro-vermelho', x, 3.2, ex);
 C.push(cena('Vinha um carro.', {
-  cenario: RT, camera: RUA2(1.0), momento: 'terca',
-  elementos: [dh(3.0), vitor(-1.4), P('menina', 'menina-bola', 3.4, 2.6), BOLA(4.2, 2.6), CARRO(15)],
+  cenario: RT, camera: RUA2(3.0), momento: 'terca', foco16: ['dh', 'menina'],
+  elementos: [dh(4.8), vitor(-1.4), P('menina', 'menina-bola', 3.4, 2.6), BOLA(4.2, 2.6), CARRO(15)],
   acoes: [a(0, 'mover', { alvo: 'carro', para: 9, durF: 1 }), a(0.1, 'som', { som: 'surpresa' }), a(0.3, 'emocao', { alvo: 'dh', icone: '!' }), a(0.55, 'expressao', { alvo: 'menina', rosto: 'assustado', durF: 0.45 })],
 }));
 // 9. o Davi corre para a rua e empurra a menina para a calçada; freio + flash branco (sem mostrar a batida)
 C.push(cena('O Davi entrou na frente. De novo.', {
-  cenario: RT, camera: RUA2(1.0), momento: 'terca',
-  elementos: [dh(3.0), vitor(-1.4), P('menina', 'menina-bola', 3.4, 2.6), BOLA(4.2, 2.6), CARRO(9)],
-  acoes: [a(0, 'correr', { alvo: 'dh', para: { x: 3.6, z: 2.0 }, durF: 0.28 }), a(0.3, 'mover', { alvo: 'menina', para: { x: 2.0, z: 0.9 }, durF: 0.25 }),
-    a(0.35, 'mover', { alvo: 'carro', para: 5.0, durF: 0.3 }), a(0.6, 'som', { som: 'erro' }), a(0.66, 'flash', { intensidade: 1, durF: 0.3 }),
+  cenario: RT, camera: RUA2(3.0), momento: 'terca', foco16: ['dh', 'menina'],
+  elementos: [dh(4.8), vitor(-1.4), P('menina', 'menina-bola', 3.4, 2.6), BOLA(4.2, 2.6), CARRO(9)],
+  acoes: [a(0, 'correr', { alvo: 'dh', para: { x: 3.8, z: 2.0 }, durF: 0.28 }), a(0.3, 'mover', { alvo: 'menina', para: { x: 2.0, z: 0.6 }, durF: 0.25 }),
+    a(0.35, 'mover', { alvo: 'carro', para: 5.6, durF: 0.3 }), a(0.6, 'som', { som: 'erro' }), a(0.66, 'flash', { intensidade: 1, durF: 0.3 }),
     a(0.66, 'tremer', { intensidade: 0.4, durF: 0.15 }), a(0.68, 'sumir', { alvo: 'dh', som: null })],
   saiDeCena: ['dh'],
 }));
-// 10. a menina a salvo abraçando a bola; gente correndo para ajudar; o Vítor parado olhando; tudo fica branco
+// 10. a menina a salvo na calçada abraçando a bola; dois vizinhos correm para ajudar; o Vítor parado olhando; tudo fica branco
 C.push(cena('A menina ficou bem. E tudo ficou branco.', {
-  cenario: RT, camera: RUA2(1.0), momento: 'terca',
-  elementos: [P('menina', 'menina-bola', 2.0, 0.9), BOLA(2.3, 0.8, { sobre: { id: 'menina', dx: 0.3, dy: 0.7 } }), vitor(-1.4),
-    P('mo1', 'gari', -6.0, -0.1, F), P('mo2', 'carteiro', 7.0, 0.0, F), CARRO(5.0)],
-  acoes: [a(0, 'correr', { alvo: 'mo1', para: -0.4, durF: 0.5 }), a(0, 'correr', { alvo: 'mo2', para: 3.8, durF: 0.5 }), a(0.3, 'expressao', { alvo: 'menina', rosto: 'chorando', durF: 0.6 }),
+  cenario: RT, camera: RUA2(1.0), momento: 'terca', foco16: ['menina', 'vitor'],
+  elementos: [P('menina', 'menina-bola', 2.0, 0.6), BOLA(2.3, 0.6, { sobre: { id: 'menina', dx: 0.3, dy: 0.7 } }), vitor(-1.4),
+    P('mo1', 'gari', -6.0, -0.3, F), P('mo2', 'carteiro', 7.0, 0.15, F), CARRO(5.6)],
+  acoes: [a(0, 'correr', { alvo: 'mo1', para: 0.4, durF: 0.5 }), a(0, 'correr', { alvo: 'mo2', para: 3.8, durF: 0.5 }), a(0.3, 'expressao', { alvo: 'menina', rosto: 'chorando', durF: 0.6 }),
     a(0.5, 'expressao', { alvo: 'vitor', rosto: 'assustado', durF: 0.5 })],
 }));
 
@@ -850,7 +853,7 @@ cortesZoom(C, [[5, 'dh', 0.82], [17, 'lili', 0.25], [30, 'cacador', 0.75], [42, 
 C.forEach((c, i) => { if (!c.transicao) c.transicao = 'corte'; });
 // a rua do acidente: sem carros automáticos (o carro da cena é o único)
 for (const c of C) if (c.cenario === VL) c.remover = [...(c.remover || []), 'tocha1', 'tocha2'];   // as tochas viravam postes enormes nos closes da vila
-for (const c of C) if (c.cenario === RT) { c.vidaNaRua = { pedestres: 2, pombos: 1 }; c.rua = { postes: false }; c.remover = ['bike']; }   // sem postes no ato 1b inteiro (não pulam entre cenas)
+for (const c of C) if (c.cenario === RT) { c.vidaNaRua = false; c.rua = { postes: false }; }   // sem postes no ato 1b inteiro (não pulam entre cenas)
 
 const CAB = ['ISEKAI — Davi, EPISÓDIO LONGO 1 (16:9, sem legenda gravada): "Reencarnei como o monstro mais fraco desse mundo"',
   'RASCUNHO gerado por ferramentas/roteiros/c20-davi-longo.mjs a partir do ROTEIRO.md (não editar à mão: mudar o script e rodar de novo).',

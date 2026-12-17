@@ -329,32 +329,33 @@
   },
   {
    "narracaoTexto": "O menor da turma. Espirrava quando ficava nervoso.",
-   "cenario": "rua-transito",
+   "cenario": "rua-bairro",
    "transicao": "branco",
    "camera": {
-    "x": 2.5,
+    "x": 2.375,
     "z": 0,
-    "y": -0.5625
+    "y": -1,
+    "zoom": 2
    },
    "elementos": [
     {
      "id": "dh",
      "personagem": "davi-humano",
-     "x": -2.4,
-     "z": 0.6
+     "x": -2,
+     "z": 0.15
     },
     {
      "id": "menino",
      "personagem": "aluno",
-     "x": 2.6,
-     "z": 0.1
+     "x": 1.6,
+     "z": 0.15
     }
    ],
    "acoes": [
     {
      "tipo": "andar",
      "alvo": "dh",
-     "para": 0.8,
+     "para": 0,
      "inicio": 0.3,
      "duracao": 1.63
     },
@@ -368,80 +369,91 @@
    ],
    "vertical": {
     "camera": {
-     "x": 3.52,
+     "x": 3.04,
      "z": 0,
      "y": 1.4,
      "zoom": 2
-    },
-    "centrarEm": [
-     "dh",
-     "menino"
-    ]
+    }
    },
-   "vidaNaRua": {
-    "pedestres": 2,
-    "pombos": 1
-   },
+   "vidaNaRua": false,
    "rua": {
     "postes": false
-   },
-   "remover": [
-    "bike"
-   ]
+   }
   },
   {
    "narracaoTexto": "E sempre entrava na frente dos outros.",
-   "cenario": "rua-transito",
+   "cenario": "rua-bairro",
    "camera": {
-    "x": 1.4375,
+    "x": 2,
     "z": 0,
-    "y": 0.125
+    "y": -0.125,
+    "zoom": 2
    },
    "elementos": [
     {
      "id": "dh",
      "personagem": "davi-humano",
-     "x": 0.8,
-     "z": 0.6
+     "x": 0,
+     "z": 0.15
     },
     {
      "id": "menino",
      "personagem": "aluno",
-     "x": 2.6,
-     "z": 0.1
+     "x": 1.6,
+     "z": 0.15
     },
     {
      "id": "vitor",
      "personagem": "vitor-humano",
      "x": -4,
-     "z": 1.1
+     "z": 0.6
     }
    ],
    "acoes": [
     {
      "tipo": "andar",
      "alvo": "vitor",
-     "para": 3.4,
+     "para": {
+      "x": 3.2,
+      "z": 0.6
+     },
      "inicio": 0.3,
-     "duracao": 0.86
+     "duracao": 0.74
     },
     {
      "tipo": "andar",
-     "alvo": "menino",
-     "para": -0.8,
+     "alvo": "vitor",
+     "para": {
+      "x": 3.2,
+      "z": 0.15
+     },
      "inicio": 1.04,
-     "duracao": 0.62
+     "duracao": 0.15
+    },
+    {
+     "tipo": "pular",
+     "alvo": "menino",
+     "para": {
+      "x": -0.4,
+      "z": -0.3
+     },
+     "altura": 0.2,
+     "inicio": 1.19,
+     "duracao": 0.35
     },
     {
      "tipo": "emocao",
      "alvo": "menino",
      "icone": "gota",
-     "inicio": 1.09
+     "inicio": 1.29
     },
     {
      "tipo": "andar",
      "alvo": "dh",
-     "para": 1.3,
+     "para": {
+      "x": 1.6,
+      "z": 0.15
+     },
      "inicio": 1.73,
      "duracao": 0.49
     },
@@ -454,88 +466,18 @@
     {
      "tipo": "corte",
      "zoom": 2,
-     "x": 3.45,
-     "y": -0.46,
+     "x": 4.2,
+     "y": -0.91,
      "inicio": 2.33,
      "vertical": {
-      "x": 3.45,
-      "y": -0.03
+      "x": 4.2,
+      "y": -0.48
      }
     }
    ],
    "vertical": {
     "camera": {
-     "x": 3.16,
-     "z": 0,
-     "y": 1.4,
-     "zoom": 2
-    },
-    "centrarEm": [
-     "vitor",
-     "dh",
-     "menino"
-    ]
-   },
-   "transicao": "corte",
-   "vidaNaRua": {
-    "pedestres": 2,
-    "pombos": 1
-   },
-   "rua": {
-    "postes": false
-   },
-   "remover": [
-    "bike"
-   ]
-  },
-  {
-   "narracaoTexto": "Principalmente na frente do Vítor, que sempre pegava o lugar de alguém.",
-   "cenario": "rua-transito",
-   "momento": "ponto",
-   "camera": {
-    "x": 2.125,
-    "z": 0,
-    "y": -0.3125
-   },
-   "elementos": [
-    {
-     "id": "dh",
-     "personagem": "davi-humano",
-     "x": 1.3,
-     "z": 0.6
-    },
-    {
-     "id": "vitor",
-     "personagem": "vitor-humano",
-     "x": 3.4,
-     "z": 1.1
-    },
-    {
-     "id": "menino",
-     "personagem": "aluno",
-     "x": -0.8,
-     "z": 0.1
-    }
-   ],
-   "acoes": [
-    {
-     "tipo": "andar",
-     "alvo": "menino",
-     "para": -3.4,
-     "inicio": 0.76,
-     "duracao": 1.85
-    },
-    {
-     "tipo": "pular",
-     "alvo": "dh",
-     "altura": 0.15,
-     "inicio": 2.61,
-     "duracao": 0.46
-    }
-   ],
-   "vertical": {
-    "camera": {
-     "x": 2.84,
+     "x": 3.37,
      "z": 0,
      "y": 1.4,
      "zoom": 2
@@ -547,59 +489,128 @@
     ]
    },
    "transicao": "corte",
-   "vidaNaRua": {
-    "pedestres": 2,
-    "pombos": 1
-   },
+   "vidaNaRua": false,
    "rua": {
     "postes": false
-   },
-   "remover": [
-    "bike"
-   ]
+   }
   },
   {
-   "narracaoTexto": "Até que, numa terça, o Vítor chutou a bola de uma menina para a rua.",
-   "cenario": "rua-transito",
-   "salto": true,
+   "narracaoTexto": "Principalmente na frente do Vítor, que sempre pegava o lugar de alguém.",
+   "cenario": "rua-bairro",
+   "momento": "ponto",
+   "saiDeCena": [
+    "menino"
+   ],
    "camera": {
-    "x": 3.5,
+    "x": 5,
     "z": 0,
-    "y": 0.0625
+    "y": -1,
+    "zoom": 2
    },
    "elementos": [
     {
      "id": "dh",
      "personagem": "davi-humano",
-     "x": 4.6,
-     "z": 0.6
+     "x": 1.6,
+     "z": 0.15
     },
     {
      "id": "vitor",
      "personagem": "vitor-humano",
-     "x": 1.2,
-     "z": 1.1
+     "x": 3.2,
+     "z": 0.15
+    },
+    {
+     "id": "menino",
+     "personagem": "aluno",
+     "x": -0.4,
+     "z": -0.3
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "andar",
+     "alvo": "menino",
+     "para": -4.4,
+     "inicio": 0.76,
+     "duracao": 1.85
+    },
+    {
+     "tipo": "pular",
+     "alvo": "dh",
+     "altura": 0.15,
+     "inicio": 2.61,
+     "duracao": 0.46
+    },
+    {
+     "tipo": "expressao",
+     "alvo": "vitor",
+     "rosto": "bravo",
+     "inicio": 3.53,
+     "duracao": 1.38
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 2.16,
+     "z": 0,
+     "y": 1.4,
+     "zoom": 2
+    },
+    "centrarEm": [
+     "dh",
+     "menino"
+    ]
+   },
+   "transicao": "corte",
+   "vidaNaRua": false,
+   "rua": {
+    "postes": false
+   }
+  },
+  {
+   "narracaoTexto": "Até que, numa terça, o Vítor chutou a bola de uma menina para a rua.",
+   "cenario": "rua-bairro",
+   "salto": true,
+   "camera": {
+    "x": 2,
+    "z": 0,
+    "y": 1,
+    "zoom": 2
+   },
+   "elementos": [
+    {
+     "id": "dh",
+     "personagem": "davi-humano",
+     "x": 4.8,
+     "z": 0.15
+    },
+    {
+     "id": "vitor",
+     "personagem": "vitor-humano",
+     "x": -2.8,
+     "z": 0.6
     },
     {
      "id": "menina",
      "personagem": "menina-bola",
-     "x": -1,
-     "z": 0.5
+     "x": -1.4,
+     "z": 0.15
     },
     {
      "id": "bola",
      "sprite": "bola",
-     "x": 0.6,
-     "z": 1.6
+     "x": 0.4,
+     "z": 0.15
     }
    ],
    "acoes": [
     {
      "tipo": "andar",
      "alvo": "vitor",
-     "para": 0.9,
-     "inicio": 2.29,
-     "duracao": 0.35
+     "para": -0.4,
+     "inicio": 1.63,
+     "duracao": 0.88
     },
     {
      "tipo": "pular",
@@ -629,18 +640,11 @@
      "inicio": 2.86
     },
     {
-     "tipo": "andar",
-     "alvo": "vitor",
-     "para": -1.4,
-     "inicio": 4.28,
-     "duracao": 0.44
-    },
-    {
      "tipo": "correr",
      "alvo": "menina",
      "para": {
-      "x": 2.2,
-      "z": 0.5
+      "x": 2.4,
+      "z": 0.15
      },
      "inicio": 3.48,
      "duracao": 0.53
@@ -654,53 +658,55 @@
      },
      "inicio": 4.01,
      "duracao": 0.62
+    },
+    {
+     "tipo": "andar",
+     "alvo": "vitor",
+     "para": -1.4,
+     "inicio": 4.28,
+     "duracao": 0.44
     }
    ],
    "vertical": {
     "camera": {
-     "x": 2.18,
+     "x": 1.27,
      "z": 0,
      "y": 1.4,
      "zoom": 2
     },
     "centrarEm": [
-     "vitor",
-     "menina"
+     "menina",
+     "vitor"
     ]
    },
    "transicao": "corte",
-   "vidaNaRua": {
-    "pedestres": 2,
-    "pombos": 1
-   },
+   "vidaNaRua": false,
    "rua": {
     "postes": false
-   },
-   "remover": [
-    "bike"
-   ]
+   }
   },
   {
    "narracaoTexto": "Vinha um carro.",
-   "cenario": "rua-transito",
+   "cenario": "rua-bairro",
    "momento": "terca",
    "camera": {
-    "x": 2.6875,
+    "x": 5.5,
     "z": 0,
-    "y": 0.5625
+    "y": 0.1875,
+    "zoom": 2
    },
    "elementos": [
     {
      "id": "dh",
      "personagem": "davi-humano",
-     "x": 3,
-     "z": 0.6
+     "x": 4.8,
+     "z": 0.15
     },
     {
      "id": "vitor",
      "personagem": "vitor-humano",
      "x": -1.4,
-     "z": 1.1
+     "z": 0.6
     },
     {
      "id": "menina",
@@ -750,59 +756,58 @@
     {
      "tipo": "corte",
      "zoom": 2,
-     "x": 5.15,
-     "y": -0.46,
+     "x": 7.4,
+     "y": -0.91,
      "inicio": 0.59,
      "vertical": {
-      "x": 5.15,
-      "y": -0.03
+      "x": 7.4,
+      "y": -0.48
      }
     }
    ],
    "vertical": {
     "camera": {
-     "x": 2.7,
+     "x": 2.15,
      "z": 0,
      "y": 1.4,
      "zoom": 2
-    }
+    },
+    "centrarEm": [
+     "menina",
+     "vitor"
+    ]
    },
    "transicao": "corte",
-   "vidaNaRua": {
-    "pedestres": 2,
-    "pombos": 1
-   },
+   "vidaNaRua": false,
    "rua": {
     "postes": false
-   },
-   "remover": [
-    "bike"
-   ]
+   }
   },
   {
    "narracaoTexto": "O Davi entrou na frente. De novo.",
-   "cenario": "rua-transito",
+   "cenario": "rua-bairro",
    "momento": "terca",
    "saiDeCena": [
     "dh"
    ],
    "camera": {
-    "x": 2.6875,
+    "x": 5.5,
     "z": 0,
-    "y": 0.5625
+    "y": -0.375,
+    "zoom": 2
    },
    "elementos": [
     {
      "id": "dh",
      "personagem": "davi-humano",
-     "x": 3,
-     "z": 0.6
+     "x": 4.8,
+     "z": 0.15
     },
     {
      "id": "vitor",
      "personagem": "vitor-humano",
      "x": -1.4,
-     "z": 1.1
+     "z": 0.6
     },
     {
      "id": "menina",
@@ -828,7 +833,7 @@
      "tipo": "correr",
      "alvo": "dh",
      "para": {
-      "x": 3.6,
+      "x": 3.8,
       "z": 2
      },
      "inicio": 0.3,
@@ -839,7 +844,7 @@
      "alvo": "menina",
      "para": {
       "x": 2,
-      "z": 0.9
+      "z": 0.6
      },
      "inicio": 0.94,
      "duracao": 0.54
@@ -847,7 +852,7 @@
     {
      "tipo": "mover",
      "alvo": "carro",
-     "para": 5,
+     "para": 5.6,
      "inicio": 1.05,
      "duracao": 0.64
     },
@@ -877,32 +882,30 @@
    ],
    "vertical": {
     "camera": {
-     "x": 2.38,
+     "x": 4.58,
      "z": 0,
      "y": 1.4,
      "zoom": 2
-    }
+    },
+    "centrarEm": [
+     "menina",
+     "dh"
+    ]
    },
    "transicao": "corte",
-   "vidaNaRua": {
-    "pedestres": 2,
-    "pombos": 1
-   },
+   "vidaNaRua": false,
    "rua": {
     "postes": false
-   },
-   "remover": [
-    "bike"
-   ]
+   }
   },
   {
    "narracaoTexto": "A menina ficou bem. E tudo ficou branco.",
-   "cenario": "rua-transito",
+   "cenario": "rua-bairro",
    "momento": "terca",
    "camera": {
-    "x": 2.0625,
+    "x": 2.4375,
     "z": 0,
-    "y": -0.125,
+    "y": -0.5625,
     "zoom": 2
    },
    "elementos": [
@@ -910,13 +913,13 @@
      "id": "menina",
      "personagem": "menina-bola",
      "x": 2,
-     "z": 0.9
+     "z": 0.6
     },
     {
      "id": "bola",
      "sprite": "bola",
      "x": 2.3,
-     "z": 0.8,
+     "z": 0.6,
      "sobre": {
       "id": "menina",
       "dx": 0.3,
@@ -927,26 +930,26 @@
      "id": "vitor",
      "personagem": "vitor-humano",
      "x": -1.4,
-     "z": 1.1
+     "z": 0.6
     },
     {
      "id": "mo1",
      "personagem": "gari",
      "x": -6,
-     "z": -0.1,
+     "z": -0.3,
      "figurante": true
     },
     {
      "id": "mo2",
      "personagem": "carteiro",
      "x": 7,
-     "z": 0,
+     "z": 0.15,
      "figurante": true
     },
     {
      "id": "carro",
      "sprite": "carro-vermelho",
-     "x": 5,
+     "x": 5.6,
      "z": 3.2
     }
    ],
@@ -954,7 +957,7 @@
     {
      "tipo": "correr",
      "alvo": "mo1",
-     "para": -0.4,
+     "para": 0.4,
      "inicio": 0.3,
      "duracao": 1.3
     },
@@ -982,23 +985,17 @@
    ],
    "vertical": {
     "camera": {
-     "x": 2.05,
+     "x": 2.45,
      "z": 0,
      "y": 1.4,
      "zoom": 2
     }
    },
    "transicao": "corte",
-   "vidaNaRua": {
-    "pedestres": 2,
-    "pombos": 1
-   },
+   "vidaNaRua": false,
    "rua": {
     "postes": false
-   },
-   "remover": [
-    "bike"
-   ]
+   }
   },
   {
    "narracaoTexto": "Ele abriu os olhos no chão de uma floresta.",

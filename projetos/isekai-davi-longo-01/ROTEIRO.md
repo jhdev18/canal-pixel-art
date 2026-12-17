@@ -21,7 +21,7 @@ O goblin aparece como pista em 3 momentos; as provas e a vila cogumelo ficam for
 | Davi humano | `davi-humano` (protótipo) | o Davi antes de morrer (ato 1b) |
 | Vítor | `vitor-humano` (protótipo) | o maior da turma, que sempre pega o lugar de alguém; **semente do futuro aprendiz do goblin** (ver a lore); só aparece no ato 1b, sem explicação |
 | menina da bola | `menina-bola` (protótipo) | a menina que o Davi salva |
-**Lugares:** `rua-transito` (o mundo normal, só no ato 1b, de dia), `floresta-isekai` (quase tudo), `vila-medieval` (a vila dos humanos, de dia), `taverna-diorama` (a guilda/reunião).
+**Lugares:** `rua-bairro` (o mundo normal, só no ato 1b, de dia; todos na calçada da frente), `floresta-isekai` (quase tudo), `vila-medieval` (a vila dos humanos, de dia), `taverna-diorama` (a guilda/reunião).
 **Objetos que contam a história (3+ vezes):** o **chapéu do Davi** (apresentado → arrancado → volta maior → callback com o Beto),
 a **rede** (do Beto, furada → dos heróis, cheia → o Davi solta os amigos), as **almas verdes** (pista → ameaça → fim).
 **Assets novos (protótipos):** `davi-humano`, `vitor-humano`, `menina-bola`, cogumelinhos, poça e o resto da leva 3.
@@ -31,11 +31,11 @@ a **rede** (do Beto, furada → dos heróis, cheia → o Davi solta os amigos), 
 ## ATO 1 — Gancho (0:00–0:10)
 1. *(close zoom 2: espada descendo no Davi cogumelo, chapéu voando, SFX no quadro 0; título "REENCARNEI COMO COGUMELO" já no quadro 0)* E se você morresse e virasse o monstro mais fraco desse mundo?
 2. *(Davi correndo a passinhos, seis heróis atrás)* E o mundo inteiro estivesse tentando te capturar?
-3. *(close no rosto do Davi cogumelo, assustado → transição `branco` para o Davi humano no ponto de ônibus)* Esse é o Davi. Uma semana antes, ele era um garoto de quinze anos.
+3. *(close no rosto do Davi cogumelo, assustado → transição `branco` para o Davi humano na calçada)* Esse é o Davi. Uma semana antes, ele era um garoto de quinze anos.
 
 ## ATO 1b — O Davi de antes (0:10–0:32) — mundo normal, de dia
-4. *(`rua-transito` de dia; Davi humano, o menor da fila do ponto de ônibus)* O menor da turma. Espirrava quando ficava nervoso.
-5. *(o Vítor fura a fila e empurra um menino; o ônibus buzina, o Davi espirra e entra na frente do menino)* E sempre entrava na frente dos outros.
+4. *(`rua-bairro` de dia, sem trânsito nem gente passando; Davi humano, o menor da fila na calçada)* O menor da turma. Espirrava quando ficava nervoso.
+5. *(o Vítor fura a fila e empurra um menino; o Davi entra na frente do menino)* E sempre entrava na frente dos outros.
 6. *(o Vítor, maior, fica no lugar do menino e olha o Davi de cima; detalhe verde no moletom dele)* Principalmente na frente do Vítor, que sempre pegava o lugar de alguém.
 7. *(o Vítor chuta a bola de uma menina para o asfalto, rindo; ela corre atrás)* Até que, numa terça, o Vítor chutou a bola de uma menina para a rua.
 8. *(um carro vem — buzina; corte zoom no rosto do Davi, `!`)* Vinha um carro.
