@@ -6,7 +6,7 @@ Gere **um único áudio** com todo o texto de `TEXTO-COMPLETO.txt` e salve nesta
 O texto vem com um parágrafo por cena. O gerador corta o áudio nas pausas naturais entre as frases (0,2 s ou mais)
 e escolhe as que combinam com cada cena; confira com `npm run narracao -- isekai-davi-longo-01 --verificar`.
 
-São **128 falas** (uma por cena com narração):
+São **129 falas** (uma por cena com narração):
 
 | Cena | Fala |
 |---|---|
@@ -119,24 +119,25 @@ São **128 falas** (uma por cena com narração):
 | 107 | O Davi não tinha braços. Então abriu as redes com a cabeça. |
 | 108 | O Pipo saiu rolando. |
 | 109 | A Lili saiu e olhou para ele de um jeito diferente. |
-| 110 | Um por um, todos os cogumelos da floresta voltaram. |
-| 111 | Aí o Beto voltou. Com o chapéu na mão. |
-| 112 | O Davi não fugiu. Ficou na frente dos amigos. De novo. |
-| 113 | Um cogumelo até domingo. Era só baixar a rede. |
-| 114 | Mas, de trás das pernas dele, saíram os três cogumelinhos. |
-| 115 | O Davi não tinha braços. Então o Beto pôs o chapéu nele. |
-| 116 | E o chapéu cresceu. Na frente de todo mundo. |
-| 117 | O Beto prendeu a respiração. Era agora que virava monstro. |
-| 118 | Mas o Davi não virou monstro. |
-| 119 | Ele só agradeceu. |
-| 120 | Os heróis não capturavam os cogumelos por serem fracos. |
-| 121 | Capturavam antes que eles crescessem. |
-| 122 | No domingo, o Beto saiu da guilda com zero de XP. |
-| 123 | Ele podia ter costurado o buraco da rede. |
-| 124 | Não costurou. |
-| 125 | Mas alguém, naquela floresta, não tinha dormido. |
-| 126 | Escondido na moita, um goblin bruxo anotava tudo. |
-| 127 | "Ele cresceu", sussurrou. E as chamas verdes tremeram em volta dele. |
-| 128 | E agora? O Davi tenta resgatar os levados, ou segue para as ruínas no centro da floresta? Comenta. |
+| 110 | Um por um, os cogumelos voltaram. |
+| 111 | Mas os primeiros já iam numa carroça para a vila. |
+| 112 | Aí o Beto voltou. Com o chapéu na mão. |
+| 113 | O Davi não fugiu. Ficou na frente dos amigos. De novo. |
+| 114 | Um cogumelo até domingo. Era só baixar a rede. |
+| 115 | Mas, de trás das pernas dele, saíram os três cogumelinhos. |
+| 116 | O Davi não tinha braços. Então o Beto pôs o chapéu nele. |
+| 117 | E o chapéu cresceu. Na frente de todo mundo. |
+| 118 | O Beto prendeu a respiração. Era agora que virava monstro. |
+| 119 | Mas o Davi não virou monstro. |
+| 120 | Ele só agradeceu. |
+| 121 | Os heróis não capturavam os cogumelos por serem fracos. |
+| 122 | Capturavam antes que eles crescessem. |
+| 123 | No domingo, o Beto saiu da guilda com zero de XP. |
+| 124 | Ele podia ter costurado o buraco da rede. |
+| 125 | Não costurou. |
+| 126 | Mas alguém, naquela floresta, não tinha dormido. |
+| 127 | Escondido na moita, um goblin bruxo anotava tudo. |
+| 128 | "Ele cresceu", sussurrou. E as chamas verdes tremeram em volta dele. |
+| 129 | E agora? O Davi tenta resgatar os levados, ou segue para as ruínas no centro da floresta? Comenta. |
 
 Depois rode `npm run rascunho -- isekai-davi-longo-01`: o terminal mostra em quantos trechos o áudio foi cortado.

@@ -735,10 +735,21 @@ const AMIGOS = () => [pipo(PIPO_F[0], PIPO_F[1]), lili(LILI_FIM[0], LILI_FIM[1])
 // os cogumelos que voltam ficam nas beiradas, longe dos heróis dormindo e do Davi
 const COGS_VOLTA = [[-3.6, 0.4], [-4.6, 1.4], [6.4, 2.2], [7.8, 1.9], [-5.8, 0.4], [-2.8, 3.8]];
 const VAZ = ['rc-brutos', 'rc-tina'];
-C.push(cena('Um por um, todos os cogumelos da floresta voltaram.', {
+C.push(cena('Um por um, os cogumelos voltaram.', {
   cenario: FL, camera: CAM(0.0), momento: 'circulo', elementos: [...DORMINDO({ dx: JUNTO_L[0], dz: JUNTO_L[1], vazias: VAZ }), ...AMIGOS(), ...COGS_VOLTA.map(([x, z], k) => P('v' + k, COMUNS[k % 3], x, z, { ...F, oculto: true }))],
   acoes: [...HEROIS.filter(([id]) => !['brutos', 'tina'].includes(id)).map(([id], k) => a(0.05 + k * 0.12, 'trocar', { alvo: 'rc-' + id, estado: 'vazia', som: k ? null : 'item' })),
     ...COGS_VOLTA.map((_, k) => a(0.08 + k * 0.12, 'aparecer', { alvo: 'v' + k, som: k % 2 ? null : 'puf' }))],
+}));
+// 110b. o furo da votação "resgatar os levados": os primeiros capturados já iam numa carroça, lá no fundo, puxada pelo caçador do ato 2
+const CARGA = [[0.15, 0.55], [0.75, 0.6], [1.3, 0.55]];
+C.push(cena('Mas os primeiros já iam numa carroça para a vila.', {
+  cenario: FL, camera: { x: 2.75, z: 2.2, y: -1.0, travado: true }, momento: 'circulo',
+  elementos: [...DORMINDO({ dx: JUNTO_L[0], dz: JUNTO_L[1], vazias: HEROIS.map(([id]) => 'rc-' + id) }), ...AMIGOS(), ...COGS_VOLTA.map(([x, z], k) => P('v' + k, COMUNS[k % 3], x, z, F)),
+    S('carroca', 'carroca', 4.2, 3.7), P('cacador', 'cavaleiro', 6.6, 3.9, { virado: 'direita' }),
+    ...CARGA.map(([dx, dy], k) => P('preso' + k, COMUNS[k % 3], 0, 0, { pose: 'tremendo', sobre: { id: 'carroca', dx, dy } }))],
+  acoes: [a(0, 'mover', { alvo: 'carroca', para: { x: 9.2, z: 3.7 }, durF: 1 }), a(0, 'andar', { alvo: 'cacador', para: { x: 11.6, z: 3.9 }, durF: 1 }),
+    a(0.3, 'emocao', { alvo: 'lili', icone: '!' }), a(0.45, 'expressao', { alvo: 'davi', rosto: 'assustado', durF: 0.5 }), a(0.55, 'emocao', { alvo: 'pipo', icone: 'gota' })],
+  saiDeCena: ['carroca', 'cacador', 'preso0', 'preso1', 'preso2'],
 }));
 // do 111 em diante: o Davi vai para a frente, entre os amigos e o Beto (que chega pela direita, na frente)
 const DF = [1.6, 1.0];
@@ -853,11 +864,11 @@ rostos(C, [[3, 'davi', 'assustado', 0.3], [12, 'davi', 'pensativo', 0.5], [15, '
   [24, 'davi', 'envergonhado', 0.05, 0.45], [27, 'davi', 'feliz', 0.5], [27, 'pipo', 'feliz', 0.5], [29, 'lili', 'assustado', 0.05], [35, 'lili', 'bravo', 0.05], [36, 'davi', 'feliz', 0.1],
   [42, 'tina', 'rindo', 0.3], [42, 'brutos', 'bravo', 0.85], [48, 'denis', 'bravo', 0.3], [56, 'tina', 'feliz', 0.1], [58, 'davi', 'assustado', 0.5], [66, 'tina', 'feliz', 0.4],
   [69, 'beto', 'surpreso', 0.5], [75, 'pipo', 'assustado', 0.65], [76, 'davi', 'bravo', 0.4], [80, 'lili', 'bravo', 0.05], [83, 'lili', 'assustado', 0.25], [85, 'tina', 'pensativo', 0.2],
-  [92, 'denis', 'bravo', 0.1], [96, 'tina', 'pensativo', 0.6], [98, 'davi', 'bravo', 0.6], [99, 'davi', 'triste', 0.1, 0.7], [112, 'davi', 'bravo', 0.1, 0.5], [118, 'davi', 'feliz', 0.6],
-  [120, 'davi', 'rindo', 0.4], [120, 'lili', 'feliz', 0.4]]);
+  [92, 'denis', 'bravo', 0.1], [96, 'tina', 'pensativo', 0.6], [98, 'davi', 'bravo', 0.6], [99, 'davi', 'triste', 0.1, 0.7], [113, 'davi', 'bravo', 0.1, 0.5], [119, 'davi', 'feliz', 0.6],
+  [121, 'davi', 'rindo', 0.4], [121, 'lili', 'feliz', 0.4]]);
 cortesZoom(C, [[5, 'dh', 0.82], [17, 'lili', 0.25], [30, 'cacador', 0.75], [42, 'tina', 0.5], [50, 'beto', 0.8], [57, 'davi', 0.7], [61, 'lili', 0.1], [72, 'beto', 0.75],
-  [75, 'pipo', 0.65], [86, 'lili', 0.1], [90, 'denis', 0.5], [97, 'brutos', 0.6], [101, 'brutos', 0.3], [103, 'davi', 0.4], [112, 'davi', 0.6], [117, 'beto', 0.05], [8, 'dh', 0.3], [21, 'davi', 0.5], [24, 'pipo', 0.82], [31, 'davi', 0.3], [47, 'beto', 0.6], [56, 'enc', 0.2], [59, 'brutos', 0.6], [63, 'davi', 0.2],
-  [69, 'beto', 0.5], [78, 'davi', 0.5], [87, 'davi', 0.6], [89, 'davi', 0.4], [94, 'davi', 0.3], [104, 'brutos', 0.05], [109, 'lili', 0.5], [126, 'gob', 0.3]]);
+  [75, 'pipo', 0.65], [86, 'lili', 0.1], [90, 'denis', 0.5], [97, 'brutos', 0.6], [101, 'brutos', 0.3], [103, 'davi', 0.4], [113, 'davi', 0.6], [118, 'beto', 0.05], [8, 'dh', 0.3], [21, 'davi', 0.5], [24, 'pipo', 0.82], [31, 'davi', 0.3], [47, 'beto', 0.6], [56, 'enc', 0.2], [59, 'brutos', 0.6], [63, 'davi', 0.2],
+  [69, 'beto', 0.5], [78, 'davi', 0.5], [87, 'davi', 0.6], [89, 'davi', 0.4], [94, 'davi', 0.3], [104, 'brutos', 0.05], [109, 'lili', 0.5], [127, 'gob', 0.3]]);
 // cortes secos entre as cenas (o "branco" fica só na morte e no acordar)
 C.forEach((c, i) => { if (!c.transicao) c.transicao = 'corte'; });
 // a rua do acidente: sem carros automáticos (o carro da cena é o único)

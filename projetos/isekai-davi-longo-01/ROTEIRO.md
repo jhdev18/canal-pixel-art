@@ -155,7 +155,8 @@ a **rede** (do Beto, furada → dos heróis, cheia → o Davi solta os amigos), 
 107. *(Davi empurra a rede com a cabeça, ela abre — som item)* O Davi não tinha braços. Então abriu as redes com a cabeça.
 108. *(Pipo sai rolando)* O Pipo saiu rolando.
 109. *(Lili sai, olha o Davi — rosto surpreso)* A Lili saiu e olhou para ele de um jeito diferente.
-110. *(cogumelos comuns saindo das redes, um por um)* Um por um, todos os cogumelos da floresta voltaram.
+110. *(cogumelos comuns saindo das redes, um por um)* Um por um, os cogumelos voltaram.
+110b. *(lá no fundo, uma carroça com três cogumelos tremendo vai embora, puxada pelo caçador da borda da floresta; a Lili e o Pipo veem)* Mas os primeiros já iam numa carroça para a vila.
 111. *(Beto volta pela trilha com o chapéu numa mão e a rede na outra)* Aí o Beto voltou. Com o chapéu na mão.
 112. *(Davi fica de pé na frente dos amigos, tremendo)* O Davi não fugiu. Ficou na frente dos amigos. De novo.
 113. *(Beto olha os heróis dormindo, a rede, o Davi — rosto pensativo)* Um cogumelo até domingo. Era só baixar a rede.
