@@ -22746,5 +22746,6 @@
    "transicao": "corte"
   }
  ],
- "legendasNarracao": false
+ "legendasNarracao": false,
+ "volumeMusica": 0.65
 }
