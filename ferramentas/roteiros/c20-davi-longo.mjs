@@ -391,12 +391,12 @@ C.push(cena('E o encapuzado sorriu.', {
 // clareira da caçada (57–89). O Davi, a Lili e o Pipo à esquerda; cogumelos espalhados (os que vão ser pegos à direita, perto dos heróis).
 // Os heróis entram pela direita e param numa FILEIRA no fundo (z 5.2, um a cada 2 de x = colunas da tela separadas); para pegar, cada um
 // ANDA até o seu cogumelo ("para": { x, z }) e só então golpeia. O Beto fica sozinho, na frente (z 0.2), longe do grupo.
-const COGS = [[8.6, 1.4], [-1.4, 4.4], [-0.6, 1.6], [4.8, 1.8], [11.0, 4.0], [1.0, 4.6], [12.6, 2.6], [6.0, 3.2]];
+const COGS = [[8.6, 1.4], [-1.4, 4.4], [-0.6, 1.6], [4.6, 2.6], [11.0, 4.0], [1.0, 4.6], [12.6, 2.6], [6.0, 3.2]];
 const CLAREIRA = (o = {}) => [davi(o.dx ?? 0.4, o.dz ?? 3.0, o.davi || {}), lili(o.lx ?? 2.4, o.lz ?? 2.2, o.lili || {}), pipo(o.px ?? 3.0, 4.0, o.pipo || {}), PEDRA(),
   ...cogs(o.cogs ?? COGS, o.cog || {})];
 const FILA_H = { denis: [4.0, 5.2], brutos: [6.0, 5.2], tina: [8.0, 5.2], h4: [10.0, 5.2], h5: [12.0, 5.2], h6: [14.0, 5.2] };
-// cada herói → [cogumelo, onde para para pegar (atrás dele, mesma coluna), cor da rede cheia]
-const ALVO = { h4: ['c3', 5.2, 2.2, 'comum'], tina: ['c7', 7.6, 3.0, 'roxo'], h5: ['c4', 11.8, 4.4, 'roxo'], brutos: ['c0', 9.0, 1.8, 'comum'], h6: ['c6', 13.0, 3.0, 'comum'], denis: ['c5', 1.8, 5.2, 'verde'] };
+// cada herói → [cogumelo, onde para para pegar (AO LADO dele, à direita, na mesma faixa: o golpe vai para a esquerda), cor da rede cheia]
+const ALVO = { h4: ['c3', 6.0, 2.6, 'comum'], tina: ['c7', 7.4, 3.2, 'roxo'], h5: ['c4', 12.4, 4.0, 'roxo'], brutos: ['c0', 10.0, 1.4, 'comum'], h6: ['c6', 14.0, 2.6, 'comum'], denis: ['c5', 2.4, 4.6, 'verde', 0.4] };
 const DEPOIS_PEGA = Object.fromEntries(Object.entries(ALVO).map(([h, [, x, z]]) => [h, [x, z]]));
 // heróis com espada e rede; pos = { id: [x, z] }, redes = { id: estado }
 const HERS = (pos, redes = {}) => HEROIS.flatMap(([id, sp]) => [P(id, sp, pos[id][0], pos[id][1], id.startsWith('h') ? F : {}), ESPADA(id), REDE(id, redes[id] ?? 'vazia')]);
@@ -444,10 +444,10 @@ C.push(cena('Menos um chapéu.', {
 }));
 
 // ===================================================================== ATO 5 — A ESCALADA
-// o herói anda até o cogumelo (fica atrás dele, na mesma coluna), golpeia e o cogumelo vai para a rede
+// o herói anda até o lado do cogumelo (à direita, mesma faixa), golpeia para a esquerda e o cogumelo pula pela frente dele para dentro da rede (virado para a esquerda, a rede fica do lado direito)
 // da fila, desce primeiro na profundidade (a própria coluna) e depois vai de lado até o alvo: ninguém atravessa a fila
 const PEGA = (h, f, ir = 0.14, alvo = ALVO[h], daFila = alvo === ALVO[h]) => [...(daFila ? [a(f, 'andar', { alvo: h, para: { x: FILA_H[h][0], z: alvo[2] }, durF: ir / 2 })] : []), a(daFila ? f + ir / 2 : f, 'andar', { alvo: h, para: { x: alvo[1], z: alvo[2] }, durF: daFila ? ir / 2 : ir }), a(f + ir + 0.01, 'golpe', { alvo: h, direcao: 'esquerda' }),
-  a(f + ir + 0.03, 'pular', { alvo: alvo[0], altura: 0.35, durF: 0.08, som: null }), a(f + ir + 0.1, 'sumir', { alvo: alvo[0], som: null }), a(f + ir + 0.1, 'trocar', { alvo: 'r-' + h, estado: alvo[3], som: 'item' })];
+  a(f + ir + 0.03, 'pular', { alvo: alvo[0], som: null, ...(daFila ? { altura: 0.5, para: { x: alvo[1] + 0.4, z: alvo[2] + (alvo[4] ?? -0.4) }, durF: 0.07 } : { altura: 0.35, durF: 0.08 }) }), a(f + ir + 0.1, 'sumir', { alvo: alvo[0], som: null }), a(f + ir + 0.1, 'trocar', { alvo: 'r-' + h, estado: alvo[3], som: 'item' })];
 const POS64 = { ...FILA_H, h4: DEPOIS_PEGA.h4 };
 // 64. o primeiro: o h4 desce até o cogumelo perto da pedra
 C.push(cena('Primeiro, foi um cogumelo perto da pedra.', {

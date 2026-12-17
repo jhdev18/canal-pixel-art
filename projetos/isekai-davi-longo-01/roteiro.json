@@ -5081,8 +5081,8 @@
     {
      "id": "c3",
      "personagem": "cogumelo-comum",
-     "x": 4.8,
-     "z": 1.8,
+     "x": 4.6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -5218,8 +5218,8 @@
     {
      "id": "c3",
      "personagem": "cogumelo-comum",
-     "x": 4.8,
-     "z": 1.8,
+     "x": 4.6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -5358,8 +5358,8 @@
     {
      "id": "c3",
      "personagem": "cogumelo-comum",
-     "x": 4.8,
-     "z": 1.8,
+     "x": 4.6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -5697,8 +5697,8 @@
     {
      "id": "c3",
      "personagem": "cogumelo-comum",
-     "x": 4.8,
-     "z": 1.8,
+     "x": 4.6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -6017,8 +6017,8 @@
     {
      "id": "c3",
      "personagem": "cogumelo-comum",
-     "x": 4.8,
-     "z": 1.8,
+     "x": 4.6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -6397,8 +6397,8 @@
     {
      "id": "c3",
      "personagem": "cogumelo-comum",
-     "x": 4.8,
-     "z": 1.8,
+     "x": 4.6,
+     "z": 2.6,
      "figurante": true,
      "pose": "abaixado"
     },
@@ -6724,8 +6724,8 @@
     {
      "id": "c3",
      "personagem": "cogumelo-comum",
-     "x": 4.8,
-     "z": 1.8,
+     "x": 4.6,
+     "z": 2.6,
      "figurante": true,
      "pose": "abaixado"
     },
@@ -7070,8 +7070,8 @@
     {
      "id": "c3",
      "personagem": "cogumelo-comum",
-     "x": 4.8,
-     "z": 1.8,
+     "x": 4.6,
+     "z": 2.6,
      "figurante": true,
      "pose": "abaixado"
     },
@@ -7309,7 +7309,7 @@
      "alvo": "h4",
      "para": {
       "x": 10,
-      "z": 2.2
+      "z": 2.6
      },
      "inicio": 0.57,
      "duracao": 0.47
@@ -7318,8 +7318,8 @@
      "tipo": "andar",
      "alvo": "h4",
      "para": {
-      "x": 5.2,
-      "z": 2.2
+      "x": 6,
+      "z": 2.6
      },
      "inicio": 1.03,
      "duracao": 0.47
@@ -7333,10 +7333,14 @@
     {
      "tipo": "pular",
      "alvo": "c3",
-     "altura": 0.35,
      "som": null,
+     "altura": 0.5,
+     "para": {
+      "x": 6.4,
+      "z": 2.2
+     },
      "inicio": 1.58,
-     "duracao": 0.21
+     "duracao": 0.19
     },
     {
      "tipo": "sumir",
@@ -7373,9 +7377,9 @@
     "c5"
    ],
    "camera": {
-    "x": 6.875,
+    "x": 7.875,
     "z": 2.2,
-    "y": 0.0625
+    "y": -0.4375
    },
    "elementos": [
     {
@@ -7550,8 +7554,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -7662,7 +7666,7 @@
      "alvo": "tina",
      "para": {
       "x": 8,
-      "z": 3
+      "z": 3.2
      },
      "inicio": 0.33,
      "duracao": 0.1
@@ -7671,8 +7675,8 @@
      "tipo": "andar",
      "alvo": "tina",
      "para": {
-      "x": 7.6,
-      "z": 3
+      "x": 7.4,
+      "z": 3.2
      },
      "inicio": 0.43,
      "duracao": 0.1
@@ -7686,10 +7690,14 @@
     {
      "tipo": "pular",
      "alvo": "c7",
-     "altura": 0.35,
      "som": null,
+     "altura": 0.5,
+     "para": {
+      "x": 7.800000000000001,
+      "z": 2.8000000000000003
+     },
      "inicio": 0.58,
-     "duracao": 0.13
+     "duracao": 0.11
     },
     {
      "tipo": "sumir",
@@ -7709,7 +7717,7 @@
      "alvo": "h5",
      "para": {
       "x": 12,
-      "z": 4.4
+      "z": 4
      },
      "inicio": 0.56,
      "duracao": 0.08
@@ -7718,8 +7726,8 @@
      "tipo": "andar",
      "alvo": "h5",
      "para": {
-      "x": 11.8,
-      "z": 4.4
+      "x": 12.4,
+      "z": 4
      },
      "inicio": 0.64,
      "duracao": 0.08
@@ -7733,10 +7741,14 @@
     {
      "tipo": "pular",
      "alvo": "c4",
-     "altura": 0.35,
      "som": null,
+     "altura": 0.5,
+     "para": {
+      "x": 12.8,
+      "z": 3.6
+     },
      "inicio": 0.77,
-     "duracao": 0.13
+     "duracao": 0.11
     },
     {
      "tipo": "sumir",
@@ -7756,7 +7768,7 @@
      "alvo": "brutos",
      "para": {
       "x": 6,
-      "z": 1.8
+      "z": 1.4
      },
      "inicio": 0.79,
      "duracao": 0.11
@@ -7765,8 +7777,8 @@
      "tipo": "andar",
      "alvo": "brutos",
      "para": {
-      "x": 9,
-      "z": 1.8
+      "x": 10,
+      "z": 1.4
      },
      "inicio": 0.9,
      "duracao": 0.11
@@ -7780,10 +7792,14 @@
     {
      "tipo": "pular",
      "alvo": "c0",
-     "altura": 0.35,
      "som": null,
+     "altura": 0.5,
+     "para": {
+      "x": 10.4,
+      "z": 0.9999999999999999
+     },
      "inicio": 1.06,
-     "duracao": 0.13
+     "duracao": 0.11
     },
     {
      "tipo": "sumir",
@@ -7803,7 +7819,7 @@
      "alvo": "h6",
      "para": {
       "x": 14,
-      "z": 3
+      "z": 2.6
      },
      "inicio": 1.05,
      "duracao": 0.1
@@ -7812,8 +7828,8 @@
      "tipo": "andar",
      "alvo": "h6",
      "para": {
-      "x": 13,
-      "z": 3
+      "x": 14,
+      "z": 2.6
      },
      "inicio": 1.15,
      "duracao": 0.1
@@ -7827,10 +7843,14 @@
     {
      "tipo": "pular",
      "alvo": "c6",
-     "altura": 0.35,
      "som": null,
+     "altura": 0.5,
+     "para": {
+      "x": 14.4,
+      "z": 2.2
+     },
      "inicio": 1.29,
-     "duracao": 0.13
+     "duracao": 0.11
     },
     {
      "tipo": "sumir",
@@ -7850,7 +7870,7 @@
      "alvo": "denis",
      "para": {
       "x": 4,
-      "z": 5.2
+      "z": 4.6
      },
      "inicio": 1.31,
      "duracao": 0.11
@@ -7859,8 +7879,8 @@
      "tipo": "andar",
      "alvo": "denis",
      "para": {
-      "x": 1.8,
-      "z": 5.2
+      "x": 2.4,
+      "z": 4.6
      },
      "inicio": 1.42,
      "duracao": 0.11
@@ -7874,10 +7894,14 @@
     {
      "tipo": "pular",
      "alvo": "c5",
-     "altura": 0.35,
      "som": null,
+     "altura": 0.5,
+     "para": {
+      "x": 2.8,
+      "z": 5
+     },
      "inicio": 1.58,
-     "duracao": 0.13
+     "duracao": 0.11
     },
     {
      "tipo": "sumir",
@@ -7901,10 +7925,19 @@
    ],
    "vertical": {
     "camera": {
-     "x": 6.68,
+     "x": 7.19,
      "z": 2.2,
      "y": 2.2
-    }
+    },
+    "centrarEm": [
+     "lili",
+     "pipo",
+     "tina",
+     "denis",
+     "brutos",
+     "davi",
+     "beto"
+    ]
    },
    "transicao": "corte"
   },
@@ -7913,9 +7946,9 @@
    "cenario": "floresta-isekai-viva",
    "momento": "caca",
    "camera": {
-    "x": 9.5625,
+    "x": 9.125,
     "z": 2.2,
-    "y": -0.375,
+    "y": -0.125,
     "zoom": 2
    },
    "elementos": [
@@ -7964,8 +7997,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -7993,8 +8026,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -8022,8 +8055,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -8051,8 +8084,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -8081,8 +8114,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -8111,8 +8144,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -8186,14 +8219,15 @@
    ],
    "vertical": {
     "camera": {
-     "x": 7.35,
+     "x": 11.35,
      "z": 2.2,
      "y": 1.9,
      "zoom": 2
     },
     "centrarEm": [
-     "lili",
-     "tina"
+     "tina",
+     "beto",
+     "brutos"
     ]
    },
    "transicao": "corte"
@@ -8253,8 +8287,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -8282,8 +8316,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -8311,8 +8345,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -8340,8 +8374,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -8370,8 +8404,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -8400,8 +8434,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -8476,8 +8510,8 @@
     },
     "centrarEm": [
      "tina",
-     "brutos",
      "beto",
+     "brutos",
      "menor"
     ]
    },
@@ -8539,8 +8573,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -8568,8 +8602,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -8597,8 +8631,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -8626,8 +8660,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -8656,8 +8690,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -8686,8 +8720,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -8775,7 +8809,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 10.85,
+     "x": 11.35,
      "z": 2.2,
      "y": 1.9,
      "zoom": 2
@@ -8846,8 +8880,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -8875,8 +8909,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -8904,8 +8938,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -8933,8 +8967,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -8963,8 +8997,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -8993,8 +9027,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -9093,7 +9127,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 10.85,
+     "x": 11.35,
      "z": 2.2,
      "y": 1.9,
      "zoom": 2
@@ -9114,9 +9148,9 @@
     "rb"
    ],
    "camera": {
-    "x": 17.125,
+    "x": 16.9375,
     "z": 2.2,
-    "y": -1.5
+    "y": -1.4375
    },
    "elementos": [
     {
@@ -9164,8 +9198,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -9193,8 +9227,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -9222,8 +9256,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -9251,8 +9285,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -9281,8 +9315,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -9311,8 +9345,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -9374,15 +9408,14 @@
    ],
    "vertical": {
     "camera": {
-     "x": 8.05,
+     "x": 9.35,
      "z": 2.2,
      "y": 2.2
     },
     "centrarEm": [
      "brutos",
      "tina",
-     "lili",
-     "pipo"
+     "lili"
     ]
    },
    "transicao": "corte"
@@ -9577,9 +9610,9 @@
     "c2"
    ],
    "camera": {
-    "x": 6.875,
+    "x": 7.875,
     "z": 2.2,
-    "y": 0.125
+    "y": -0.375
    },
    "elementos": [
     {
@@ -9625,8 +9658,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -9654,8 +9687,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -9683,8 +9716,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -9712,8 +9745,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -9742,8 +9775,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -9772,8 +9805,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -9838,10 +9871,18 @@
    ],
    "vertical": {
     "camera": {
-     "x": 6.09,
+     "x": 6.7,
      "z": 2.2,
      "y": 2.2
-    }
+    },
+    "centrarEm": [
+     "tina",
+     "brutos",
+     "lili",
+     "pipo",
+     "denis",
+     "davi"
+    ]
    },
    "transicao": "corte"
   },
@@ -9914,8 +9955,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -9943,8 +9984,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -9972,8 +10013,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -10002,8 +10043,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -10032,8 +10073,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -10071,7 +10112,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 3.35,
+     "x": 3.88,
      "z": 2.2,
      "y": 1.6,
      "zoom": 2
@@ -10154,8 +10195,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -10183,8 +10224,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -10212,8 +10253,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -10242,8 +10283,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -10272,8 +10313,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -10341,7 +10382,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 5.55,
+     "x": 5.95,
      "z": 2.2,
      "y": 2.2
     }
@@ -10416,8 +10457,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -10445,8 +10486,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -10474,8 +10515,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -10504,8 +10545,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -10534,8 +10575,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -10581,7 +10622,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 5.55,
+     "x": 5.95,
      "z": 2.2,
      "y": 2.2
     }
@@ -10659,8 +10700,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -10688,8 +10729,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -10717,8 +10758,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -10747,8 +10788,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -10777,8 +10818,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -10832,8 +10873,8 @@
     {
      "tipo": "pular",
      "alvo": "pipo",
-     "altura": 0.35,
      "som": null,
+     "altura": 0.35,
      "inicio": 1.83,
      "duracao": 0.25
     },
@@ -10853,7 +10894,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 5.55,
+     "x": 5.95,
      "z": 2.2,
      "y": 2.2
     }
@@ -10923,8 +10964,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -10952,8 +10993,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -10981,8 +11022,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -11011,8 +11052,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -11041,8 +11082,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -11097,7 +11138,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 3.35,
+     "x": 3.95,
      "z": 2.2,
      "y": 1.5,
      "zoom": 2
@@ -11171,8 +11212,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -11200,8 +11241,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -11229,8 +11270,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -11259,8 +11300,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -11289,8 +11330,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -11363,7 +11404,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 5.55,
+     "x": 5.74,
      "z": 2.2,
      "y": 2.2
     }
@@ -11432,8 +11473,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -11461,8 +11502,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -11490,8 +11531,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -11520,8 +11561,8 @@
     {
      "id": "h5",
      "personagem": "heroi-aventureira",
-     "x": 11.8,
-     "z": 4.4,
+     "x": 12.4,
+     "z": 4,
      "figurante": true
     },
     {
@@ -11550,8 +11591,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -11621,8 +11662,8 @@
     },
     "centrarEm": [
      "brutos",
-     "davi",
      "denis",
+     "davi",
      "lili"
     ]
    },
@@ -11633,9 +11674,9 @@
    "cenario": "floresta-isekai-viva",
    "momento": "caca",
    "camera": {
-    "x": 5.375,
+    "x": 5.1875,
     "z": 2.2,
-    "y": -0.875
+    "y": -0.8125
    },
    "elementos": [
     {
@@ -11660,8 +11701,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -11689,8 +11730,8 @@
     {
      "id": "tina",
      "personagem": "heroi-tina",
-     "x": 7.6,
-     "z": 3
+     "x": 7.4,
+     "z": 3.2
     },
     {
      "id": "e-tina",
@@ -11718,8 +11759,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -11747,8 +11788,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -11807,8 +11848,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -11867,14 +11908,14 @@
    ],
    "vertical": {
     "camera": {
-     "x": 4.78,
+     "x": 4.67,
      "z": 2.2,
      "y": 2.2
     },
     "centrarEm": [
      "tina",
-     "davi",
      "denis",
+     "davi",
      "lili"
     ]
    },
@@ -11913,8 +11954,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -11971,8 +12012,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -12000,8 +12041,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -12060,8 +12101,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -12116,13 +12157,14 @@
    ],
    "vertical": {
     "camera": {
-     "x": 6.95,
+     "x": 4.85,
      "z": 2.2,
      "y": 1.5,
      "zoom": 2
     },
     "centrarEm": [
-     "tina"
+     "tina",
+     "denis"
     ]
    },
    "transicao": "corte"
@@ -12161,8 +12203,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -12219,8 +12261,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -12248,8 +12290,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -12308,8 +12350,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -12394,6 +12436,7 @@
     },
     "centrarEm": [
      "tina",
+     "denis",
      "davi"
     ]
    },
@@ -12433,8 +12476,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -12491,8 +12534,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -12520,8 +12563,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -12580,8 +12623,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -12651,6 +12694,7 @@
     },
     "centrarEm": [
      "tina",
+     "denis",
      "davi"
     ]
    },
@@ -12688,8 +12732,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -12746,8 +12790,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -12775,8 +12819,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -12835,8 +12879,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -12908,8 +12952,8 @@
     },
     "centrarEm": [
      "tina",
-     "davi",
      "denis",
+     "davi",
      "lili"
     ]
    },
@@ -12946,8 +12990,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -13004,8 +13048,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -13033,8 +13077,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -13093,8 +13137,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -13168,15 +13212,15 @@
    ],
    "vertical": {
     "camera": {
-     "x": 3.74,
+     "x": 3.96,
      "z": 2.2,
      "y": 2.2
     },
     "centrarEm": [
      "tina",
      "lili",
-     "davi",
-     "denis"
+     "denis",
+     "davi"
     ]
    },
    "transicao": "corte"
@@ -13215,8 +13259,8 @@
     {
      "id": "brutos",
      "personagem": "heroi-brutos",
-     "x": 9,
-     "z": 1.8
+     "x": 10,
+     "z": 1.4
     },
     {
      "id": "e-brutos",
@@ -13273,8 +13317,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -13302,8 +13346,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -13362,8 +13406,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -13422,8 +13466,8 @@
     {
      "tipo": "pular",
      "alvo": "lili",
-     "altura": 0.35,
      "som": null,
+     "altura": 0.35,
      "inicio": 0.63,
      "duracao": 0.14
     },
@@ -13461,10 +13505,16 @@
    ],
    "vertical": {
     "camera": {
-     "x": 6.85,
+     "x": 4.55,
      "z": 2.2,
      "y": 2.2
-    }
+    },
+    "centrarEm": [
+     "lili",
+     "tina",
+     "denis",
+     "davi"
+    ]
    },
    "transicao": "corte"
   },
@@ -13474,9 +13524,9 @@
    "momento": "caca",
    "saiDeCena": [],
    "camera": {
-    "x": 4.25,
+    "x": 4.5,
     "z": 2.2,
-    "y": -0.25
+    "y": -0.375
    },
    "elementos": [
     {
@@ -13564,8 +13614,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -13593,8 +13643,8 @@
     {
      "id": "h4",
      "personagem": "heroi-aventureiro",
-     "x": 5.2,
-     "z": 2.2,
+     "x": 6,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -13653,8 +13703,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -13699,7 +13749,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 4.25,
+     "x": 4.55,
      "z": 2.2,
      "y": 2.2
     }
@@ -13802,8 +13852,8 @@
     {
      "id": "denis",
      "personagem": "heroi-denis",
-     "x": 1.8,
-     "z": 5.2
+     "x": 2.4,
+     "z": 4.6
     },
     {
      "id": "e-denis",
@@ -13891,8 +13941,8 @@
     {
      "id": "h6",
      "personagem": "heroi-grandao",
-     "x": 13,
-     "z": 3,
+     "x": 14,
+     "z": 2.6,
      "figurante": true
     },
     {
@@ -13946,16 +13996,11 @@
    ],
    "vertical": {
     "camera": {
-     "x": 2.95,
+     "x": 4.55,
      "z": 2.2,
      "y": 1.5,
      "zoom": 2
-    },
-    "centrarEm": [
-     "brutos",
-     "davi",
-     "denis"
-    ]
+    }
    },
    "transicao": "corte"
   },
