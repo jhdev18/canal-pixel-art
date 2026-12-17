@@ -175,7 +175,7 @@ a **rede** (do Beto, furada → dos heróis, cheia → o Davi solta os amigos), 
 125. *(floresta: moita perto da pedra, chamas verdes aparecendo)* Mas alguém, naquela floresta, não tinha dormido.
 126. *(goblin bruxo aparece com as almas verdes, anotando — corte zoom)* Escondido na moita, um goblin bruxo anotava tudo.
 127. *(goblin fecha o grimório, olhos verdes acendem)* "Ele cresceu", sussurrou. E as chamas verdes tremeram em volta dele.
-128. *(placar "VOCÊ DECIDE!": floresta × vila)* E agora? O Davi vai atrás dos cogumelos da floresta ou procura o Beto na vila? Comenta.
+128. *(placar "VOCÊ DECIDE!": resgatar × ruínas, por cima do Davi com o Pipo e a Lili)* E agora? O Davi tenta resgatar os levados, ou segue para as ruínas no centro da floresta? Comenta.
 
 ---
 ## Conta de tempo

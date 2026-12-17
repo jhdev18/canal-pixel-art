@@ -1,4 +1,4 @@
-Reencarnei como o monstro mais fraco desse mundo — tempos ESTIMADOS (sem narração ainda) — total 6:32.8
+Reencarnei como o monstro mais fraco desse mundo — tempos ESTIMADOS (sem narração ainda) — total 6:33.5
 
   início   fim     %    cena  o que tem (e % com movimento)   palavra forte (zoom/reação)  narração
   0:00.0  0:01.5    0%    1   mov flash som 73%mov            «mundo» f0.9          E se você morresse e virasse o monstro mais fraco desse mundo?
@@ -76,7 +76,7 @@ Reencarnei como o monstro mais fraco desse mundo — tempos ESTIMADOS (sem narra
   3:53.5  3:56.5   59%   73   mov 86%mov                      «todo» f0.78          Em volta, os cogumelos corriam para todo lado.
   3:56.5  3:58.6   60%   74   mov 80%mov                      «devagar» f0.7        O Davi também. Bem devagar.
   3:58.6  4:01.9   61%   75   mov corte 12%mov                «pedra» f0.87         Até que o Brutos achou o Pipo atrás da pedra.
-  4:01.9  4:04.5   62%   76   mov 25%mov                      «novo» f0.85          O Davi entrou na frente. De novo.
+  4:01.9  4:04.5   61%   76   mov 25%mov                      «novo» f0.85          O Davi entrou na frente. De novo.
   4:04.5  4:07.0   62%   77   mov 35%mov                      «só» f0.19            O Brutos só passou por cima dele e levou o Pipo.
   4:07.0  4:10.2   63%   78   PARADA corte 0%mov              «nunca» f0.17         O Davi nunca tinha se sentido tão pequeno.
   4:10.2  4:12.8   64%   79   mov 74%mov                      «moita» f0.85         A Lili puxou ele para trás de uma moita.
@@ -110,13 +110,13 @@ Reencarnei como o monstro mais fraco desse mundo — tempos ESTIMADOS (sem narra
   5:23.5  5:27.0   82%  107   mov 44%mov                      «cabeça» f0.88        O Davi não tinha braços. Então abriu as redes com a cabeça.
   5:27.0  5:28.7   83%  108   mov 41%mov                      «rolando» f0.6        O Pipo saiu rolando.
   5:28.7  5:32.3   84%  109   mov corte 36%mov                «olhou» f0.27         A Lili saiu e olhou para ele de um jeito diferente.
-  5:32.3  5:35.4   85%  110   PARADA 78%mov                   «todos» f0.22         Um por um, todos os cogumelos da floresta voltaram.
+  5:32.3  5:35.4   84%  110   PARADA 78%mov                   «todos» f0.22         Um por um, todos os cogumelos da floresta voltaram.
   5:35.4  5:38.3   85%  111   mov 68%mov                      «mão» f0.89           Aí o Beto voltou. Com o chapéu na mão.
   5:38.3  5:40.8   86%  112   mov corte 55%mov                «novo» f0.9           O Davi não fugiu. Ficou na frente dos amigos. De novo.
   5:40.8  5:43.9   87%  113   PARADA 0%mov                    «só» f0.63            Um cogumelo até domingo. Era só baixar a rede.
-  5:43.9  5:47.7   88%  114   mov 59%mov                      «cogumelinhos» f0.78  Mas, de trás das pernas dele, saíram os três cogumelinhos.
-  5:47.7  5:51.6   89%  115   mov 67%mov                      «nele» f0.9           O Davi não tinha braços. Então o Beto pôs o chapéu nele.
-  5:51.6  5:54.8   90%  116   PARADA flash 31%mov             «todo» f0.75          E o chapéu cresceu. Na frente de todo mundo.
+  5:43.9  5:47.7   87%  114   mov 59%mov                      «cogumelinhos» f0.78  Mas, de trás das pernas dele, saíram os três cogumelinhos.
+  5:47.7  5:51.6   88%  115   mov 67%mov                      «nele» f0.9           O Davi não tinha braços. Então o Beto pôs o chapéu nele.
+  5:51.6  5:54.8   89%  116   PARADA flash 31%mov             «todo» f0.75          E o chapéu cresceu. Na frente de todo mundo.
   5:54.8  5:58.8   90%  117   PARADA corte 20%mov             «monstro» f0.86       O Beto prendeu a respiração. Era agora que virava monstro.
   5:58.8  6:01.1   91%  118   mov 17%mov                      «monstro» f0.72       Mas o Davi não virou monstro.
   6:01.1  6:02.7   92%  119   PARADA 0%mov                    «só» f0.24            Ele só agradeceu.
@@ -127,7 +127,7 @@ Reencarnei como o monstro mais fraco desse mundo — tempos ESTIMADOS (sem narra
   6:15.9  6:17.1   96%  124   PARADA 0%mov                    «costurou» f0.31      Não costurou.
   6:17.1  6:20.7   96%  125   mov 87%mov                      «dormido» f0.83       Mas alguém, naquela floresta, não tinha dormido.
   6:20.7  6:23.3   97%  126   mov corte 24%mov                «tudo» f0.9           Escondido na moita, um goblin bruxo anotava tudo.
-  6:23.3  6:26.8   98%  127   PARADA balão flash 0%mov        «dele» f0.9           "Ele cresceu", sussurrou. E as chamas verdes tremeram em volta dele.
-  6:26.8  6:32.8   98%  128   mov 43%mov                      «Comenta» f0.9        E agora? O Davi vai atrás dos cogumelos da floresta ou procura o Beto 
+  6:23.3  6:26.8   97%  127   PARADA balão flash 0%mov        «dele» f0.9           "Ele cresceu", sussurrou. E as chamas verdes tremeram em volta dele.
+  6:26.8  6:33.5   98%  128   mov 43%mov                      «Comenta» f0.9        E agora? O Davi tenta resgatar os levados, ou segue para as ruínas no 
 
   Compare com o gráfico de retenção (YouTube Studio > Análise > Retenção): onde a linha cai, veja a cena desse segundo.

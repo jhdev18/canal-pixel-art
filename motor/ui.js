@@ -13,6 +13,8 @@ const ICONES_ESCOLHA = {
   arvore: ['...gg...', '..gggg..', '.ggGggg.', 'gggggGgg', '.gGgggg.', '...tt...', '...tt...', '..tttt..'],
   casa: ['...rr...', '..rrrr..', '.rrrrrr.', 'RRRRRRRR', '.wwwwww.', '.wkwwyw.', '.wkwwww.', '.wwwwww.'],
   caveira: ['..ssss..', '.ssssss.', 'skksskks', 'skksskks', 'ssssssss', '.ss..ss.', '.s.ss.s.', '........'],
+  rede: ['cccccccc', 'c.rrrr.c', 'crrwrrrc', 'crrrrwrc', 'c..ss..c', 'c..ss..c', 'cccccccc', '........'],   // cogumelo preso (resgatar)
+  ruinas: ['c......c', 'c..c...c', 'cc.c..cc', 'cc.cc.cc', 'cc.cc.cc', 'gcccccgc', 'cccccccc', 'gggggggg'],   // colunas quebradas com musgo
   castelo: ['c.c..c.c', 'cccccccc', '.cccccc.', '.cckkcc.', '.cckkcc.', '.cccccc.', '.cccccc.', '........'],
 };
 

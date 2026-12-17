@@ -22392,7 +22392,7 @@
    "transicao": "corte"
   },
   {
-   "narracaoTexto": "E agora? O Davi vai atrás dos cogumelos da floresta ou procura o Beto na vila? Comenta.",
+   "narracaoTexto": "E agora? O Davi tenta resgatar os levados, ou segue para as ruínas no centro da floresta? Comenta.",
    "cenario": "floresta-isekai-viva",
    "salto": true,
    "camera": {
@@ -22428,46 +22428,46 @@
      "tipo": "placar",
      "estilo": "escolha",
      "opcoes": [
-      "FLORESTA",
-      "VILA"
+      "RESGATAR",
+      "RUÍNAS"
      ],
      "icones": [
-      "arvore",
-      "casa"
+      "rede",
+      "ruinas"
      ],
      "cores": [
-      "#3ac860",
-      "#f0a040"
+      "#e05a4a",
+      "#9aa0ac"
      ],
-     "inicio": 0.41,
-     "duracao": 5.43
+     "inicio": 0.43,
+     "duracao": 6.12
     },
     {
      "tipo": "emocao",
      "alvo": "davi",
      "icone": "?",
-     "inicio": 0.58
+     "inicio": 0.62
     },
     {
      "tipo": "pular",
      "alvo": "pipo",
      "altura": 0.2,
-     "inicio": 2.28,
-     "duracao": 0.85
+     "inicio": 2.53,
+     "duracao": 0.96
     },
     {
      "tipo": "pular",
      "alvo": "davi",
      "altura": 0.25,
-     "inicio": 3.41,
-     "duracao": 0.85
+     "inicio": 3.8,
+     "duracao": 0.96
     },
     {
      "tipo": "pular",
      "alvo": "lili",
      "altura": 0.2,
-     "inicio": 4.54,
-     "duracao": 0.85
+     "inicio": 5.08,
+     "duracao": 0.96
     }
    ],
    "vertical": {

@@ -137,6 +137,6 @@ São **128 falas** (uma por cena com narração):
 | 125 | Mas alguém, naquela floresta, não tinha dormido. |
 | 126 | Escondido na moita, um goblin bruxo anotava tudo. |
 | 127 | "Ele cresceu", sussurrou. E as chamas verdes tremeram em volta dele. |
-| 128 | E agora? O Davi vai atrás dos cogumelos da floresta ou procura o Beto na vila? Comenta. |
+| 128 | E agora? O Davi tenta resgatar os levados, ou segue para as ruínas no centro da floresta? Comenta. |
 
 Depois rode `npm run rascunho -- isekai-davi-longo-01`: o terminal mostra em quantos trechos o áudio foi cortado.
