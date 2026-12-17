@@ -428,7 +428,7 @@ Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 | `heroi-aventureira-dormindo` | 🧪 protótipo | parado | 44×25 |
 | `heroi-grandao-dormindo` | 🧪 protótipo | parado | 44×26 |
 | `espada-heroi` | 🧪 protótipo | parado, golpe-dir, golpe-esq | 40×40 |
-| `rede-heroi` | 🧪 protótipo | parado, vazia, comum, roxo, verde | 22×24 |
+| `rede-heroi` | 🧪 protótipo | parado, vazia, comum, roxo, verde, pegar-comum, pegar-roxo, pegar-verde | 80×56 |
 | `chapeu-davi` | 🧪 protótipo | parado, grande | 32×16 |
 | `encapuzado` | 🧪 protótipo | parado, falando, apontar, olhos, extrair | 30×52 |
 | `beto` | 🧪 protótipo | parado, sentado, sentado-lado, costas, sentado-costas, espirro-antes, espirro, rosto-macabro-cresce, rosto-macabro-range, rosto-macabro-abre, rosto-feliz, rosto-rindo, rosto-triste, rosto-chorando, rosto-bravo, rosto-surpreso, rosto-assustado, rosto-envergonhado, rosto-pensativo, rosto-macabro, rosto-macabro-fechado, rosto-macabro-boca, rosto-macabro-a, rosto-macabro-b, rosto-macabro-c, rosto-macabro-v2, rosto-bug | 28×44 |

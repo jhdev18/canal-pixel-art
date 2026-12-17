@@ -444,10 +444,10 @@ C.push(cena('Menos um chapéu.', {
 }));
 
 // ===================================================================== ATO 5 — A ESCALADA
-// o herói anda até o lado do cogumelo (à direita, mesma faixa), golpeia para a esquerda e o cogumelo pula pela frente dele para dentro da rede (virado para a esquerda, a rede fica do lado direito)
+// o herói anda até o lado do cogumelo (à direita, mesma faixa, 1,4 de distância) e joga a rede: ela gira por cima da cabeça, cobre o cogumelo, fecha e volta cheia (rede-heroi "pegar-<cor>")
 // da fila, desce primeiro na profundidade (a própria coluna) e depois vai de lado até o alvo: ninguém atravessa a fila
-const PEGA = (h, f, ir = 0.14, alvo = ALVO[h], daFila = alvo === ALVO[h]) => [...(daFila ? [a(f, 'andar', { alvo: h, para: { x: FILA_H[h][0], z: alvo[2] }, durF: ir / 2 })] : []), a(daFila ? f + ir / 2 : f, 'andar', { alvo: h, para: { x: alvo[1], z: alvo[2] }, durF: daFila ? ir / 2 : ir }), a(f + ir + 0.01, 'golpe', { alvo: h, direcao: 'esquerda' }),
-  a(f + ir + 0.03, 'pular', { alvo: alvo[0], som: null, altura: 0.8, para: { x: alvo[1] + 0.4, z: alvo[2] + (alvo[4] ?? -0.4) }, durF: 0.07 }), a(f + ir + 0.1, 'sumir', { alvo: alvo[0], som: null }), a(f + ir + 0.1, 'trocar', { alvo: 'r-' + h, estado: alvo[3], som: 'item' })];
+const PEGA = (h, f, ir = 0.14, alvo = ALVO[h], daFila = alvo === ALVO[h]) => [...(daFila ? [a(f, 'andar', { alvo: h, para: { x: FILA_H[h][0], z: alvo[2] }, durF: ir / 2 })] : []), a(daFila ? f + ir / 2 : f, 'andar', { alvo: h, para: { x: alvo[1], z: alvo[2] }, durF: daFila ? ir / 2 : ir }), a(f + ir, 'virar', { alvo: h, direcao: 'esquerda' }), a(f + ir + 0.01, 'trocar', { alvo: 'r-' + h, estado: 'pegar-' + alvo[3], som: 'pulo' }),
+  a(f + ir + 0.01, 'trocar', { alvo: alvo[0], estado: 'tremendo', som: null }), a(f + ir + 0.09, 'sumir', { alvo: alvo[0], som: 'item' })];   // a rede gira, cobre o cogumelo, fecha e volta cheia
 const POS64 = { ...FILA_H, h4: DEPOIS_PEGA.h4 };
 // 64. o primeiro: o h4 desce até o cogumelo perto da pedra
 C.push(cena('Primeiro, foi um cogumelo perto da pedra.', {

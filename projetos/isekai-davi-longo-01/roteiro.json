@@ -7325,35 +7325,30 @@
      "duracao": 0.47
     },
     {
-     "tipo": "golpe",
+     "tipo": "virar",
      "alvo": "h4",
      "direcao": "esquerda",
-     "inicio": 1.53
-    },
-    {
-     "tipo": "pular",
-     "alvo": "c3",
-     "som": null,
-     "altura": 0.8,
-     "para": {
-      "x": 6.4,
-      "z": 2.2
-     },
-     "inicio": 1.58,
-     "duracao": 0.19
-    },
-    {
-     "tipo": "sumir",
-     "alvo": "c3",
-     "som": null,
-     "inicio": 1.77
+     "inicio": 1.5
     },
     {
      "tipo": "trocar",
      "alvo": "r-h4",
-     "estado": "comum",
+     "estado": "pegar-comum",
+     "som": "pulo",
+     "inicio": 1.53
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "c3",
+     "estado": "tremendo",
+     "som": null,
+     "inicio": 1.53
+    },
+    {
+     "tipo": "sumir",
+     "alvo": "c3",
      "som": "item",
-     "inicio": 1.77
+     "inicio": 1.74
     }
    ],
    "vertical": {
@@ -7682,35 +7677,30 @@
      "duracao": 0.1
     },
     {
-     "tipo": "golpe",
+     "tipo": "virar",
      "alvo": "tina",
      "direcao": "esquerda",
-     "inicio": 0.54
-    },
-    {
-     "tipo": "pular",
-     "alvo": "c7",
-     "som": null,
-     "altura": 0.8,
-     "para": {
-      "x": 7.800000000000001,
-      "z": 2.8000000000000003
-     },
-     "inicio": 0.58,
-     "duracao": 0.11
-    },
-    {
-     "tipo": "sumir",
-     "alvo": "c7",
-     "som": null,
-     "inicio": 0.69
+     "inicio": 0.53
     },
     {
      "tipo": "trocar",
      "alvo": "r-tina",
-     "estado": "roxo",
+     "estado": "pegar-roxo",
+     "som": "pulo",
+     "inicio": 0.54
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "c7",
+     "estado": "tremendo",
+     "som": null,
+     "inicio": 0.54
+    },
+    {
+     "tipo": "sumir",
+     "alvo": "c7",
      "som": "item",
-     "inicio": 0.69
+     "inicio": 0.67
     },
     {
      "tipo": "andar",
@@ -7733,35 +7723,30 @@
      "duracao": 0.08
     },
     {
-     "tipo": "golpe",
+     "tipo": "virar",
      "alvo": "h5",
      "direcao": "esquerda",
-     "inicio": 0.74
-    },
-    {
-     "tipo": "pular",
-     "alvo": "c4",
-     "som": null,
-     "altura": 0.8,
-     "para": {
-      "x": 12.8,
-      "z": 3.6
-     },
-     "inicio": 0.77,
-     "duracao": 0.11
-    },
-    {
-     "tipo": "sumir",
-     "alvo": "c4",
-     "som": null,
-     "inicio": 0.89
+     "inicio": 0.72
     },
     {
      "tipo": "trocar",
      "alvo": "r-h5",
-     "estado": "roxo",
+     "estado": "pegar-roxo",
+     "som": "pulo",
+     "inicio": 0.74
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "c4",
+     "estado": "tremendo",
+     "som": null,
+     "inicio": 0.74
+    },
+    {
+     "tipo": "sumir",
+     "alvo": "c4",
      "som": "item",
-     "inicio": 0.89
+     "inicio": 0.87
     },
     {
      "tipo": "andar",
@@ -7784,35 +7769,30 @@
      "duracao": 0.11
     },
     {
-     "tipo": "golpe",
+     "tipo": "virar",
      "alvo": "brutos",
      "direcao": "esquerda",
-     "inicio": 1.03
-    },
-    {
-     "tipo": "pular",
-     "alvo": "c0",
-     "som": null,
-     "altura": 0.8,
-     "para": {
-      "x": 10.4,
-      "z": 0.9999999999999999
-     },
-     "inicio": 1.06,
-     "duracao": 0.11
-    },
-    {
-     "tipo": "sumir",
-     "alvo": "c0",
-     "som": null,
-     "inicio": 1.18
+     "inicio": 1.01
     },
     {
      "tipo": "trocar",
      "alvo": "r-brutos",
-     "estado": "comum",
+     "estado": "pegar-comum",
+     "som": "pulo",
+     "inicio": 1.03
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "c0",
+     "estado": "tremendo",
+     "som": null,
+     "inicio": 1.03
+    },
+    {
+     "tipo": "sumir",
+     "alvo": "c0",
      "som": "item",
-     "inicio": 1.18
+     "inicio": 1.16
     },
     {
      "tipo": "andar",
@@ -7835,35 +7815,30 @@
      "duracao": 0.1
     },
     {
-     "tipo": "golpe",
+     "tipo": "virar",
      "alvo": "h6",
      "direcao": "esquerda",
-     "inicio": 1.26
-    },
-    {
-     "tipo": "pular",
-     "alvo": "c6",
-     "som": null,
-     "altura": 0.8,
-     "para": {
-      "x": 14.4,
-      "z": 2.2
-     },
-     "inicio": 1.29,
-     "duracao": 0.11
-    },
-    {
-     "tipo": "sumir",
-     "alvo": "c6",
-     "som": null,
-     "inicio": 1.41
+     "inicio": 1.24
     },
     {
      "tipo": "trocar",
      "alvo": "r-h6",
-     "estado": "comum",
+     "estado": "pegar-comum",
+     "som": "pulo",
+     "inicio": 1.26
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "c6",
+     "estado": "tremendo",
+     "som": null,
+     "inicio": 1.26
+    },
+    {
+     "tipo": "sumir",
+     "alvo": "c6",
      "som": "item",
-     "inicio": 1.41
+     "inicio": 1.39
     },
     {
      "tipo": "andar",
@@ -7886,35 +7861,30 @@
      "duracao": 0.11
     },
     {
-     "tipo": "golpe",
+     "tipo": "virar",
      "alvo": "denis",
      "direcao": "esquerda",
-     "inicio": 1.55
-    },
-    {
-     "tipo": "pular",
-     "alvo": "c5",
-     "som": null,
-     "altura": 0.8,
-     "para": {
-      "x": 2.8,
-      "z": 5
-     },
-     "inicio": 1.58,
-     "duracao": 0.11
-    },
-    {
-     "tipo": "sumir",
-     "alvo": "c5",
-     "som": null,
-     "inicio": 1.53
+     "inicio": 1.54
     },
     {
      "tipo": "trocar",
      "alvo": "r-denis",
-     "estado": "verde",
+     "estado": "pegar-verde",
+     "som": "pulo",
+     "inicio": 1.55
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "c5",
+     "estado": "tremendo",
+     "som": null,
+     "inicio": 1.55
+    },
+    {
+     "tipo": "sumir",
+     "alvo": "c5",
      "som": "item",
-     "inicio": 1.7
+     "inicio": 1.53
     },
     {
      "tipo": "tremer",
@@ -10865,35 +10835,30 @@
      "duracao": 0.19
     },
     {
-     "tipo": "golpe",
+     "tipo": "virar",
      "alvo": "brutos",
      "direcao": "esquerda",
-     "inicio": 1.77
-    },
-    {
-     "tipo": "pular",
-     "alvo": "pipo",
-     "som": null,
-     "altura": 0.8,
-     "para": {
-      "x": 4.800000000000001,
-      "z": 4.4
-     },
-     "inicio": 1.83,
-     "duracao": 0.22
-    },
-    {
-     "tipo": "sumir",
-     "alvo": "pipo",
-     "som": null,
-     "inicio": 2.05
+     "inicio": 1.74
     },
     {
      "tipo": "trocar",
      "alvo": "r-brutos",
-     "estado": "roxo",
+     "estado": "pegar-roxo",
+     "som": "pulo",
+     "inicio": 1.77
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "pipo",
+     "estado": "tremendo",
+     "som": null,
+     "inicio": 1.77
+    },
+    {
+     "tipo": "sumir",
+     "alvo": "pipo",
      "som": "item",
-     "inicio": 2.05
+     "inicio": 2.02
     }
    ],
    "vertical": {
@@ -13237,9 +13202,9 @@
     "lili"
    ],
    "camera": {
-    "x": 5.5625,
+    "x": 5.1875,
     "z": 2.2,
-    "y": -1.75
+    "y": -1.5625
    },
    "elementos": [
     {
@@ -13462,35 +13427,30 @@
      "duracao": 0.11
     },
     {
-     "tipo": "golpe",
+     "tipo": "virar",
      "alvo": "tina",
      "direcao": "esquerda",
-     "inicio": 0.6
-    },
-    {
-     "tipo": "pular",
-     "alvo": "lili",
-     "som": null,
-     "altura": 0.8,
-     "para": {
-      "x": 4.4,
-      "z": 0.19999999999999996
-     },
-     "inicio": 0.63,
-     "duracao": 0.12
-    },
-    {
-     "tipo": "sumir",
-     "alvo": "lili",
-     "som": null,
-     "inicio": 0.76
+     "inicio": 0.58
     },
     {
      "tipo": "trocar",
      "alvo": "r-tina",
-     "estado": "verde",
+     "estado": "pegar-verde",
+     "som": "pulo",
+     "inicio": 0.6
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "lili",
+     "estado": "tremendo",
+     "som": null,
+     "inicio": 0.6
+    },
+    {
+     "tipo": "sumir",
+     "alvo": "lili",
      "som": "item",
-     "inicio": 0.76
+     "inicio": 0.74
     },
     {
      "tipo": "expressao",
@@ -13513,13 +13473,13 @@
    ],
    "vertical": {
     "camera": {
-     "x": 5.25,
+     "x": 5.19,
      "z": 2.2,
      "y": 2.2
     },
     "centrarEm": [
-     "lili",
      "tina",
+     "lili",
      "denis",
      "davi"
     ]

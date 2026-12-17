@@ -415,19 +415,37 @@ function espada(estado = 'parado', ang = null) {
 // PROTÓTIPO (pedido do usuário, 27/11/2026: "capturando e colocando em uma rede"): rede de corda que o herói leva pendurada na mão
 // (com "sobre": { id: <herói>, dx: -0.4, dy: 0.25 }, do lado oposto à espada). Estados: vazia; comum/roxo/verde = com o cogumelo
 // capturado dentro (o chapéu e o rostinho aparecem pela malha). Quadro 22x24, a mão em cima (o nó da corda).
-function rede(cor = null) {
-  const W = 22, H = 24, p = new Pix(W, H), cx = 11, cy = 15, R = '#c8a868', r = '#8a6a3a';
-  if (cor != null) {                                    // o cogumelo preso, apertado dentro da rede
+// Todos os quadros em 80x56 (o motor usa o tamanho do 1º quadro): pendurada, a mão fica em (40, 33) e o saco embaixo, como antes
+// (o pé do quadro continua no ponto do "sobre"). "fase" = quadro da captura: o saco gira por cima da cabeça e desce na frente,
+// sobre o cogumelo a ~1,4 de distância do herói (a frente do herói é +x; o motor espelha quando ele está virado).
+const REDE_MAO = [40, 33];
+function rede(cor = null, fase = null) {
+  const W = 80, H = 56, p = new Pix(W, H), R = '#c8a868', r = '#8a6a3a';
+  const F = { arma: [22, 14, null, 0], cima: [52, 7, null, 0], desce: [67, 30, 'baixo', 12], cobre: [69, 46, 'baixo', 14],
+    fecha: [69, 46, 'baixo', 4], volta: [55, 36, null, 0] }[fase] || [40, 47, 'pendurada', 0];
+  const [cx, cy, modo, boca] = F, [hx, hy] = REDE_MAO;
+  // direção da boca: pendurada/voltando = para a mão; "baixo" = para o chão
+  let dx = hx - cx, dy = hy - cy; const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n;
+  if (modo === 'baixo') { dx = 0; dy = 1; }
+  const cheia = cor != null && (fase == null || fase === 'fecha' || fase === 'volta');
+  if (cheia) {                                          // o cogumelo preso, apertado dentro da rede
     const pal = [['#e0a060', '#b8743a', '#7a4a24'], ['#c8a0e0', '#9a6ab8', '#5a3a7a'], ['#a0d080', '#6aa850', '#3a6a2a']][cor];
+    const vira = modo === 'baixo' ? -1 : 1;             // de boca para baixo o cogumelo fica de cabeça para cima mesmo assim
     p.elipse(cx, cy + 3, 4, 4, (x, y, ex) => Pix.tom([CAULE.sombra, CAULE.base, CAULE.luz], 0.8 - ex * 0.3, x, y));
     p.elipse(cx, cy - 1, 7, 5, (x, y, ex, ey) => (y > cy ? null : Pix.tom([pal[2], pal[1], pal[0]], 0.75 - ey * 0.55 - ex * 0.25, x, y)));
-    p.set(cx - 2, cy + 2, K); p.set(cx + 2, cy + 2, K); p.set(cx, cy + 4, '#5a2020');        // rostinho assustado
+    p.set(cx - 2, cy + 2, K); p.set(cx + 2, cy + 2, K); p.set(cx, cy + 4, '#5a2020');
+    void vira;
   }
   // malha: losangos de corda dentro do saco redondo + borda
   p.elipse(cx, cy, 8.5, 8, (x, y) => (((x + y) % 4 === 0 || (x - y + 40) % 4 === 0) ? r : undefined));
   for (let a = 0; a < 64; a++) { const t = (a / 64) * Math.PI * 2; p.set(cx + Math.cos(t) * 8.5, cy + Math.sin(t) * 8, R); }
-  p.ret(cx - 3, 6, 7, 2, R); p.ret(cx - 3, 7, 7, 1, r);                   // boca franzida
-  p.ret(cx - 1, 1, 2, 5, R); p.set(cx, 1, '#e0c890');                      // corda até a mão
+  // boca: faixa de corda perpendicular à direção, na borda do saco (franzida = estreita; aberta = larga)
+  const mx = cx + dx * 7.5, my = cy + dy * 7.5, larg = boca || 7;
+  for (let k = -larg / 2; k <= larg / 2; k += 0.5) for (const e of [0, 1]) p.set(Math.round(mx - dy * k + dx * e), Math.round(my + dx * k + dy * e), e ? r : R);
+  // corda da boca até a mão (pendurada: curtinha, igual à de antes)
+  const L = Math.hypot(hx - mx, hy - my), passos = Math.ceil(L * 2);
+  for (let k = 0; k <= passos; k++) { const t = k / passos; p.set(Math.round(mx + (hx - mx) * t), Math.round(my + (hy - my) * t), R); }
+  p.set(hx, hy, '#e0c890');
   return p.contorno('#3a2a18');
 }
 function chapeuSolto(grande) {   // o chapéu do Davi sozinho (voa com "mover"/"pular" e volta para a cabeça)
@@ -450,12 +468,19 @@ registrarSprites({
     for (const e of ['golpe-dir', 'golpe-esq']) for (const g of A) q.push(espada(e, g));
     return { quadros: q, anims: { parado: { q: [0] }, 'golpe-dir': { q: [1, 2, 3, 4], fps: 18, unica: true }, 'golpe-esq': { q: [5, 6, 7, 8], fps: 18, unica: true } }, sombra: false };
   },
-  'rede-heroi': () => ({ quadros: [rede(), rede(0), rede(1), rede(2)], anims: { parado: { q: [0] }, vazia: { q: [0] }, comum: { q: [1] }, roxo: { q: [2] }, verde: { q: [3] } }, sombra: false }),
+  'rede-heroi': () => {   // + captura: "pegar-<cor>" (gira por cima da cabeça, cobre o cogumelo na frente, fecha e volta cheia)
+    const q = [rede(), rede(0), rede(1), rede(2)], anims = { parado: { q: [0] }, vazia: { q: [0] }, comum: { q: [1] }, roxo: { q: [2] }, verde: { q: [3] } };
+    ['comum', 'roxo', 'verde'].forEach((nome, cor) => {
+      const ids = ['arma', 'cima', 'desce', 'cobre', 'cobre', 'fecha', 'fecha', 'volta'].map((f) => (q.push(rede(cor, f)), q.length - 1));
+      anims['pegar-' + nome] = { q: [...ids, 1 + cor], fps: 14, unica: true };
+    });
+    return { quadros: q, anims, sombra: false };
+  },
   'chapeu-davi': () => ({ quadros: [chapeuSolto(false), chapeuSolto(true)], anims: { parado: { q: [0] }, grande: { q: [1] } }, sombra: true }),
 }, { grupo: 'Isekai (o cogumelo Davi)', status: 'protótipo', descricoes: {
   'cogumelo-davi': 'o cogumelo protagonista (Davi) do isekai; estados parado/andando/correndo/pulando, assustado, tremendo, sem-chapeu (+andando/tremendo/inspira/espirro), espirro-antes/espirro, feliz, grande (chapéu gigante, mesma cor) e expressões (feliz, rindo, triste, chorando, bravo, surpreso, assustado, envergonhado, pensativo, dormindo)',
   'goblin-mago': 'goblin de chapéu de mago e manto roxo estrelado, guardado para personagens futuros; mesmos estados do goblin',
   goblin: 'o goblin BRUXO DAS TREVAS, rival da série: capuz pontudo preto com o rosto na sombra, manto preto rasgado, colar de ossinhos, grimório, cajado com caveirinha e chama verde, olhos verdes que brilham; parado/anotando, feliz, rindo, alerta, conjurar, andando',
-  'rede-heroi': 'rede de corda que o herói leva na mão ("sobre" o herói, dx -0.4, dy 0.25); estados vazia e comum/roxo/verde (com o cogumelo capturado dentro)',
+  'rede-heroi': 'rede de corda que o herói leva na mão ("sobre" o herói, dx -0.4, dy 0.25); estados vazia e comum/roxo/verde (com o cogumelo capturado dentro); captura animada pegar-comum/-roxo/-verde (0,6 s: gira, cobre o cogumelo 1,4 à frente do herói, fecha e volta cheia; sumir o cogumelo ~0,3 s depois do início)',
   'cogumelo-comum': 'os outros cogumelos da floresta (figurantes); também cogumelo-roxo e cogumelo-verde',
 } });

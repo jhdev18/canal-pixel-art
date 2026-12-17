@@ -264,7 +264,7 @@ nem a moeda oficial do Roblox; o nome "Roblox" pode aparecer na narração/títu
 - **Moradores:** `motorista` (do ônibus), `gari`, `pipoqueiro`, `medica`.
 
 ### Isekai — leva 2, episódio longo (🧪, `motor/assets/isekai2.js`; teste em `projetos/teste-isekai-longo`)
-- **`rede-heroi`** (ep. 1): rede de corda na mão do herói (`sobre`, dx -0.4, dy 0.25); vazia/comum/roxo/verde com o cogumelo preso.
+- **`rede-heroi`** (ep. 1): rede de corda na mão do herói (`sobre`, dx -0.4, dy 0.25); vazia/comum/roxo/verde com o cogumelo preso. Captura animada (🧪): estado `pegar-comum`/`-roxo`/`-verde` — a rede gira por cima da cabeça, cobre o cogumelo 1,4 à FRENTE do herói (virar o herói para ele antes), fecha e volta cheia (~0,6 s); `sumir` o cogumelo ~0,25 s depois.
 - **`encapuzado`**: os encapuzados da guilda (manto cinza, rosto na sombra, queixo velho, amuleto de chama verde). Estados parado, falando,
   apontar, olhos (verdes acesos), extrair, andando. Altura de gente (um pouco mais alto).
 - **`beto`** (o novato, túnica remendada; expressões e poses de morador) + **`rede-beto`** (puçá furado; `sobre` o Beto dx 0.55, dy 0.9;
