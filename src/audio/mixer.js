@@ -33,7 +33,7 @@ function somar(destino, fonte, inicio, ganho, taxa = 1, limite = Infinity) {
 }
 
 // opcoes: { duracao, narracoes:[{dados,inicio}], eventos:[{dados,tempo,volume,pan,taxa}], ambientes:[{dados,inicio,fim,volume}], musica, cfg }
-//   musica (versão "final-musica"): { dados, volume, abaixar } — a música do usuário em loop no vídeo inteiro (emenda suave de 3 s em cada volta), com entrada de 1 s,
+//   musica (versão "final-musica"): { faixas: [dados, ...] (ou dados), volume, abaixar } — a música do usuário em loop no vídeo inteiro (emenda suave de 3 s em cada volta), com entrada de 1 s,
 //   saída de 2,5 s no fim e abaixando sozinha quando o narrador fala (abaixar: 0 = não abaixa … 1 = some na fala)
 export function mixar({ duracao, narracoes = [], eventos = [], ambientes = [], musica = null, cfg = {} }) {
   const n = Math.ceil(duracao * SR);
@@ -62,19 +62,21 @@ export function mixar({ duracao, narracoes = [], eventos = [], ambientes = [], m
   }
 
   const mus = new Float32Array(n);
-  if (musica?.dados?.length) {
-    // repete a música até o fim do vídeo; cada volta nova entra por cima do fim da anterior com uma emenda suave de 3 s
-    // (o fim some enquanto o começo entra, com curva de potência igual), em vez de pular do fim para o começo num corte seco
-    const L = musica.dados.length, fIn = 1 * SR, fOut = 2.5 * SR;
-    const X = Math.min(Math.round(3 * SR), Math.floor(L / 3)), passo = L - X;
-    for (let ini = 0; ini < n; ini += passo) {
+  const faixas = (musica?.faixas || (musica?.dados ? [musica.dados] : [])).filter((f) => f?.length);
+  if (faixas.length) {
+    // as músicas tocam uma depois da outra (e recomeçam a lista se o vídeo for mais longo); cada uma entra por cima do fim da
+    // anterior com uma emenda suave de 3 s (curva de potência igual), em vez de um corte seco
+    const fIn = 1 * SR, fOut = 2.5 * SR;
+    for (let ini = 0, k = 0; ini < n; k++) {
+      const d = faixas[k % faixas.length], L = d.length, X = Math.min(Math.round(3 * SR), Math.floor(L / 3));
       const primeira = ini === 0, ultima = ini + L >= n;
       for (let i = 0; i < L && ini + i < n; i++) {
         let g = 1;
         if (!primeira && i < X) g = Math.sin((i / X) * Math.PI / 2);                // entra
         if (!ultima && i >= L - X) g *= Math.cos(((i - (L - X)) / X) * Math.PI / 2);   // sai
-        mus[ini + i] += musica.dados[i] * g;
+        mus[ini + i] += d[i] * g;
       }
+      ini += L - X;
     }
     for (let j = 0; j < n; j++) mus[j] *= Math.min(1, j / fIn, (n - j) / fOut);
   }

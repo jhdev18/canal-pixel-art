@@ -297,31 +297,37 @@ Opções: --fps 60   --escala 4   --crt   --formato normal|vertical|ambos
   (o rascunho sai no formato normal; o final gera normal + Shorts. Ex.: npm run final -- meu-video --formato normal)
 `;
 
-// Música da versão "final-musica": --musica <arquivo> (nome dentro da pasta ou caminho); sem isso, a 1ª música de
-// projetos/<p>/musica/ e, se não houver, a 1ª de musicas/ (na raiz). Volume: --volume (0–1) > "volumeMusica" do roteiro > 0.25.
+// Música da versão "final-musica": --musica <arquivo> (nome dentro da pasta ou caminho; várias separadas por vírgula:
+// --musica "abertura, tema 2"); sem isso, TODAS as músicas de projetos/<p>/musica/ (em ordem alfabética, tocam uma depois da
+// outra) e, se não houver, a 1ª de musicas/ (na raiz). Volume: --volume (0–1) > "volumeMusica" do roteiro > 0.25.
 // Quanto ela abaixa quando o narrador fala: --abaixar (0–1) > "abaixarMusica" do roteiro > 0.5.
 function escolherMusica(nome, flags) {
   const dirP = caminhoProjeto(nome), EXT = /\.(mp3|wav|m4a|ogg|flac|aac|opus)$/i;
   const pastas = [path.join(dirP, 'musica'), path.join(RAIZ, 'musicas')];
   for (const p of pastas) fs.mkdirSync(p, { recursive: true });
   if (fs.existsSync(path.join(RAIZ, 'musica'))) pastas.push(path.join(RAIZ, 'musica'));   // a pasta "musica" (sem s) na raiz também vale
-  let arquivo = null;
-  if (flags.musica && flags.musica !== true) {
-    const cand = [flags.musica, ...pastas.map((p) => path.join(p, flags.musica))];
-    arquivo = cand.find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+  const achar = (nomeM) => {
+    const cand = [nomeM, ...pastas.map((p) => path.join(p, nomeM))];
+    let arq = cand.find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
     // sem a extensão e sem ligar para maiúsculas: --musica "fallen down" acha "Fallen Down.mp3"
-    if (!arquivo) for (const p of pastas) {
-      const f = fs.readdirSync(p).find((x) => EXT.test(x) && x.replace(EXT, '').toLowerCase() === String(flags.musica).replace(EXT, '').toLowerCase());
-      if (f) { arquivo = path.join(p, f); break; }
+    if (!arq) for (const p of pastas) {
+      const f = fs.readdirSync(p).find((x) => EXT.test(x) && x.replace(EXT, '').toLowerCase() === String(nomeM).replace(EXT, '').toLowerCase());
+      if (f) { arq = path.join(p, f); break; }
     }
-    if (!arquivo) throw new Error(`Não achei a música "${flags.musica}" (procurei em ${pastas.join(' e ')})`);
-  } else {
-    for (const p of pastas) { const f = fs.readdirSync(p).filter((x) => EXT.test(x)).sort()[0]; if (f) { arquivo = path.join(p, f); break; } }
-    if (!arquivo) throw new Error(`Nenhuma música encontrada. Coloque um .mp3/.wav em:\n  ${pastas.join('\n  ')}\n  (ou escolha com --musica nome.mp3)`);
+    if (!arq) throw new Error(`Não achei a música "${nomeM}" (procurei em ${pastas.join(' e ')})`);
+    return arq;
+  };
+  let arquivos;
+  if (flags.musica && flags.musica !== true) arquivos = String(flags.musica).split(',').map((x) => x.trim()).filter(Boolean).map(achar);
+  else {
+    const doProjeto = fs.readdirSync(pastas[0]).filter((x) => EXT.test(x)).sort().map((f) => path.join(pastas[0], f));
+    if (doProjeto.length) arquivos = doProjeto;
+    else for (const p of pastas.slice(1)) { const f = fs.readdirSync(p).filter((x) => EXT.test(x)).sort()[0]; if (f) { arquivos = [path.join(p, f)]; break; } }
+    if (!arquivos?.length) throw new Error(`Nenhuma música encontrada. Coloque um .mp3/.wav em:\n  ${pastas.join('\n  ')}\n  (ou escolha com --musica nome.mp3)`);
   }
   let rot = {}; try { rot = lerRoteiro(dirP); } catch {}
   const num = (v, pad) => { const n = Number(v); return Number.isFinite(n) && v !== true ? Math.max(0, Math.min(1.5, n)) : pad; };
-  return { arquivo, volume: num(flags.volume, num(rot.volumeMusica, 0.25)), abaixar: num(flags.abaixar, num(rot.abaixarMusica, 0.5)) };
+  return { arquivo: arquivos[0], arquivos, volume: num(flags.volume, num(rot.volumeMusica, 0.25)), abaixar: num(flags.abaixar, num(rot.abaixarMusica, 0.5)) };
 }
 
 try {

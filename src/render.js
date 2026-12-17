@@ -148,7 +148,7 @@ export async function renderizar(nome, modo, opc = {}) {
   const maisNovo = (alvo) => { let m = 0; const ver = (f) => { try { const st = fs.statSync(f); if (st.isDirectory()) for (const n of fs.readdirSync(f)) ver(path.join(f, n)); else m = Math.max(m, st.mtimeMs); } catch { /* sem o arquivo */ } }; for (const f of alvo) ver(f); return m; };
   const reaproveitar = musica && !opc.renderizarDeNovo && fs.existsSync(videoPronto) &&
     fs.statSync(videoPronto).mtimeMs >= maisNovo([path.join(dir, 'roteiro.json'), path.join(dir, 'narracao'), path.join(process.cwd(), 'motor')]);
-  if (musica) console.log(`  Música: ${path.basename(musica.arquivo)}  •  volume ${musica.volume}${reaproveitar ? `  •  reaproveitando o vídeo de ${path.basename(videoPronto)} (só o áudio muda)` : ''}`);
+  if (musica) console.log(`  Música: ${(musica.arquivos || [musica.arquivo]).map((a) => path.basename(a)).join(' → ')}  •  volume ${musica.volume}${reaproveitar ? `  •  reaproveitando o vídeo de ${path.basename(videoPronto)} (só o áudio muda)` : ''}`);
   if (musica && !reaproveitar && fs.existsSync(videoPronto)) console.log('  (o roteiro, a narração ou o motor mudaram depois do último final.mp4: renderizando o vídeo de novo)');
   if (vertical && roteiro.duracaoTotal > 180) avisos.push(`A versão Shorts tem ${roteiro.duracaoTotal.toFixed(0)}s; o YouTube aceita Shorts de até 3 minutos.`);
 
@@ -215,7 +215,7 @@ export async function renderizar(nome, modo, opc = {}) {
   // Em vez de falhar, salva com outro nome e avisa — assim ninguém assiste ao vídeo velho achando que é o novo.
   saidaFinal = destinoLivre(saidaFinal);
   const fonteVideo = reaproveitar ? videoPronto : videoTmp;
-  const musicaMix = musica ? { dados: await decodificarAudio(ff, musica.arquivo), volume: musica.volume, abaixar: musica.abaixar } : null;
+  const musicaMix = musica ? { faixas: await Promise.all((musica.arquivos || [musica.arquivo]).map((a) => decodificarAudio(ff, a))), volume: musica.volume, abaixar: musica.abaixar } : null;
   if (!narracoes.length && !eventos.length && !ambientes.length && !musicaMix) {
     renomearComTentativas(videoTmp, saidaFinal);
   } else {
