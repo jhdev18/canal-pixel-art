@@ -22070,30 +22070,63 @@
    "narracaoTexto": "Mas alguém, naquela floresta, não tinha dormido.",
    "cenario": "floresta-isekai-viva",
    "momento": "goblin",
+   "saiDeCena": [
+    "davi",
+    "pipo",
+    "lili",
+    "e1",
+    "e2"
+   ],
    "camera": {
-    "x": 4.625,
+    "x": 2.25,
     "z": 2.2,
-    "y": 1.3125
+    "y": 2.625
    },
    "elementos": [
     {
      "id": "davi",
      "personagem": "cogumelo-davi",
-     "x": 1.4,
-     "z": 3,
+     "x": 1.8,
+     "z": 4.2,
      "pose": "grande"
+    },
+    {
+     "id": "pipo",
+     "personagem": "cogumelo-pipo",
+     "x": 2.8,
+     "z": 3.7
+    },
+    {
+     "id": "lili",
+     "personagem": "cogumelo-lili",
+     "x": 0.8,
+     "z": 3.7
+    },
+    {
+     "id": "e1",
+     "personagem": "cogumelo-comum",
+     "x": 3.6,
+     "z": 4.7,
+     "figurante": true
+    },
+    {
+     "id": "e2",
+     "personagem": "cogumelo-roxo",
+     "x": 2.4,
+     "z": 4.7,
+     "figurante": true
     },
     {
      "id": "gob",
      "personagem": "goblin",
-     "x": 6.6,
-     "z": 5.6
+     "x": 9.8,
+     "z": 6.2
     },
     {
      "id": "alma0",
      "sprite": "fogo-fatuo",
-     "x": 5.9,
-     "z": 5.4,
+     "x": 9,
+     "z": 6,
      "y": 1.5,
      "pose": "verde",
      "oculto": true
@@ -22101,8 +22134,8 @@
     {
      "id": "alma1",
      "sprite": "fogo-fatuo",
-     "x": 7.4,
-     "z": 5.3,
+     "x": 10.600000000000001,
+     "z": 5.9,
      "y": 1.7,
      "pose": "verde",
      "oculto": true
@@ -22110,95 +22143,94 @@
     {
      "id": "alma2",
      "sprite": "fogo-fatuo",
-     "x": 6.6,
-     "z": 6.2,
+     "x": 9.8,
+     "z": 6.8,
      "y": 2.2,
      "pose": "verde",
      "oculto": true
-    },
-    {
-     "id": "mg0",
-     "sprite": "samambaia",
-     "x": 5.5,
-     "z": 5.1,
-     "y": 0
-    },
-    {
-     "id": "mg1",
-     "sprite": "samambaia",
-     "x": 6.199999999999999,
-     "z": 5.05,
-     "y": 0
-    },
-    {
-     "id": "mg2",
-     "sprite": "samambaia",
-     "x": 6.8999999999999995,
-     "z": 5.1,
-     "y": 0
-    },
-    {
-     "id": "mg3",
-     "sprite": "samambaia",
-     "x": 5.8,
-     "z": 5.199999999999999,
-     "y": 0.45
-    },
-    {
-     "id": "mg4",
-     "sprite": "samambaia",
-     "x": 6.5,
-     "z": 5.199999999999999,
-     "y": 0.45
-    },
-    {
-     "id": "mg5",
-     "sprite": "samambaia",
-     "x": 6.1,
-     "z": 5.3,
-     "y": 0.8
-    },
-    {
-     "id": "mg6",
-     "sprite": "samambaia",
-     "x": 6.75,
-     "z": 5.3,
-     "y": 0.75
     }
    ],
    "acoes": [
     {
-     "tipo": "esporos",
+     "tipo": "andar",
      "alvo": "davi",
-     "cor": "azul",
-     "tamanho": "flutuando",
-     "inicio": 0.3
+     "para": {
+      "x": -4.7,
+      "z": 4.2
+     },
+     "inicio": 0.36,
+     "duracao": 2.81
+    },
+    {
+     "tipo": "andar",
+     "alvo": "pipo",
+     "para": {
+      "x": -3.7,
+      "z": 3.7
+     },
+     "inicio": 0.46,
+     "duracao": 2.81
+    },
+    {
+     "tipo": "andar",
+     "alvo": "lili",
+     "para": {
+      "x": -5.7,
+      "z": 3.7
+     },
+     "inicio": 0.55,
+     "duracao": 2.81
+    },
+    {
+     "tipo": "andar",
+     "alvo": "e1",
+     "para": {
+      "x": -2.9,
+      "z": 4.7
+     },
+     "inicio": 0.61,
+     "duracao": 2.81
+    },
+    {
+     "tipo": "andar",
+     "alvo": "e2",
+     "para": {
+      "x": -4.1,
+      "z": 4.7
+     },
+     "inicio": 0.61,
+     "duracao": 2.81
     },
     {
      "tipo": "aparecer",
      "alvo": "alma0",
      "som": "fantasma",
-     "inicio": 1.24
+     "inicio": 1.39
     },
     {
      "tipo": "aparecer",
      "alvo": "alma1",
      "som": null,
-     "inicio": 1.7
+     "inicio": 1.86
     },
     {
      "tipo": "aparecer",
      "alvo": "alma2",
      "som": null,
-     "inicio": 2.17
+     "inicio": 2.33
     }
    ],
    "vertical": {
     "camera": {
-     "x": 4.65,
+     "x": 3.95,
      "z": 2.2,
      "y": 2.2
-    }
+    },
+    "centrarEm": [
+     "gob",
+     "pipo",
+     "davi"
+    ]
    },
    "transicao": "corte"
   },
@@ -22207,97 +22239,41 @@
    "cenario": "floresta-isekai-viva",
    "momento": "goblin",
    "camera": {
-    "x": 5.9375,
+    "x": 8.5625,
     "z": 2.2,
-    "y": 2.375,
+    "y": 3,
     "zoom": 2
    },
    "elementos": [
     {
-     "id": "davi",
-     "personagem": "cogumelo-davi",
-     "x": 1.4,
-     "z": 3,
-     "pose": "grande"
-    },
-    {
      "id": "gob",
      "personagem": "goblin",
-     "x": 6.6,
-     "z": 5.6
+     "x": 9.8,
+     "z": 6.2
     },
     {
      "id": "alma0",
      "sprite": "fogo-fatuo",
-     "x": 5.9,
-     "z": 5.4,
+     "x": 9,
+     "z": 6,
      "y": 1.5,
      "pose": "verde"
     },
     {
      "id": "alma1",
      "sprite": "fogo-fatuo",
-     "x": 7.4,
-     "z": 5.3,
+     "x": 10.600000000000001,
+     "z": 5.9,
      "y": 1.7,
      "pose": "verde"
     },
     {
      "id": "alma2",
      "sprite": "fogo-fatuo",
-     "x": 6.6,
-     "z": 6.2,
+     "x": 9.8,
+     "z": 6.8,
      "y": 2.2,
      "pose": "verde"
-    },
-    {
-     "id": "mg0",
-     "sprite": "samambaia",
-     "x": 5.5,
-     "z": 5.1,
-     "y": 0
-    },
-    {
-     "id": "mg1",
-     "sprite": "samambaia",
-     "x": 6.199999999999999,
-     "z": 5.05,
-     "y": 0
-    },
-    {
-     "id": "mg2",
-     "sprite": "samambaia",
-     "x": 6.8999999999999995,
-     "z": 5.1,
-     "y": 0
-    },
-    {
-     "id": "mg3",
-     "sprite": "samambaia",
-     "x": 5.8,
-     "z": 5.199999999999999,
-     "y": 0.45
-    },
-    {
-     "id": "mg4",
-     "sprite": "samambaia",
-     "x": 6.5,
-     "z": 5.199999999999999,
-     "y": 0.45
-    },
-    {
-     "id": "mg5",
-     "sprite": "samambaia",
-     "x": 6.1,
-     "z": 5.3,
-     "y": 0.8
-    },
-    {
-     "id": "mg6",
-     "sprite": "samambaia",
-     "x": 6.75,
-     "z": 5.3,
-     "y": 0.75
     }
    ],
    "acoes": [
@@ -22317,18 +22293,18 @@
     {
      "tipo": "corte",
      "zoom": 2,
-     "x": 5.95,
-     "y": 2.34,
+     "x": 8.55,
+     "y": 2.94,
      "inicio": 1.26,
      "vertical": {
-      "x": 5.95,
-      "y": 2.77
+      "x": 8.55,
+      "y": 3.37
      }
     }
    ],
    "vertical": {
     "camera": {
-     "x": 4.65,
+     "x": 8.55,
      "z": 2.2,
      "y": 2,
      "zoom": 2
@@ -22341,97 +22317,41 @@
    "cenario": "floresta-isekai-viva",
    "momento": "goblin",
    "camera": {
-    "x": 5.9375,
+    "x": 8.5625,
     "z": 2.2,
-    "y": 2.375,
+    "y": 3,
     "zoom": 2
    },
    "elementos": [
     {
-     "id": "davi",
-     "personagem": "cogumelo-davi",
-     "x": 1.4,
-     "z": 3,
-     "pose": "grande"
-    },
-    {
      "id": "gob",
      "personagem": "goblin",
-     "x": 6.6,
-     "z": 5.6
+     "x": 9.8,
+     "z": 6.2
     },
     {
      "id": "alma0",
      "sprite": "fogo-fatuo",
-     "x": 5.9,
-     "z": 5.4,
+     "x": 9,
+     "z": 6,
      "y": 1.5,
      "pose": "verde"
     },
     {
      "id": "alma1",
      "sprite": "fogo-fatuo",
-     "x": 7.4,
-     "z": 5.3,
+     "x": 10.600000000000001,
+     "z": 5.9,
      "y": 1.7,
      "pose": "verde"
     },
     {
      "id": "alma2",
      "sprite": "fogo-fatuo",
-     "x": 6.6,
-     "z": 6.2,
+     "x": 9.8,
+     "z": 6.8,
      "y": 2.2,
      "pose": "verde"
-    },
-    {
-     "id": "mg0",
-     "sprite": "samambaia",
-     "x": 5.5,
-     "z": 5.1,
-     "y": 0
-    },
-    {
-     "id": "mg1",
-     "sprite": "samambaia",
-     "x": 6.199999999999999,
-     "z": 5.05,
-     "y": 0
-    },
-    {
-     "id": "mg2",
-     "sprite": "samambaia",
-     "x": 6.8999999999999995,
-     "z": 5.1,
-     "y": 0
-    },
-    {
-     "id": "mg3",
-     "sprite": "samambaia",
-     "x": 5.8,
-     "z": 5.199999999999999,
-     "y": 0.45
-    },
-    {
-     "id": "mg4",
-     "sprite": "samambaia",
-     "x": 6.5,
-     "z": 5.199999999999999,
-     "y": 0.45
-    },
-    {
-     "id": "mg5",
-     "sprite": "samambaia",
-     "x": 6.1,
-     "z": 5.3,
-     "y": 0.8
-    },
-    {
-     "id": "mg6",
-     "sprite": "samambaia",
-     "x": 6.75,
-     "z": 5.3,
-     "y": 0.75
     }
    ],
    "acoes": [
@@ -22463,7 +22383,7 @@
    ],
    "vertical": {
     "camera": {
-     "x": 4.65,
+     "x": 8.55,
      "z": 2.2,
      "y": 2,
      "zoom": 2
@@ -22476,98 +22396,43 @@
    "cenario": "floresta-isekai-viva",
    "momento": "goblin",
    "camera": {
-    "x": 5.9375,
+    "x": 8.55,
     "z": 2.2,
-    "y": 2.375,
-    "zoom": 2
+    "y": 3.8,
+    "zoom": 2,
+    "travado": true
    },
    "elementos": [
     {
-     "id": "davi",
-     "personagem": "cogumelo-davi",
-     "x": 1.4,
-     "z": 3,
-     "pose": "grande"
-    },
-    {
      "id": "gob",
      "personagem": "goblin",
-     "x": 6.6,
-     "z": 5.6,
+     "x": 9.8,
+     "z": 6.2,
      "pose": "rindo"
     },
     {
      "id": "alma0",
      "sprite": "fogo-fatuo",
-     "x": 5.9,
-     "z": 5.4,
+     "x": 9,
+     "z": 6,
      "y": 1.5,
      "pose": "verde"
     },
     {
      "id": "alma1",
      "sprite": "fogo-fatuo",
-     "x": 7.4,
-     "z": 5.3,
+     "x": 10.600000000000001,
+     "z": 5.9,
      "y": 1.7,
      "pose": "verde"
     },
     {
      "id": "alma2",
      "sprite": "fogo-fatuo",
-     "x": 6.6,
-     "z": 6.2,
+     "x": 9.8,
+     "z": 6.8,
      "y": 2.2,
      "pose": "verde"
-    },
-    {
-     "id": "mg0",
-     "sprite": "samambaia",
-     "x": 5.5,
-     "z": 5.1,
-     "y": 0
-    },
-    {
-     "id": "mg1",
-     "sprite": "samambaia",
-     "x": 6.199999999999999,
-     "z": 5.05,
-     "y": 0
-    },
-    {
-     "id": "mg2",
-     "sprite": "samambaia",
-     "x": 6.8999999999999995,
-     "z": 5.1,
-     "y": 0
-    },
-    {
-     "id": "mg3",
-     "sprite": "samambaia",
-     "x": 5.8,
-     "z": 5.199999999999999,
-     "y": 0.45
-    },
-    {
-     "id": "mg4",
-     "sprite": "samambaia",
-     "x": 6.5,
-     "z": 5.199999999999999,
-     "y": 0.45
-    },
-    {
-     "id": "mg5",
-     "sprite": "samambaia",
-     "x": 6.1,
-     "z": 5.3,
-     "y": 0.8
-    },
-    {
-     "id": "mg6",
-     "sprite": "samambaia",
-     "x": 6.75,
-     "z": 5.3,
-     "y": 0.75
     }
    ],
    "acoes": [
@@ -22606,10 +22471,11 @@
    ],
    "vertical": {
     "camera": {
-     "x": 4.65,
+     "x": 8.55,
      "z": 2.2,
-     "y": 2,
-     "zoom": 2
+     "y": 3.8,
+     "zoom": 2,
+     "travado": true
     }
    },
    "transicao": "corte"

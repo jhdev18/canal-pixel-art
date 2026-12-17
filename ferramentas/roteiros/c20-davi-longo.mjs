@@ -816,29 +816,32 @@ C.push(cena('Não costurou.', {
   cenario: VL, camera: PERTO(-3.4, 2.2), elementos: [B(-3.4, 3.4), REDEB('parado'), P('v1', 'camponesa', -6, 4.6, F)],
   acoes: [a(0.05, 'trocar', { alvo: 'rb', estado: 'ombro' }), a(0.2, 'expressao', { alvo: 'beto', rosto: 'feliz', durF: 0.75 })],
 }));
-// 125–128: o goblin na moita (de dia), com a última imagem do Davi ao fundo; a votação curta por cima do goblin
-const ALMAS = [[5.9, 5.4, 1.5], [7.4, 5.3, 1.7], [6.6, 6.2, 2.2]];
-// o goblin bem escondido: no fundo, atrás de uma parede de samambaias (só o capuz e os olhos aparecem por cima das folhas)
-const GX = 6.6, GZ = 5.6;
-const MATO_G = [[-1.1, -0.5, 0], [-0.4, -0.55, 0], [0.3, -0.5, 0], [-0.8, -0.4, 0.45], [-0.1, -0.4, 0.45], [-0.5, -0.3, 0.8], [0.15, -0.3, 0.75]];
-const GOB = (o = {}) => [P('gob', 'goblin', GX, GZ, o.gob || {}), ...ALMAS.map(([x, z, y], k) => S('alma' + k, 'fogo-fatuo', x, z, { y, pose: 'verde', ...(o.almas ? {} : { oculto: true }) })),
-  ...MATO_G.map(([dx, dz, y], k) => S('mg' + k, 'samambaia', GX + dx, GZ + dz, { y }))];
+// 125–128: o Davi vai embora com os cogumelos (plano aberto) e, longe dele, no fundo, o goblin olha; depois close no goblin
+// (pedido do usuário: sem moita na frente; o goblin só fica longe do Davi e a câmera fecha nele). Votação curta por cima do goblin.
+const GX = 9.8, GZ = 6.2;   // longe do toco do cenário (7.4, 5.4), nada na frente dele
+const ALMAS = [[GX - 0.8, GZ - 0.2, 1.5], [GX + 0.8, GZ - 0.3, 1.7], [GX, GZ + 0.6, 2.2]];
+const GOB = (o = {}) => [P('gob', 'goblin', GX, GZ, o.gob || {}), ...ALMAS.map(([x, z, y], k) => S('alma' + k, 'fogo-fatuo', x, z, { y, pose: 'verde', ...(o.almas ? {} : { oculto: true }) }))];
+const VAI = [['davi', 'cogumelo-davi', 1.8, 4.2, { pose: 'grande' }], ['pipo', 'cogumelo-pipo', 2.8, 3.7, {}], ['lili', 'cogumelo-lili', 0.8, 3.7, {}],
+  ['e1', 'cogumelo-comum', 3.6, 4.7, F], ['e2', 'cogumelo-roxo', 2.4, 4.7, F]];
 C.push(cena('Mas alguém, naquela floresta, não tinha dormido.', {
-  cenario: FL, camera: CAM(5.0), momento: 'goblin', elementos: [davi(1.4, 3.0, { pose: 'grande' }), ...GOB()],
-  acoes: [a(0, 'esporos', { alvo: 'davi', cor: 'azul', tamanho: 'flutuando' }), ...ALMAS.map((_, k) => a(0.3 + k * 0.15, 'aparecer', { alvo: 'alma' + k, som: k ? null : 'fantasma' }))],
+  cenario: FL, camera: CAM(3.0), momento: 'goblin', foco16: ['davi', 'gob'],
+  elementos: [...VAI.map(([id, sp, x, z, ex]) => P(id, sp, x, z, ex)), ...GOB()],
+  acoes: [...VAI.map(([id, , x, z], k) => a(0.02 + k * 0.03, 'andar', { alvo: id, para: { x: x - 6.5, z }, durF: 0.9 })),
+    ...ALMAS.map((_, k) => a(0.35 + k * 0.15, 'aparecer', { alvo: 'alma' + k, som: k ? null : 'fantasma' }))],
+  saiDeCena: VAI.map(([id]) => id),
 }));
 C.push(cena('Escondido na moita, um goblin bruxo anotava tudo.', {
-  cenario: FL, camera: PERTO(6.2, 2.0), momento: 'goblin', elementos: [davi(1.4, 3.0, { pose: 'grande' }), ...GOB({ almas: true })],
+  cenario: FL, camera: PERTO(GX, 2.0), momento: 'goblin', foco16: ['gob'], elementos: [...GOB({ almas: true })],
   acoes: [a(0.05, 'trocar', { alvo: 'gob', estado: 'anotando' }), a(0.5, 'pular', { alvo: 'alma1', altura: 0.2, durF: 0.2 })],
 }));
 C.push(cena('"Ele cresceu", sussurrou. E as chamas verdes tremeram em volta dele.', {
-  cenario: FL, camera: PERTO(6.2, 2.0), momento: 'goblin', elementos: [davi(1.4, 3.0, { pose: 'grande' }), ...GOB({ almas: true })],
+  cenario: FL, camera: PERTO(GX, 2.0), momento: 'goblin', foco16: ['gob'], elementos: [...GOB({ almas: true })],
   acoes: [a(0.05, 'falar', { alvo: 'gob', texto: 'Ele cresceu.' }), a(0.45, 'trocar', { alvo: 'gob', estado: 'conjurar', som: 'magia' }), a(0.46, 'flash', { intensidade: 0.35, cor: '#7af0a0' }),
     a(0.5, 'tremer', { intensidade: 0.15, durF: 0.2 })],
 }));
 // votação curta POR CIMA do goblin (regra nova: ≤ 3 s, sem cena própria parada) — opções ainda as do ROTEIRO.md
 C.push(cena('E agora? O Davi vai atrás dos cogumelos da floresta ou procura o Beto na vila? Comenta.', {
-  cenario: FL, camera: PERTO(6.2, 2.0), momento: 'goblin', elementos: [davi(1.4, 3.0, { pose: 'grande' }), ...GOB({ almas: true, gob: { pose: 'rindo' } })],
+  cenario: FL, camera: { ...PERTO(GX - 1.25, 3.8), travado: true }, momento: 'goblin', elementos: [...GOB({ almas: true, gob: { pose: 'rindo' } })],
   acoes: [a(0.02, 'placar', { estilo: 'escolha', opcoes: ['FLORESTA', 'VILA'], icones: ['arvore', 'casa'], cores: ['#3ac860', '#f0a040'], durF: 0.96 }),
     a(0.1, 'pular', { alvo: 'alma0', altura: 0.2, durF: 0.2 }), a(0.5, 'pular', { alvo: 'alma2', altura: 0.2, durF: 0.2 })],
 }));
