@@ -208,7 +208,6 @@ const cabecaTina = (o) => `
   <circle cx="-61" cy="-399" r="4.2" fill="${K}"/><circle cx="-19" cy="-399" r="4.2" fill="${K}"/>
   <circle cx="-64" cy="-404" r="3" fill="#fff"/><circle cx="-22" cy="-404" r="3" fill="#fff"/><circle cx="-58" cy="-396" r="1.4" fill="#fff"/><circle cx="-16" cy="-396" r="1.4" fill="#fff"/>
   <path d="M-73 -403 Q -62 -418 -48 -406 L -46 -410 M-31 -405 Q -18 -418 -5 -404 L -2 -409" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M-68 -390 Q -60 -386 -52 -390 M-26 -390 Q -18 -386 -10 -390" stroke="${K}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
   <path d="M-38 -388 Q -42 -378 -36 -376" fill="none" stroke="#00000040" stroke-width="3" stroke-linecap="round"/>
   <path d="M-54 -365 Q -38 -350 -22 -365 Q -38 -359 -54 -365 Z" fill="#d04a64" stroke="#8a2a3a" stroke-width="2.5" stroke-linejoin="round"/>
   <ellipse cx="-72" cy="-378" rx="10" ry="5" fill="#ff8a8a" opacity="0.4"/><ellipse cx="-4" cy="-378" rx="8" ry="5" fill="#ff8a8a" opacity="0.35"/>`;
@@ -219,18 +218,66 @@ const DENIS = { pele: '#e8b48c', cabelo: '#4a3022', camisa: '#3a5aa8', manga: '#
 // vinheta (escurece as bordas, foco no meio)
 const vinheta = `<defs><radialGradient id="vin" cx="0.45" cy="0.55" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.38"/></radialGradient></defs><rect width="1280" height="720" fill="url(#vin)"/>`;
 
+// ---------------------------------------------------------------- versão "dramática" (referência: thumbs de anime do usuário):
+// céu de pôr do sol em fogo, exército de caçadores em silhueta com tochas, brasas, personagens GRANDES com luz de recorte e título enorme
+function fundoDrama() {
+  let s = fundo();   // aproveita as definições (gradientes, malha)
+  s += `<defs>
+    <linearGradient id="ceuD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c0f3a"/><stop offset="0.38" stop-color="#5a1e5a"/><stop offset="0.62" stop-color="#d8482a"/><stop offset="0.8" stop-color="#ffb040"/>
+    </linearGradient>
+    <radialGradient id="sol" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff2b0"/><stop offset="0.35" stop-color="#ffb040" stop-opacity="0.9"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fogo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffe08a"/><stop offset="0.5" stop-color="#ff7a2a" stop-opacity="0.7"/><stop offset="1" stop-color="#ff4a1a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="chaoD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a3a"/><stop offset="1" stop-color="#140c1c"/></linearGradient>
+    <filter id="brilho" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#ffb040" flood-opacity="0.9"/></filter>
+    <filter id="brilhoAzul" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#6ad0ff" flood-opacity="0.95"/></filter>
+    <filter id="sombraT" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="4" flood-color="#000" flood-opacity="0.8"/></filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#ceuD)"/>
+  <circle cx="820" cy="430" r="260" fill="url(#sol)"/>`;
+  // árvores em silhueta no horizonte
+  for (const [x, h, r] of [[40, 300, 110], [210, 260, 90], [1180, 320, 120], [1010, 250, 80], [560, 230, 70]])
+    s += `<rect x="${x - 12}" y="${560 - h + r}" width="24" height="${h}" fill="#1a0e24"/><circle cx="${x}" cy="${560 - h + r}" r="${r}" fill="#1a0e24"/><circle cx="${x - r * 0.6}" cy="${560 - h + r * 1.4}" r="${r * 0.7}" fill="#1a0e24"/><circle cx="${x + r * 0.6}" cy="${560 - h + r * 1.3}" r="${r * 0.75}" fill="#1a0e24"/>`;
+  // morro onde está o exército de caçadores
+  s += `<path d="M0 560 Q 300 500 640 520 T 1280 500 V720 H0 Z" fill="#2a1530"/>`;
+  // exército: silhuetas com redes, lanças e tochas
+  const sil = [];
+  for (let k = 0; k < 26; k++) { const x = 380 + k * 34 + (k % 3) * 9, y = 532 - (k % 4) * 6 + Math.abs(k - 13) * 0.6, sc = 0.55 + (k % 5) * 0.05; sil.push([x, y, sc, k % 4]); }
+  for (const [x, y, sc, t] of sil) {
+    s += `<g transform="translate(${x} ${y}) scale(${sc})"><circle cx="0" cy="-92" r="15" fill="#120818"/><path d="M-18 -78 L18 -78 L22 -20 L-22 -20 Z" fill="#120818"/><rect x="-16" y="-22" width="12" height="24" fill="#120818"/><rect x="4" y="-22" width="12" height="24" fill="#120818"/>`;
+    if (t === 0) s += `<line x1="16" y1="-60" x2="40" y2="-150" stroke="#120818" stroke-width="5"/><ellipse cx="44" cy="-166" rx="18" ry="10" fill="none" stroke="#120818" stroke-width="5"/>`;
+    if (t === 1) s += `<line x1="16" y1="-50" x2="24" y2="-160" stroke="#120818" stroke-width="5"/><path d="M18 -160 L24 -180 L30 -160 Z" fill="#120818"/>`;
+    if (t === 2) s += `<line x1="14" y1="-50" x2="26" y2="-130" stroke="#120818" stroke-width="6"/><circle cx="27" cy="-140" r="26" fill="url(#fogo)"/><path d="M27 -158 Q 36 -140 27 -128 Q 18 -140 27 -158 Z" fill="#ffd060"/>`;
+    s += `<path d="M-15 -104 Q 0 -112 15 -104" stroke="#ff8a3a" stroke-width="3" fill="none" opacity="0.8"/></g>`;
+  }
+  // chão da frente escuro (trilha da floresta)
+  s += `<path d="M0 600 Q 400 570 760 590 T 1280 600 V720 H0 Z" fill="url(#chaoD)"/>`;
+  // brasas voando
+  let r = 9; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 70; k++) { const x = rnd() * 1280, y = 120 + rnd() * 560, t = 1.5 + rnd() * 3.5; s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${t.toFixed(1)}" fill="${rnd() > 0.5 ? '#ffb040' : '#ff6a2a'}" opacity="${(0.5 + rnd() * 0.5).toFixed(2)}"/>`; }
+  return s;
+}
+// luz de recorte laranja (contra a luz do pôr do sol) por cima de um grupo: um traço claro na borda direita
+const recorte = (conteudo, filtro) => `<g filter="url(#${filtro})">${conteudo}</g>`;
+function tituloDrama() {
+  return `<g font-family="Bangers" filter="url(#sombraT)">
+    <g transform="rotate(-4 40 70)">
+      <rect x="36" y="22" width="300" height="58" rx="29" fill="#ffd83a" stroke="#1a0e1a" stroke-width="6"/>
+      <text x="186" y="66" font-size="44" text-anchor="middle" letter-spacing="2" fill="#1a0e1a">EPISÓDIO 1</text>
+      <text x="40" y="170" font-size="108" letter-spacing="3" fill="#fff" stroke="#1a0e1a" stroke-width="22" stroke-linejoin="round" paint-order="stroke">REENCARNEI COMO</text>
+      <text x="40" y="300" font-size="160" letter-spacing="4" fill="url(#titulo)" stroke="#1a0e1a" stroke-width="26" stroke-linejoin="round" paint-order="stroke">COGUMELO</text>
+    </g>
+  </g>`;
+}
+const TINA_D = { ...TINA, escCabeca: 1.3, mao: [-150, -300], maoTras: [70, -540], cotoveloTras: [80, -430] };
+
 const svg = document.getElementById('t');
-svg.innerHTML = fundo()
-  // a Tina (rede erguida para trás, pronta para jogar)
-  + pessoa(1060, 705, 0.92, TINA)
-  + rede(1060 + 0.92 * 60, 705 + 0.92 * -520, 1185, 110, 70, 30, 30, 0, 100)
-  // o Davi correndo, e o Brutos com a rede descendo em cima dele
-  + velocidade()
-  + davi(320, 650, 1.0)
-  + pessoa(800, 735, 0.92, BRUTOS)
-  + rede(800 + 0.92 * -150, 735 + 0.92 * -300, 470, 250, 160, 62, -14, -10, 170)
-  + vinheta
-  + titulo();
+svg.innerHTML = fundoDrama()
+  // a Tina grande, da cintura para cima, rede erguida, com o brilho do pôr do sol em volta
+  + recorte(pessoa(1075, 1010, 1.5, TINA_D) + rede(1075 + 1.5 * 70, 1010 + 1.5 * -540, 1190, 40, 90, 38, 30, 0, 120), 'brilho')
+  // o Davi enorme, apavorado, com o brilho azul do espirro
+  + recorte(davi(400, 695, 1.5), 'brilhoAzul')
+  + tituloDrama();
 document.fonts.ready.then(() => { window.pronto = true; });
 </script>
 </body></html>
