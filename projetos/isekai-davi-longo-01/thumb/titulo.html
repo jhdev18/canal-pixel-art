@@ -1,17 +1,22 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:B;src:url(bangers.ttf)}
 body{margin:0;background:#000}
-#t{position:relative;width:1280px;height:720px;overflow:hidden;font-family:B;letter-spacing:2px}
-#t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.l{position:absolute;left:34px;transform:rotate(-4deg);transform-origin:left;white-space:nowrap;
- paint-order:stroke fill;-webkit-text-stroke:16px #1a0e22;filter:drop-shadow(0 8px 0 rgba(0,0,0,.55))}
-#a{top:22px;font-size:92px;color:#fff}
-#b{top:100px;font-size:158px;background:linear-gradient(#fff36b,#ffc21a 55%,#ff8a00);-webkit-background-clip:text;color:transparent;
- -webkit-text-stroke:0;filter:none}
-#b2{top:100px;font-size:158px;color:#1a0e22;-webkit-text-stroke:18px #1a0e22;filter:drop-shadow(0 9px 0 rgba(0,0,0,.55))}
-#f{position:absolute;left:360px;bottom:14px;background:#d8262c;color:#fff;font-size:40px;padding:4px 22px 0;border:6px solid #1a0e22;
- border-radius:12px;transform:rotate(-3deg);box-shadow:0 7px 0 rgba(0,0,0,.5)}
+#t{position:relative;width:1280px;height:720px;overflow:hidden}
+#t img,#t svg{position:absolute;inset:0;width:100%;height:100%}
+#t img{object-fit:cover}
 </style></head><body><div id="t"><img src="arte.webp">
-<div class="l" id="a">REENCARNEI COMO</div><div class="l" id="b2">COGUMELO</div><div class="l" id="b">COGUMELO</div>
-<div id="f">E TODO HERÓI QUER ME PEGAR!</div></div>
+<svg viewBox="0 0 1280 720" font-family="B" letter-spacing="3">
+<defs>
+ <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff36b"/><stop offset=".55" stop-color="#ffc21a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+ <filter id="sb" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="0" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<g transform="rotate(-4 40 200)" filter="url(#sb)" stroke="#1a0e22" stroke-linejoin="round" paint-order="stroke fill">
+ <text x="40" y="112" font-size="94" fill="#fff" stroke-width="16">REENCARNEI COMO</text>
+ <text x="36" y="250" font-size="160" fill="url(#ouro)" stroke-width="20">COGUMELO</text>
+</g>
+<g transform="rotate(-3 610 670)" filter="url(#sb)">
+ <rect x="336" y="636" width="552" height="62" rx="12" fill="#d8262c" stroke="#1a0e22" stroke-width="6"/>
+ <text x="612" y="684" font-size="40" fill="#fff" text-anchor="middle">E TODO HERÓI QUER ME PEGAR!</text>
+</g>
+</svg></div>
 <script>document.fonts.ready.then(()=>window.pronto=true)</script></body></html>
