@@ -1017,7 +1017,7 @@
      "personagem": "cogumelo-davi",
      "x": 0,
      "z": 3,
-     "pose": "deitado"
+     "pose": "reverencia"
     },
     {
      "id": "pas",
@@ -1031,14 +1031,15 @@
     {
      "tipo": "trocar",
      "alvo": "davi",
-     "estado": "deitado-acordando",
-     "inicio": 1.28
+     "estado": "parado",
+     "inicio": 1.42
     },
     {
-     "tipo": "trocar",
+     "tipo": "pular",
      "alvo": "davi",
-     "estado": "parado",
-     "inicio": 2.26
+     "altura": 0.15,
+     "inicio": 1.56,
+     "duracao": 0.34
     },
     {
      "tipo": "trocar",
@@ -1829,7 +1830,7 @@
     {
      "tipo": "trocar",
      "alvo": "davi",
-     "estado": "caido-lado",
+     "estado": "tremendo",
      "som": "puf",
      "inicio": 2.69
     },
@@ -1864,7 +1865,7 @@
      "personagem": "cogumelo-davi",
      "x": -2.6,
      "z": 3,
-     "pose": "caido-lado"
+     "pose": "tremendo"
     },
     {
      "id": "lili",
@@ -2048,7 +2049,7 @@
     {
      "tipo": "trocar",
      "alvo": "pipo",
-     "estado": "desmaiado",
+     "estado": "dormindo",
      "som": "puf",
      "inicio": 3.87
     },
@@ -2108,7 +2109,7 @@
      "personagem": "cogumelo-pipo",
      "x": 1,
      "z": 3.4,
-     "pose": "desmaiado"
+     "pose": "dormindo"
     },
     {
      "id": "toco",
@@ -3171,7 +3172,11 @@
      "v1"
     ]
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "E todo herói da vila começava igual.",
@@ -3272,7 +3277,11 @@
      "y": 2.6
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "Uma espada, uma rede e uma missão: capturar cogumelos.",
@@ -3338,7 +3347,11 @@
      "zoom": 2
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "Cada cogumelo capturado valia XP. E XP deixava o herói mais forte.",
@@ -3442,7 +3455,11 @@
      "y": 2.6
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "O Brutos dizia que já tinha capturado trezentos.",
@@ -3529,7 +3546,11 @@
      "zoom": 2
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "A Tina dizia que eram trinta. E que dez eram pedras.",
@@ -3640,7 +3661,11 @@
      "y": 2.6
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "E aí tinha o Beto.",
@@ -3744,7 +3769,11 @@
      "y": 2.6
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "O Beto queria ser herói desde os seis anos.",
@@ -3854,7 +3883,11 @@
      "y": 2.6
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "Não tinha espada. Só uma rede com um buraco no meio.",
@@ -3975,7 +4008,11 @@
      "brutos"
     ]
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "E o único bicho que ele já tinha pegado, ele soltou para dar pão.",
@@ -4093,7 +4130,11 @@
      "brutos"
     ]
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "Zero de XP. Na guilda, ele era a piada da semana. Todas as semanas.",
@@ -4223,7 +4264,11 @@
      "y": 2.6
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "E o Dênis avisou: \"Se não trouxer um cogumelo até domingo, está fora.\"",
@@ -4340,7 +4385,11 @@
      "y": 2.6
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "Era a última chance dele.",
@@ -4450,7 +4499,11 @@
      "brutos"
     ]
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "Naquela noite, um encapuzado entrou na taverna.",
@@ -10760,7 +10813,7 @@
     {
      "tipo": "trocar",
      "alvo": "davi",
-     "estado": "caido-lado",
+     "estado": "tremendo",
      "som": "dano",
      "inicio": 0.92
     },
@@ -10827,7 +10880,7 @@
      "personagem": "cogumelo-davi",
      "x": 2.4,
      "z": 3,
-     "pose": "caido-lado"
+     "pose": "tremendo"
     },
     {
      "id": "lili",
@@ -21946,7 +21999,11 @@
      "zoom": 2
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "Não costurou.",
@@ -22007,7 +22064,11 @@
      "zoom": 2
     }
    },
-   "transicao": "corte"
+   "transicao": "corte",
+   "remover": [
+    "tocha1",
+    "tocha2"
+   ]
   },
   {
    "narracaoTexto": "Mas alguém, naquela floresta, não tinha dormido.",
