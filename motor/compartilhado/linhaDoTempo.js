@@ -140,8 +140,10 @@ export function resolverRoteiro(roteiro, narracoes = new Map(), opcoes = {}) {
     // PROTÓTIPO (isekai): "golpe" gira a espada de quem ataca (elemento espada-heroi "sobre" ele) por ~0,25 s e volta a ficar de pé
     for (const g of cena.acoes.filter((x) => x.tipo === 'golpe' && x.alvo)) {
       for (const esp of cena.elementos.filter((e) => e.sprite === 'espada-heroi' && (e.sobre?.id ?? e.sobre) === g.alvo)) {
-        cena.acoes.push({ tipo: 'trocar', alvo: esp.id, estado: g.direcao === 'esquerda' ? 'golpe-esq' : 'golpe-dir', inicio: g.inicio, duracao: 0, auto: true },
-          { tipo: 'trocar', alvo: esp.id, estado: 'parado', inicio: +(g.inicio + 0.25).toFixed(3), duracao: 0, auto: true });
+        // a espada levanta um pouco antes e chega embaixo junto com o arco do golpe (4 quadros a 18 fps ≈ 0,22 s), fica embaixo e volta
+        const ini = Math.max(0, +(g.inicio - 0.11).toFixed(3));
+        cena.acoes.push({ tipo: 'trocar', alvo: esp.id, estado: g.direcao === 'esquerda' ? 'golpe-esq' : 'golpe-dir', inicio: ini, duracao: 0, auto: true },
+          { tipo: 'trocar', alvo: esp.id, estado: 'parado', inicio: +(g.inicio + 0.3).toFixed(3), duracao: 0, auto: true });
       }
     }
     // Elementos que "aparecem" começam ocultos.

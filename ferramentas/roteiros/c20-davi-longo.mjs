@@ -447,7 +447,7 @@ C.push(cena('Menos um chapéu.', {
 // o herói anda até o lado do cogumelo (à direita, mesma faixa), golpeia para a esquerda e o cogumelo pula pela frente dele para dentro da rede (virado para a esquerda, a rede fica do lado direito)
 // da fila, desce primeiro na profundidade (a própria coluna) e depois vai de lado até o alvo: ninguém atravessa a fila
 const PEGA = (h, f, ir = 0.14, alvo = ALVO[h], daFila = alvo === ALVO[h]) => [...(daFila ? [a(f, 'andar', { alvo: h, para: { x: FILA_H[h][0], z: alvo[2] }, durF: ir / 2 })] : []), a(daFila ? f + ir / 2 : f, 'andar', { alvo: h, para: { x: alvo[1], z: alvo[2] }, durF: daFila ? ir / 2 : ir }), a(f + ir + 0.01, 'golpe', { alvo: h, direcao: 'esquerda' }),
-  a(f + ir + 0.03, 'pular', { alvo: alvo[0], som: null, ...(daFila ? { altura: 0.5, para: { x: alvo[1] + 0.4, z: alvo[2] + (alvo[4] ?? -0.4) }, durF: 0.07 } : { altura: 0.35, durF: 0.08 }) }), a(f + ir + 0.1, 'sumir', { alvo: alvo[0], som: null }), a(f + ir + 0.1, 'trocar', { alvo: 'r-' + h, estado: alvo[3], som: 'item' })];
+  a(f + ir + 0.03, 'pular', { alvo: alvo[0], som: null, altura: 0.8, para: { x: alvo[1] + 0.4, z: alvo[2] + (alvo[4] ?? -0.4) }, durF: 0.07 }), a(f + ir + 0.1, 'sumir', { alvo: alvo[0], som: null }), a(f + ir + 0.1, 'trocar', { alvo: 'r-' + h, estado: alvo[3], som: 'item' })];
 const POS64 = { ...FILA_H, h4: DEPOIS_PEGA.h4 };
 // 64. o primeiro: o h4 desce até o cogumelo perto da pedra
 C.push(cena('Primeiro, foi um cogumelo perto da pedra.', {
@@ -515,7 +515,7 @@ C.push(cena('Em volta, os cogumelos corriam para todo lado.', {
   saiDeCena: ['c1', 'c2'],
 }));
 const SEMC = ['c1', 'c2'];
-const BRP = [4.0, 4.6];   // o Brutos atrás do Pipo
+const BRP = [4.4, 4.0];   // o Brutos ao lado do Pipo (à direita, na mesma faixa)
 // 74. o Davi também. Bem devagar
 C.push(cena('O Davi também. Bem devagar.', {
   cenario: FL, camera: PERTO(0.6, 1.6), momento: 'caca', foco16: ['davi'], elementos: CACA2({ sem: SEMC, pos: { brutos: BRP } }),
@@ -534,7 +534,7 @@ C.push(cena('O Davi entrou na frente. De novo.', {
 // 77. o Brutos passa por cima dele e leva o Pipo (rede roxa)
 C.push(cena('O Brutos só passou por cima dele e levou o Pipo.', {
   cenario: FL, camera: CAM(3.0), momento: 'caca', foco16: ['brutos', 'pipo', 'davi'], elementos: CACA2({ sem: SEMC, pos: { brutos: BRP }, redes: { brutos: 'vazia' }, dx: 2.4 }),
-  acoes: [a(0.2, 'trocar', { alvo: 'davi', estado: 'caindo-lado', som: 'dano' }), ...PEGA('brutos', 0.4, 0.06, ['pipo', 4.0, 4.6, 'roxo'])],
+  acoes: [a(0.2, 'trocar', { alvo: 'davi', estado: 'caindo-lado', som: 'dano' }), ...PEGA('brutos', 0.4, 0.06, ['pipo', 4.4, 4.0, 'roxo', 0.4])],
   saiDeCena: ['pipo'],
 }));
 const POS_PIPO = (o = {}) => CACA2({ sem: [...SEMC, 'pipo', ...(o.sem || [])], pos: { brutos: BRP, ...(o.pos || {}) }, redes: { brutos: 'roxo', ...(o.redes || {}) }, dx: o.dx ?? 2.4, ...o });
@@ -583,16 +583,16 @@ C.push(cena('Quase ninguém.', {
 // a Lili sai correndo pela frente, para a direita (longe do Davi); a Tina vai atrás dela
 C.push(cena('A Lili saiu correndo para o lado contrário.', {
   cenario: FL, camera: CAM(1.6), momento: 'caca', foco16: ['lili', 'tina', 'davi'], elementos: ESC({ pos: P2, lili: {} }).map(TN(3.2, 2.4)),
-  acoes: [a(0.05, 'correr', { alvo: 'lili', para: { x: 2.6, z: 0.6 }, durF: 0.6 }), a(0.3, 'andar', { alvo: 'tina', para: { x: 3.0, z: 1.4 }, durF: 0.4 })],
+  acoes: [a(0.05, 'correr', { alvo: 'lili', para: { x: 2.6, z: 0.6 }, durF: 0.6 }), a(0.3, 'andar', { alvo: 'tina', para: { x: 4.0, z: 1.0 }, durF: 0.4 })],
 }));
 const LILI_F = (e) => (e.id === 'lili' ? { ...e, x: 2.6, z: 0.6 } : e);
 C.push(cena('Ela foi pega no lugar dele.', {
-  cenario: FL, camera: CAM(1.8), momento: 'caca', foco16: ['lili', 'tina', 'davi'], elementos: ESC({ pos: P2, lili: {}, redes: { tina: 'vazia' } }).map(TN(3.0, 1.4)).map(LILI_F),
-  acoes: [...PEGA('tina', 0.1, 0.06, ['lili', 3.0, 1.0, 'verde']), a(0.6, 'expressao', { alvo: 'davi', rosto: 'chorando', durF: 0.4 })],
+  cenario: FL, camera: CAM(1.8), momento: 'caca', foco16: ['lili', 'tina', 'davi'], elementos: ESC({ pos: P2, lili: {}, redes: { tina: 'vazia' } }).map(TN(4.0, 1.0)).map(LILI_F),
+  acoes: [...PEGA('tina', 0.1, 0.06, ['lili', 4.0, 0.6, 'verde', -0.4]), a(0.6, 'expressao', { alvo: 'davi', rosto: 'chorando', durF: 0.4 })],
   saiDeCena: ['lili'],
 }));
 // 88. as redes cheias; a floresta vazia (só o Davi atrás da moita e os heróis)
-const POS_FIM = { ...DEPOIS_PEGA, brutos: BRP, h5: [12.2, 4.4], tina: [3.0, 1.0] };
+const POS_FIM = { ...DEPOIS_PEGA, brutos: BRP, h5: [12.2, 4.4], tina: [4.0, 0.6] };
 const SO_DAVI = (o = {}) => [davi(ESC_D[0], ESC_D[1], o.davi || {}), PEDRA(), MOITA2(), MOITA3(), ...HERS({ ...POS_FIM, ...(o.pos || {}) }, { ...CHEIAS, brutos: 'roxo', tina: 'verde', ...(o.redes || {}) })];
 C.push(cena('Em menos de um minuto, a floresta estava vazia.', {
   cenario: FL, camera: CAM(2.4), momento: 'caca', elementos: SO_DAVI(),
@@ -628,7 +628,7 @@ C.push(cena('"Esse é grande demais", disse o Dênis. "Tem que pegar antes que c
 }));
 const C2 = (o = {}) => CIRCULO({ dx: DX, ...o, pos: { denis: DEN_PERTO, ...(o.pos || {}) } });
 C.push(cena('A espada desceu, e o chapéu voou longe, floresta adentro.', {
-  cenario: FL, camera: CAM(-0.6), momento: 'circulo', elementos: [...C2({ davi: { pose: 'tremendo' } }), S('chapeu', 'chapeu-davi', DX, D[1], { oculto: true, y: 0.94 })],
+  cenario: FL, camera: PERTO(DX + 0.6, 1.6), momento: 'circulo', foco16: ['davi', 'denis'], elementos: [...C2({ davi: { pose: 'tremendo' } }), S('chapeu', 'chapeu-davi', DX, D[1], { oculto: true, y: 0.94 })],
   acoes: [a(0.2, 'golpe', { alvo: 'denis', direcao: 'esquerda' }), a(0.22, 'trocar', { alvo: 'davi', estado: 'sem-chapeu-tremendo', som: 'dano' }), a(0.22, 'aparecer', { alvo: 'chapeu', som: null }),
     a(0.22, 'pular', { alvo: 'chapeu', para: [-9, 3], altura: 2.4, durF: 0.6 }), a(0.24, 'tremer', { intensidade: 0.35, durF: 0.1 }), a(0.24, 'flash', { intensidade: 0.4 })],
   saiDeCena: ['chapeu'],

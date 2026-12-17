@@ -392,21 +392,24 @@ function deitado(preset) {
 // espada curta de ferro (vai na mão do herói com "sobre": { id, dx: 0.45, dy: 0.8 }). Todos os estados no mesmo quadro de 40x20,
 // com o cabo no meio-embaixo (a mão): parado = de pé; golpe-dir / golpe-esq = deitada, apontando para o lado do golpe (a ação
 // "golpe" troca sozinha para esse estado por ~0,25 s e volta).
-function espada(estado = 'parado') {
-  const W = 40, H = 20, p = new Pix(W, H), L = '#f0f4fa', M = '#c8ccd8', S = '#8a8e9a', G = '#8a6a3a', g = '#c8a060', C = '#5a3a22';
-  if (estado === 'parado') {
+function espada(estado = 'parado', ang = null) {
+  // quadro 40x40 (antes 40x20: o conteúdo antigo fica nos 20 px de baixo, a mão no mesmo lugar); "ang" = quadro do golpe
+  const W = 40, H = 40, oy = 20, p = new Pix(W, H), L = '#f0f4fa', M = '#c8ccd8', S = '#8a8e9a', G = '#8a6a3a', g = '#c8a060', C = '#5a3a22';
+  if (ang == null) {
     const x0 = 17;
-    p.ret(x0 + 3, 1, 1, 1, L); p.ret(x0 + 2, 2, 3, 10, M); p.ret(x0 + 3, 2, 1, 10, L); p.ret(x0 + 4, 3, 1, 9, S);
-    p.ret(x0, 12, 7, 2, G); p.ret(x0, 12, 7, 1, g); p.ret(x0 + 2, 14, 3, 4, C); p.ret(x0 + 2, 18, 3, 1, g);
-  } else {
-    const d = estado === 'golpe-esq' ? -1 : 1, X = (x) => (d > 0 ? x : W - 1 - x), y = 11;
-    for (let x = 22; x <= 37; x++) { p.set(X(x), y - 1, L); p.set(X(x), y, M); p.set(X(x), y + 1, S); }   // lâmina deitada
-    p.set(X(38), y, L);
-    for (let k = -3; k <= 3; k++) p.set(X(21), y + k, k === -3 ? g : G);                                     // guarda
-    for (let x = 17; x <= 20; x++) { p.set(X(x), y - 1, C); p.set(X(x), y, C); p.set(X(x), y + 1, C); }      // cabo
-    p.set(X(16), y, g);
-    for (const [x, yy] of [[30, y - 3], [34, y - 4], [26, y - 2]]) p.set(X(x), yy, '#ffffff');               // brilho do corte
+    p.ret(x0 + 3, oy + 1, 1, 1, L); p.ret(x0 + 2, oy + 2, 3, 10, M); p.ret(x0 + 3, oy + 2, 1, 10, L); p.ret(x0 + 4, oy + 3, 1, 9, S);
+    p.ret(x0, oy + 12, 7, 2, G); p.ret(x0, oy + 12, 7, 1, g); p.ret(x0 + 2, oy + 14, 3, 4, C); p.ret(x0 + 2, oy + 18, 3, 1, g);
+    return p.contorno('#1e1a24');
   }
+  // golpe: a espada gira em volta da mão (hx, hy); ang em graus (0 = para a frente, -90 = para cima, +30 = para a frente e para baixo)
+  const d = estado === 'golpe-esq' ? -1 : 1, hx = 20, hy = oy + 12, t = (ang * Math.PI) / 180;
+  const ux = Math.cos(t) * d, uy = Math.sin(t), nx = -uy, ny = ux;              // ao longo da lâmina e perpendicular
+  const pt = (r, k, cor) => p.set(Math.round(hx + ux * r + nx * k), Math.round(hy + uy * r + ny * k), cor);
+  for (let r = 4; r <= 17; r += 0.5) { pt(r, -1, L); pt(r, 0, M); pt(r, 1, S); }   // lâmina
+  pt(18, 0, L);
+  for (let k = -3; k <= 3; k += 0.5) pt(3, k, k <= -2.5 ? g : G);                    // guarda
+  for (let r = -1; r <= 2; r += 0.5) { pt(r, -0.5, C); pt(r, 0.5, C); }              // cabo
+  pt(-1.5, 0, g);
   return p.contorno('#1e1a24');
 }
 // PROTÓTIPO (pedido do usuário, 27/11/2026: "capturando e colocando em uma rede"): rede de corda que o herói leva pendurada na mão
@@ -442,7 +445,11 @@ registrarSprites({
   'goblin-mago': () => spriteGoblin(goblinMago),
   ...Object.fromEntries(Object.entries(HEROIS).map(([k, p]) => [k, () => pessoa(p)])),
   ...Object.fromEntries(Object.entries(HEROIS).map(([k, p]) => [k + '-dormindo', () => deitado(p)])),
-  'espada-heroi': () => ({ quadros: [espada(), espada('golpe-dir'), espada('golpe-esq')], anims: { parado: { q: [0] }, 'golpe-dir': { q: [1] }, 'golpe-esq': { q: [2] } }, sombra: false }),
+  'espada-heroi': () => {   // golpe: levanta (-110°), desce em arco (-60°, -15°) e termina para a frente e um pouco para baixo (+15°)
+    const A = [-110, -60, -15, 15], q = [espada()];
+    for (const e of ['golpe-dir', 'golpe-esq']) for (const g of A) q.push(espada(e, g));
+    return { quadros: q, anims: { parado: { q: [0] }, 'golpe-dir': { q: [1, 2, 3, 4], fps: 18, unica: true }, 'golpe-esq': { q: [5, 6, 7, 8], fps: 18, unica: true } }, sombra: false };
+  },
   'rede-heroi': () => ({ quadros: [rede(), rede(0), rede(1), rede(2)], anims: { parado: { q: [0] }, vazia: { q: [0] }, comum: { q: [1] }, roxo: { q: [2] }, verde: { q: [3] } }, sombra: false }),
   'chapeu-davi': () => ({ quadros: [chapeuSolto(false), chapeuSolto(true)], anims: { parado: { q: [0] }, grande: { q: [1] } }, sombra: true }),
 }, { grupo: 'Isekai (o cogumelo Davi)', status: 'protótipo', descricoes: {

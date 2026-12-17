@@ -427,7 +427,7 @@ Uso: `{ "sprite": "nome" }`; estado com `"pose"` ou ação `trocar`.
 | `heroi-aventureiro-dormindo` | 🧪 protótipo | parado | 44×25 |
 | `heroi-aventureira-dormindo` | 🧪 protótipo | parado | 44×25 |
 | `heroi-grandao-dormindo` | 🧪 protótipo | parado | 44×26 |
-| `espada-heroi` | 🧪 protótipo | parado, golpe-dir, golpe-esq | 40×20 |
+| `espada-heroi` | 🧪 protótipo | parado, golpe-dir, golpe-esq | 40×40 |
 | `rede-heroi` | 🧪 protótipo | parado, vazia, comum, roxo, verde | 22×24 |
 | `chapeu-davi` | 🧪 protótipo | parado, grande | 32×16 |
 | `encapuzado` | 🧪 protótipo | parado, falando, apontar, olhos, extrair | 30×52 |

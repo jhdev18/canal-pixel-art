@@ -144,7 +144,7 @@ export async function conferir(nome) {
     const corpos = c.elementos.filter((e) => e.sprite && !e.sobre && !e.oculto !== undefined && tam(e.sprite) && (ehPessoa(e, tam) || mexe.has(e.id)) && !tam(e.sprite).iso);
     const ja = new Set();
     for (let t = 0; t < c.duracao; t += 0.25) {
-      const st = corpos.map((e) => ({ e, s: estadoElemento(c, e, t) })).filter(({ s }) => s.visivel && (s.yBase ?? 0) < 0.5);
+      const st = corpos.map((e) => ({ e, s: estadoElemento(c, e, t) })).filter(({ s }) => s.visivel && (s.yBase ?? 0) < 0.5 && (s.alturaPulo ?? 0) < 0.3);   // no alto do pulo passa por cima
       for (let i = 0; i < st.length; i++) for (let j = i + 1; j < st.length; j++) {
         const A = st[i], B = st[j];
         if (!mexe.has(A.e.id) && !mexe.has(B.e.id)) continue;             // dois parados juntos = posição de propósito
