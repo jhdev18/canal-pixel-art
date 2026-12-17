@@ -116,8 +116,8 @@ const TOCO = () => S('toco', 'toco-musgo', 1.0, 4.0);
 const PEDRA = () => S('pedra', 'pedra-musgo', 3.4, 3.2);
 // 11. ele abre os olhos no chão da floresta
 C.push(cena('Ele abriu os olhos no chão de uma floresta.', {
-  cenario: FL, transicao: 'branco', camera: PERTO(0), momento: 'acorda', elementos: [davi(0, 3, { pose: 'reverencia' }), S('pas', 'passarinho', 2.4, 4.6, { pose: 'parado' })],
-  acoes: [a(0.4, 'trocar', { alvo: 'davi', estado: 'parado' }), a(0.45, 'pular', { alvo: 'davi', altura: 0.15, durF: 0.12 }), a(0.6, 'trocar', { alvo: 'pas', estado: 'voando' }),
+  cenario: FL, transicao: 'branco', camera: PERTO(0), momento: 'acorda', elementos: [davi(0, 3, { pose: 'deitado' }), S('pas', 'passarinho', 2.4, 4.6, { pose: 'parado' })],
+  acoes: [a(0.35, 'trocar', { alvo: 'davi', estado: 'deitado-acordando' }), a(0.7, 'trocar', { alvo: 'davi', estado: 'parado' }), a(0.6, 'trocar', { alvo: 'pas', estado: 'voando' }),
     a(0.62, 'mover', { alvo: 'pas', para: [6, 2], durF: 0.38 })],
 }));
 // 12. tenta coçar a cabeça
@@ -184,14 +184,14 @@ C.push(cena('Todo mundo sumiu atrás do toco. Menos o chapéu do Davi.', {
 C.push(cena('Ele tentou deitar o chapéu. Rolou toco abaixo.', {
   cenario: FL, camera: CAM(1.4), momento: 'dia1', foco16: ['davi', 'lili', 'pipo'], elementos: ATRAS(),
   acoes: [a(0.1, 'trocar', { alvo: 'davi', estado: 'rolando' }), a(0.45, 'pular', { alvo: 'davi', para: { x: 1.4, z: 2.6 }, altura: 0.3, durF: 0.14 }), a(0.6, 'pular', { alvo: 'davi', para: { x: -2.6, z: 3.0 }, altura: 0.3, durF: 0.18 }),
-    a(0.8, 'trocar', { alvo: 'davi', estado: 'tremendo', som: 'puf' }), a(0.84, 'emocao', { alvo: 'pipo', icone: '!' })],
+    a(0.8, 'trocar', { alvo: 'davi', estado: 'caindo-lado', som: 'puf' }), a(0.84, 'emocao', { alvo: 'pipo', icone: '!' })],
 }));
 // depois do rolo: o Davi caído na frente, à esquerda; a Lili e o Pipo saem de trás das peças (cada um na sua coluna)
 const DEPOIS_TOCO = (o = {}) => [davi(-2.6, 3.0, o.davi || {}), lili(-0.6, 3.4, o.lili || {}), pipo(1.0, 3.4, o.pipo || {}), ...ESCONDE(), PEDRA()];
 // 23. a Lili sai de trás da moita batendo o pé
 C.push(cena('"Com esse chapéu, você não esconde nem a sombra."', {
   cenario: FL, camera: CAM(1.6), momento: 'dia1',
-  elementos: [davi(-2.6, 3.0, { pose: 'tremendo' }), lili(0.1, 4.3, { pose: 'batendo-pe' }), pipo(2.6, 3.8, { pose: 'abaixado' }), ...ESCONDE(), PEDRA()],
+  elementos: [davi(-2.6, 3.0, { pose: 'caido-lado' }), lili(0.1, 4.3, { pose: 'batendo-pe' }), pipo(2.6, 3.8, { pose: 'abaixado' }), ...ESCONDE(), PEDRA()],
   acoes: [a(0.02, 'pular', { alvo: 'lili', para: { x: -0.6, z: 3.4 }, altura: 0.3, durF: 0.15 }), a(0.12, 'falar', { alvo: 'lili', texto: 'Com esse chapéu, você não esconde nem a sombra.' }),
     a(0.2, 'pular', { alvo: 'pipo', para: { x: 1.0, z: 3.4 }, altura: 0.25, durF: 0.15 }), a(0.5, 'trocar', { alvo: 'davi', estado: 'parado' }),
     a(0.6, 'pular', { alvo: 'davi', altura: 0.2, durF: 0.12 }), a(0.8, 'pular', { alvo: 'lili', altura: 0.15, durF: 0.1 })],
@@ -199,12 +199,12 @@ C.push(cena('"Com esse chapéu, você não esconde nem a sombra."', {
 // 24. "Eu era humano!" — a Lili ri, o Pipo desmaia
 C.push(cena('O Davi tentou explicar que era humano. A Lili riu. O Pipo desmaiou.', {
   cenario: FL, camera: CAM(1.6), momento: 'dia1', elementos: DEPOIS_TOCO(),
-  acoes: [a(0.05, 'falar', { alvo: 'davi', texto: 'Eu era humano!' }), a(0.1, 'pular', { alvo: 'davi', altura: 0.3, durF: 0.15 }), a(0.3, 'pular', { alvo: 'davi', altura: 0.3, durF: 0.15 }), a(0.55, 'expressao', { alvo: 'lili', rosto: 'rindo', durF: 0.4 }), a(0.82, 'trocar', { alvo: 'pipo', estado: 'dormindo', som: 'puf' })],
+  acoes: [a(0.05, 'falar', { alvo: 'davi', texto: 'Eu era humano!' }), a(0.1, 'pular', { alvo: 'davi', altura: 0.3, durF: 0.15 }), a(0.3, 'pular', { alvo: 'davi', altura: 0.3, durF: 0.15 }), a(0.55, 'expressao', { alvo: 'lili', rosto: 'rindo', durF: 0.4 }), a(0.82, 'trocar', { alvo: 'pipo', estado: 'desmaiando', som: 'puf' })],
 }));
 // 25. a folha seca vira terra e broto (a Lili vai até a folha, na frente de todos)
 C.push(cena('Ali, os cogumelos cuidavam da floresta: onde tinha folha morta, nascia planta nova.', {
   cenario: FL, camera: PERTO(-1.4, 1.5), momento: 'dia1', foco16: ['lili'],
-  elementos: [...DEPOIS_TOCO({ pipo: { pose: 'dormindo' } }), S('folha', 'folha-seca', -2.6, 1.4, { pose: 'seca' })],
+  elementos: [...DEPOIS_TOCO({ pipo: { pose: 'desmaiado' } }), S('folha', 'folha-seca', -2.6, 1.4, { pose: 'seca' })],
   acoes: [a(0.05, 'andar', { alvo: 'lili', para: { x: -2.0, z: 1.8 }, durF: 0.35 }), a(0.45, 'trocar', { alvo: 'folha', estado: 'virando' }), a(0.47, 'expressao', { alvo: 'lili', rosto: 'feliz', durF: 0.35 }), a(0.85, 'emocao', { alvo: 'lili', icone: 'coracao' })],
 }));
 // 26. sol forte: o Pipo empurra a folha larga até o Davi
@@ -534,13 +534,13 @@ C.push(cena('O Davi entrou na frente. De novo.', {
 // 77. o Brutos passa por cima dele e leva o Pipo (rede roxa)
 C.push(cena('O Brutos só passou por cima dele e levou o Pipo.', {
   cenario: FL, camera: CAM(3.0), momento: 'caca', foco16: ['brutos', 'pipo', 'davi'], elementos: CACA2({ sem: SEMC, pos: { brutos: BRP }, redes: { brutos: 'vazia' }, dx: 2.4 }),
-  acoes: [a(0.2, 'trocar', { alvo: 'davi', estado: 'tremendo', som: 'dano' }), ...PEGA('brutos', 0.4, 0.06, ['pipo', 4.0, 4.6, 'roxo'])],
+  acoes: [a(0.2, 'trocar', { alvo: 'davi', estado: 'caindo-lado', som: 'dano' }), ...PEGA('brutos', 0.4, 0.06, ['pipo', 4.0, 4.6, 'roxo'])],
   saiDeCena: ['pipo'],
 }));
 const POS_PIPO = (o = {}) => CACA2({ sem: [...SEMC, 'pipo', ...(o.sem || [])], pos: { brutos: BRP, ...(o.pos || {}) }, redes: { brutos: 'roxo', ...(o.redes || {}) }, dx: o.dx ?? 2.4, ...o });
 // 78. o Davi caído
 C.push(cena('O Davi nunca tinha se sentido tão pequeno.', {
-  cenario: FL, camera: PERTO(2.4, 1.5), momento: 'caca', foco16: ['davi'], elementos: POS_PIPO({ davi: { pose: 'tremendo' } }),
+  cenario: FL, camera: PERTO(2.4, 1.5), momento: 'caca', foco16: ['davi'], elementos: POS_PIPO({ davi: { pose: 'caido-lado' } }),
   acoes: [a(0.4, 'trocar', { alvo: 'davi', estado: 'parado' }), a(0.5, 'expressao', { alvo: 'davi', rosto: 'triste', durF: 0.5 })],
 }));
 // 79–87: duas moitas na frente, à esquerda; a Lili puxa o Davi e os dois se escondem atrás delas (mesma coluna, um pouco mais fundo)

@@ -1014,7 +1014,7 @@
      "personagem": "cogumelo-davi",
      "x": 0,
      "z": 3,
-     "pose": "reverencia"
+     "pose": "deitado"
     },
     {
      "id": "pas",
@@ -1028,15 +1028,14 @@
     {
      "tipo": "trocar",
      "alvo": "davi",
-     "estado": "parado",
-     "inicio": 1.42
+     "estado": "deitado-acordando",
+     "inicio": 1.28
     },
     {
-     "tipo": "pular",
+     "tipo": "trocar",
      "alvo": "davi",
-     "altura": 0.15,
-     "inicio": 1.56,
-     "duracao": 0.34
+     "estado": "parado",
+     "inicio": 2.26
     },
     {
      "tipo": "trocar",
@@ -1827,7 +1826,7 @@
     {
      "tipo": "trocar",
      "alvo": "davi",
-     "estado": "tremendo",
+     "estado": "caindo-lado",
      "som": "puf",
      "inicio": 2.69
     },
@@ -1862,7 +1861,7 @@
      "personagem": "cogumelo-davi",
      "x": -2.6,
      "z": 3,
-     "pose": "tremendo"
+     "pose": "caido-lado"
     },
     {
      "id": "lili",
@@ -2046,7 +2045,7 @@
     {
      "tipo": "trocar",
      "alvo": "pipo",
-     "estado": "dormindo",
+     "estado": "desmaiando",
      "som": "puf",
      "inicio": 3.87
     },
@@ -2106,7 +2105,7 @@
      "personagem": "cogumelo-pipo",
      "x": 1,
      "z": 3.4,
-     "pose": "dormindo"
+     "pose": "desmaiado"
     },
     {
      "id": "toco",
@@ -10810,7 +10809,7 @@
     {
      "tipo": "trocar",
      "alvo": "davi",
-     "estado": "tremendo",
+     "estado": "caindo-lado",
      "som": "dano",
      "inicio": 0.92
     },
@@ -10877,7 +10876,7 @@
      "personagem": "cogumelo-davi",
      "x": 2.4,
      "z": 3,
-     "pose": "tremendo"
+     "pose": "caido-lado"
     },
     {
      "id": "lili",

@@ -9,7 +9,7 @@ import { registrarSprites } from '../sprites.js';
 import { adicionarExpressoes } from '../expressoes.js';
 import { pessoaComSentado as pessoa } from './moradores.js';
 import { desenharTexto, larguraTexto } from '../fonte.js';
-import { deitar } from './isekai.js';
+import { deitar, deitarComRosto, inclinar } from './isekai.js';
 
 const K = '#2a1a1a';
 const VERDE = ['#c8ffd8', '#7af0a0', '#2ec870'];
@@ -171,6 +171,7 @@ function rostoMini(p, cx, cy, e, quem) {   // cy = linha dos olhos; olhos 2x2 em
   const sobr = (pts) => pts.forEach(([x, y]) => set(x, y, K));
   const cilios = () => { set(-4, -1, K); set(4, -1, K); };
   let boch = true;
+  if (e === 'nenhum') return;
   switch (e) {
     case 'feliz': arcos(); boca([[-1, 3], [0, 3], [1, 2], [-2, 2]]); break;
     case 'rindo': arcos(); boca([[-2, 2], [-1, 2], [0, 2], [1, 2], [-1, 3], [0, 3]]); break;
@@ -238,7 +239,9 @@ function spriteAmigo(quem) {
   anims['abaixado-tremendo'] = { q: [add({ abaixado: true, face: 'assustado', dx: -1 }), add({ abaixado: true, face: 'assustado', dx: 1 })], fps: 16 };
   anims.dormindo = { q: [add({ face: 'dormindo' })], fps: 1 };
   // leva 3: desmaiado (caiu de costas, deitado de lado, olhos em espiral = X) e batendo o pé (brava, um pé sobe e desce rápido)
-  { const n = add({ face: 'desmaio' }); quadros[n] = deitar(quadros[n], 1); anims.desmaiado = { q: [n], fps: 1 }; }
+  { const n = quadros.push(deitarComRosto(amigo(quem, { face: 'desmaio' }), amigo(quem, { face: 'nenhum' }), 1, { desloca: 2, tirar: ['#f08a8a', '#9ad8ff'] })) - 1;   // deitado de lado, rosto em pé
+    const t = (k) => quadros.push(inclinar(amigo(quem, { face: 'assustado' }), k)) - 1;
+    anims.desmaiado = { q: [n], fps: 1 }; anims.desmaiando = { q: [t(3), t(6), n], fps: 10, unica: true }; }
   anims['batendo-pe'] = { q: [add({ face: 'bravo', perna: 'a' }), add({ face: 'bravo' })], fps: 8 };
   const s = { quadros, anims, sombra: true, personagem: true };
   adicionarExpressoes(s, (e) => [amigo(quem, { face: e }), amigo(quem, { face: e, dy: 1 })]);

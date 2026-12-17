@@ -11,7 +11,7 @@ Reencarnei como o monstro mais fraco desse mundo — tempos ESTIMADOS (sem narra
   0:25.9  0:27.3    7%    8   mov corte som 70%mov            «carro» f0.6          Vinha um carro.
   0:27.3  0:29.8    7%    9   mov flash som 71%mov            «novo» f0.85          O Davi entrou na frente. De novo.
   0:29.8  0:32.8    8%   10   mov 43%mov                      «branco» f0.82        A menina ficou bem. E tudo ficou branco.
-  0:32.8  0:36.0    8%   11   mov 46%mov                      «floresta» f0.79      Ele abriu os olhos no chão de uma floresta.
+  0:32.8  0:36.0    8%   11   mov 33%mov                      «floresta» f0.79      Ele abriu os olhos no chão de uma floresta.
   0:36.0  0:39.0    9%   12   mov 27%mov                      «braço» f0.85         Tentou coçar a cabeça. Não tinha braço.
   0:39.0  0:43.4   10%   13   mov 45%mov                      «Olhou» f0.05         Olhou para baixo. Tinha duas perninhas do tamanho de um dedo.
   0:43.4  0:45.9   11%   14   mov 66%mov                      «palmo» f0.81         Tentou correr. Andou meio palmo.

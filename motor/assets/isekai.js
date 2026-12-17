@@ -50,9 +50,18 @@ function rostoTico(p, cx, cy, e) {   // cy = linha dos olhos; olhos 2x2 em x -4.
     case 'inspira': for (const ox of OLHOS) { set(ox, 1, K); set(ox + 1, 1, K); set(ox, 0, K); set(ox + 1, 0, K); set(ox - 1, 0, K); set(ox + 2, 0, K); } boca([[0, 4]]); break;   // "ah... ah..."
     case 'espirro': boca([[-5, -1], [-4, 0], [-3, 0], [-5, 1], [5, -1], [4, 0], [3, 0], [5, 1]], K); boca([[-1, 3], [0, 3], [1, 3], [-1, 4], [0, 4], [1, 4], [-1, 5], [0, 5], [1, 5]]); break;   // > < e boca aberta
     case 'dormindo': fechados(); boca([[0, 4]]); break;
+    case 'nenhum': return;   // corpo sem rosto (o rosto é desenhado em pé depois de deitar)
     default: olhos(); boca([[-1, 3], [0, 4], [1, 3]]);                                   // neutro: sorrisinho
   }
   if (boch) bochechas(false);
+}
+// rosto pequeno para o Davi DEITADO (o caule deitado é estreito: olhos mais juntos, sem bochecha)
+function rostoDeitado(p, cx, cy, e) {
+  const set = (x, y, c = K) => p.set(cx + x, cy + y, c), W = '#ffffff', B = '#5a2020';
+  if (e === 'dormindo') { for (const x of [-3, -2, 2, 3]) set(x, 0); set(0, 3, B); return; }
+  if (e === 'assustado') { for (const ox of [-3, 2]) { set(ox, -1, W); set(ox + 1, -1, W); set(ox, 0, W); set(ox + 1, 0, W); set(ox + (ox < 0 ? 1 : 0), 0); } set(-1, 3, B); set(0, 2, B); set(1, 3, B); return; }
+  for (const ox of [-3, 2]) { set(ox, -1); set(ox + 1, -1); set(ox, 0); set(ox + 1, 0); set(ox, -1, W); }   // olhos 2x2 com brilho
+  if (e === 'surpreso') { set(0, 2, B); set(0, 3, B); set(-1, 2, B); set(-1, 3, B); } else { set(-1, 2, B); set(0, 3, B); set(1, 2, B); }
 }
 // ---------------------------------------------------------------- utilidades: girar / deitar / inclinar um quadro pronto
 export function girar(q, voltas = 1) {   // gira de 90 em 90 graus (sentido horário) num quadro quadrado (o centro não pula)
@@ -66,6 +75,31 @@ export function deitar(q, voltas = 1) {   // gira e corta o vazio de baixo, para
   const r = girar(q, voltas); let base = r.h - 1;
   while (base > 0 && ![...Array(r.w).keys()].some((x) => r.d[(base * r.w + x) * 4 + 3])) base--;
   let topo = 0; while (topo < base && ![...Array(r.w).keys()].some((x) => r.d[(topo * r.w + x) * 4 + 3])) topo++;   // e o vazio de cima
+  const t = new Pix(r.w, base - topo + 1); t.d.set(r.d.subarray(topo * r.w * 4, (base + 1) * r.w * 4)); return t;
+}
+// deitar SEM girar o rosto (pedido do usuário: o cogumelo deitado de lado ficava estranho com os olhos em pé de lado):
+// gira o corpo sem rosto e cola o rosto (a diferença entre os dois quadros) em pé, no lugar para onde o caule foi.
+export function deitarComRosto(comRosto, semRosto, voltas = 1, { desloca = 2, tirar = [], desenhar = null } = {}) {   // desenhar(p, x, y): rosto próprio, menor (cabe no caule deitado)   // desloca: px para longe do chapéu; tirar: cores do rosto que não cabem (bochecha, suor)
+  const rosto = []; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (let y = 0; y < comRosto.h; y++) for (let x = 0; x < comRosto.w; x++) {
+    const i = (y * comRosto.w + x) * 4, a = comRosto.d, b = semRosto.d;
+    const hex = '#' + [a[i], a[i + 1], a[i + 2]].map((v) => v.toString(16).padStart(2, '0')).join('');
+    if (a[i + 3] && (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2] || !b[i + 3]) && !tirar.includes(hex)) { rosto.push([x, y, a[i], a[i + 1], a[i + 2]]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  }
+  const r = girar(semRosto, voltas), L = r.w, ox = (L - semRosto.w) >> 1, oy = L - semRosto.h;
+  if (rosto.length) {
+    const fx = (x0 + x1) / 2, fy = (y0 + y1) / 2; let X = fx + ox, Y = fy + oy;
+    let dX = 0, dY = desloca;   // "para baixo" no quadro em pé = para longe do chapéu
+    for (let k = 0; k < ((voltas % 4) + 4) % 4; k++) { [X, Y] = [L - 1 - Y, X]; [dX, dY] = [-dY, dX]; }
+    X += dX; Y += dY;
+    if (desenhar) { desenhar(r, Math.round(X), Math.round(Y)); return cortarVazio(r); }
+    for (const [x, y, R, G, B] of rosto) r.set(Math.round(x - fx + X), Math.round(y - fy + Y), [R, G, B]);
+  }
+  return cortarVazio(r);
+}
+function cortarVazio(r) {   // corta as linhas vazias de cima e de baixo (o corpo encosta no chão)
+  let base = r.h - 1; while (base > 0 && ![...Array(r.w).keys()].some((x) => r.d[(base * r.w + x) * 4 + 3])) base--;
+  let topo = 0; while (topo < base && ![...Array(r.w).keys()].some((x) => r.d[(topo * r.w + x) * 4 + 3])) topo++;
   const t = new Pix(r.w, base - topo + 1); t.d.set(r.d.subarray(topo * r.w * 4, (base + 1) * r.w * 4)); return t;
 }
 export function inclinar(q, k) {   // o topo vai k px para o lado (o pé fica parado): empurrar, fazer força
@@ -125,12 +159,17 @@ function spriteTico() {
   anims.espirro = { q: [add({ face: 'espirro', dy: 1 })], fps: 1 };
   grupo('feliz', 'normal', 'feliz');
   // leva 3 (longo): acordar deitado no chão, rolar toco abaixo, caído de lado, reverência e empurrar a rede com a cabeça
-  anims.deitado = { q: [add({ face: 'dormindo' })].map((n) => n), fps: 1 }; quadros[anims.deitado.q[0]] = deitar(quadros[anims.deitado.q[0]], 3);
-  const acorda = [add({ face: 'dormindo' }), add({}), add({ face: 'surpreso' })]; acorda.forEach((n) => { quadros[n] = deitar(quadros[n], 3); });
+  // deitado / caído: o corpo gira, o rosto fica em pé (deitarComRosto); "caindo-lado" mostra a queda (tomba aos poucos) e fica no chão
+  const deitado = (face, voltas, op = {}) => { quadros.push(deitarComRosto(tico({ ...op, face }), tico({ ...op, face: 'nenhum' }), voltas, { desloca: -2, desenhar: (p, x, y) => rostoDeitado(p, x, y, face) })); return quadros.length - 1; };
+  const tomba = (face, k) => { quadros.push(inclinar(tico({ face }), k)); return quadros.length - 1; };
+  anims.deitado = { q: [deitado('dormindo', 3), deitado('dormindo', 3), deitado('dormindo', 3, { dy: -1 })], fps: 2 };
+  const acorda = [deitado('dormindo', 3), deitado('normal', 3), deitado('surpreso', 3)];
   anims['deitado-acordando'] = { q: [acorda[0], acorda[0], acorda[1], acorda[0], acorda[1], acorda[1], acorda[2]], fps: 4, unica: true };
   const rola = [0, 1, 2, 3].map((k) => { const n = add({ face: 'assustado' }); quadros[n] = girar(quadros[n], k); return n; });
   anims.rolando = { q: rola, fps: 12 };
-  anims['caido-lado'] = { q: [add({ face: 'assustado' })], fps: 1 }; quadros[anims['caido-lado'].q[0]] = deitar(quadros[anims['caido-lado'].q[0]], 1);
+  const caido = deitado('assustado', 1);
+  anims['caido-lado'] = { q: [caido, caido, caido, deitado('assustado', 1, { perna: 'a' })], fps: 4 };   // no chão, uma perninha mexendo
+  anims['caindo-lado'] = { q: [tomba('assustado', 3), tomba('assustado', 7), caido], fps: 10, unica: true };
   anims.reverencia = { q: [add({ face: 'feliz' }), add({ face: 'feliz', curva: 3 }), add({ face: 'feliz', curva: 5 })], fps: 5, unica: true };
   const emp = [add({ face: 'bravo' }), add({ face: 'bravo', perna: 'a' }), add({ face: 'bravo', perna: 'b' })]; emp.forEach((n, i) => { quadros[n] = inclinar(quadros[n], i ? 4 : 3); });
   anims.empurrar = { q: [emp[0], emp[1], emp[0], emp[2]], fps: 6 };
