@@ -143,10 +143,6 @@ function redeBeto(estado = 'parado') {
     if (esc === 2) mini(cx + 3, cy + 14, 'apertado');
     if (esc === 3) mini(cx + 7, cy + 22, 'medo');
   };
-  if (estado === 'golpe') {   // a rede descendo num golpe: cabo deitado na diagonal, o saco de boca para baixo na ponta
-    for (let k = 0; k < 16; k++) { p.set(3 + k, 36 - Math.round(k * 0.9), M); p.set(4 + k, 36 - Math.round(k * 0.9), m); }
-    saco(18, 14); return p.contorno('#3a2a18');
-  }
   if (estado === 'ombro') {
     for (let k = 0; k < 18; k++) { p.set(2 + k, 24 - Math.round(k * 0.55), M); p.set(2 + k, 25 - Math.round(k * 0.55), m); }
     saco(19, 7);
@@ -154,7 +150,30 @@ function redeBeto(estado = 'parado') {
   return p.contorno('#3a2a18');
 }
 
-function colar(p, t) { for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) { const i = (y * t.w + x) * 4; if (t.d[i + 3]) p.set(x, y, [t.d[i], t.d[i + 1], t.d[i + 2]]); } }
+// Quadro final 70x58 com o pé no CHÃO (antes 26x38 a 0,9 de altura): o desenho antigo vai em (22, 6), a mão do Beto fica em (35, 42).
+// "golpe" agora é animado: levanta o puçá para trás, desce em arco e bate no chão ~1,4 à frente do Beto, de boca para baixo.
+const BETO_MAO = [35, 42];
+function redeBetoQuadro(estado = 'parado', ang = null) {
+  const p = new Pix(70, 58), M = '#9a6a3a', m = '#6a4424', R = '#d8c8a0', r = '#a8946a';
+  if (ang == null) { colar(p, redeBeto(estado), 22, 6); return p; }
+  const [hx, hy] = BETO_MAO, t = (ang * Math.PI) / 180, ux = Math.cos(t), uy = Math.sin(t);
+  for (let k = 0; k <= 22; k += 0.5) { p.set(Math.round(hx + ux * k), Math.round(hy + uy * k), M); p.set(Math.round(hx + ux * k - uy), Math.round(hy + uy * k + ux), m); }   // cabo
+  const bx = hx + ux * 27, by = hy + uy * 27;                     // centro do saco, na ponta do cabo
+  const baixo = ang > -25;                                        // descendo: a boca vira para o chão
+  p.elipse(bx, by, 7, 7, (x, y) => {
+    const dx = x - bx, dy = y - by;
+    if (dx * dx + dy * dy < 6) return (x + y) % 2 ? '#c8b088' : undefined;   // o buraco
+    return ((x + y) % 3 === 0 || (x - y + 60) % 3 === 0) ? r : undefined;
+  });
+  // aro: atravessado no cabo (de frente para a mão) ou embaixo (boca para o chão)
+  for (let a = 0; a < 48; a++) {
+    const w = (a / 48) * Math.PI * 2;
+    if (baixo) p.set(bx + Math.cos(w) * 7, by + 5 + Math.sin(w) * 2, R);
+    else p.set(bx - ux * 5 + (-uy) * Math.cos(w) * 7 + ux * Math.sin(w) * 2, by - uy * 5 + ux * Math.cos(w) * 7 + uy * Math.sin(w) * 2, R);
+  }
+  return p.contorno('#3a2a18');
+}
+function colar(p, t, ox = 0, oy = 0) { for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) { const i = (y * t.w + x) * 4; if (t.d[i + 3]) p.set(x + ox, y + oy, [t.d[i], t.d[i + 1], t.d[i + 2]]); } }
 
 // ---------------------------------------------------------------- PIPO e LILI, os amigos do Davi (24x24, menores que ele)
 // Mesmo desenho dos cogumelos da floresta (chapéu com bolinhas, caule claro), com olhos de verdade, bochechas e expressões.
@@ -296,8 +315,12 @@ function quadroMissoes(dobro = false) {
 registrarSprites({
   encapuzado: () => spriteEncapuzado(),
   beto: () => spriteBeto(),
-  'rede-beto': () => ({ quadros: ['parado', 'ombro', 'chapeu', 'pegou', 'escapa1', 'escapa2', 'escapa3', 'golpe'].map((e) => redeBeto(e)),
-    anims: { parado: { q: [0] }, ombro: { q: [1] }, chapeu: { q: [2] }, pegou: { q: [3] }, escapa: { q: [3, 4, 5, 6, 0], fps: 5, unica: true }, golpe: { q: [7] } }, sombra: false }),
+  'rede-beto': () => {   // "sobre" o Beto com dy 0 (o pé do quadro no chão): dx 0.55, dy 0
+    const q = ['parado', 'ombro', 'chapeu', 'pegou', 'escapa1', 'escapa2', 'escapa3'].map((e) => redeBetoQuadro(e));
+    const g = [-100, -120, -70, -30, 5, 18].map((a) => (q.push(redeBetoQuadro('golpe', a)), q.length - 1));
+    return { quadros: q, anims: { parado: { q: [0] }, ombro: { q: [1] }, chapeu: { q: [2] }, pegou: { q: [3] }, escapa: { q: [3, 4, 5, 6, 0], fps: 5, unica: true },
+      golpe: { q: [...g, g[5]], fps: 16, unica: true } }, sombra: false };
+  },
   'cogumelo-pipo': () => spriteAmigo('pipo'),
   'cogumelo-lili': () => spriteAmigo('lili'),
   'pergaminho-monstro': () => { const [a, ba] = pergaminho(), [c, bc] = pergaminho(true); return { quadros: [a, c], brilho: [ba, bc], anims: { parado: { q: [0] }, aceso: { q: [1, 0], fps: 3 } }, sombra: true }; },

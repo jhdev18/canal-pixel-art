@@ -17,7 +17,7 @@ const SALA = (x = 0) => ({ x, y: 3 });                    // taverna (cômodo)
 const FL = 'floresta-isekai-viva';
 const ESPADA = (h) => S('e-' + h, 'espada-heroi', 0, 0, { sobre: { id: h, dx: 0.45, dy: 0.8 } });
 const REDE = (h, estado = 'vazia') => S('r-' + h, 'rede-heroi', 0, 0, { pose: estado, sobre: { id: h, dx: -0.4, dy: 0.25 } });
-const REDEB = (estado = 'parado') => S('rb', 'rede-beto', 0, 0, { pose: estado, sobre: { id: 'beto', dx: 0.55, dy: 0.9 } });
+const REDEB = (estado = 'parado') => S('rb', 'rede-beto', 0, 0, { pose: estado, sobre: { id: 'beto', dx: 0.55, dy: 0 } });   // quadro com o pé no chão
 const davi = (x, z, ex = {}) => P('davi', 'cogumelo-davi', x, z, ex);
 const lili = (x, z, ex = {}) => P('lili', 'cogumelo-lili', x, z, ex);
 const pipo = (x, z, ex = {}) => P('pipo', 'cogumelo-pipo', x, z, ex);
@@ -471,18 +471,18 @@ C.push(cena('"Doze de XP! Treze! Catorze!"', {
 }));
 // 67. o Beto corre atrás do menorzinho (os dois pela frente, para a direita)
 C.push(cena('O Beto correu atrás do menorzinho.', {
-  cenario: FL, camera: CAM(9.0), momento: 'caca', foco16: ['beto', 'menor'], elementos: [...CACA2(), B(5.4, 0.2), REDEB('parado'), P('menor', 'cogumelinho', 7.4, 0.6)],
+  cenario: FL, camera: CAM(9.0), momento: 'caca', foco16: ['beto', 'menor'], elementos: [...CACA2(), B(5.4, 0.2), REDEB('parado'), P('menor', 'cogumelinho', 7.4, 0.2)],
   acoes: [a(0, 'correr', { alvo: 'menor', para: 15.4, durF: 0.9 }), a(0.1, 'correr', { alvo: 'beto', para: 13.4, durF: 0.8 })],
 }));
 // 68. pegou! (a rede desce; pula de alegria)
 C.push(cena('E, pela primeira vez na vida, pegou um.', {
-  cenario: FL, camera: PERTO(13.4, 1.9), momento: 'caca', foco16: ['beto', 'menor'], elementos: [...CACA2(), B(13.4, 0.2), REDEB('parado'), P('menor', 'cogumelinho', 15.4, 0.6)],
-  acoes: [a(0.2, 'trocar', { alvo: 'rb', estado: 'golpe' }), a(0.35, 'sumir', { alvo: 'menor', som: null }), a(0.35, 'trocar', { alvo: 'rb', estado: 'pegou', som: 'item' }),
+  cenario: FL, camera: PERTO(13.4, 1.9), momento: 'caca', foco16: ['beto', 'menor'], elementos: [...CACA2(), B(13.4, 0.2), REDEB('parado'), P('menor', 'cogumelinho', 15.4, 0.2)],
+  acoes: [a(0.2, 'trocar', { alvo: 'rb', estado: 'golpe' }), a(0.29, 'sumir', { alvo: 'menor', som: null, durF: 0.04 }), a(0.335, 'trocar', { alvo: 'rb', estado: 'pegou', som: 'item' }),
     a(0.6, 'pular', { alvo: 'beto', altura: 0.4, durF: 0.2 }), a(0.6, 'expressao', { alvo: 'beto', rosto: 'rindo', durF: 0.35 })],
 }));
 // 69. ele escorrega pelo buraco da rede
 C.push(cena('E o cogumelo escorregou pelo buraco da rede.', {
-  cenario: FL, camera: PERTO(13.4, 1.9), momento: 'caca', foco16: ['beto'], elementos: [...CACA2(), B(13.4, 0.2), REDEB('pegou'), P('menor', 'cogumelinho', 15.4, 0.6, { oculto: true })],
+  cenario: FL, camera: PERTO(13.4, 1.9), momento: 'caca', foco16: ['beto'], elementos: [...CACA2(), B(13.4, 0.2), REDEB('pegou'), P('menor', 'cogumelinho', 15.4, 0.2, { oculto: true })],
   acoes: [a(0.2, 'trocar', { alvo: 'rb', estado: 'escapa' }), a(0.55, 'aparecer', { alvo: 'menor', som: 'puf' }), a(0.6, 'correr', { alvo: 'menor', para: 19, durF: 0.4 }),
     a(0.5, 'emocao', { alvo: 'beto', icone: '!' })],
   saiDeCena: ['menor'],
