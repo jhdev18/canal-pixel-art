@@ -1,0 +1,1358 @@
+// ISEKAI — Davi: Short de divulgação do episódio longo 1 (gerado por ferramentas/roteiros/c21-davi-teaser.mjs).
+// Cenas tiradas do começo do longo; última cena chama para o episódio completo.
+{
+ "titulo": "Reencarnei como cogumelo (divulgação)",
+ "narrador": "Narrador",
+ "resolucao": [
+  320,
+  180
+ ],
+ "volumeBaloes": 0.4,
+ "tituloFixo": "REENCARNEI COMO COGUMELO",
+ "cenas": [
+  {
+   "narracaoTexto": "E se você morresse e virasse o monstro mais fraco desse mundo?",
+   "cenario": "floresta-isekai-viva",
+   "transicao": "corte",
+   "titulo": "REENCARNEI COMO COGUMELO",
+   "tituloInicio": 0,
+   "tituloDuracao": 3,
+   "tituloPosicao": 0.12,
+   "camera": {
+    "x": 1.8125,
+    "z": 2.2,
+    "y": -0.3125,
+    "zoom": 2
+   },
+   "elementos": [
+    {
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": -1,
+     "z": 3,
+     "pose": "assustado"
+    },
+    {
+     "id": "denis",
+     "personagem": "heroi-denis",
+     "x": 0.8,
+     "z": 3,
+     "virado": "esquerda"
+    },
+    {
+     "id": "e-denis",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "denis",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "chapeu",
+     "sprite": "chapeu-davi",
+     "x": -1,
+     "z": 3,
+     "oculto": true,
+     "y": 0.94
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "golpe",
+     "alvo": "denis",
+     "direcao": "esquerda",
+     "inicio": 0.3
+    },
+    {
+     "tipo": "som",
+     "som": "dano",
+     "inicio": 0.3
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "davi",
+     "estado": "sem-chapeu-tremendo",
+     "inicio": 0.38
+    },
+    {
+     "tipo": "aparecer",
+     "alvo": "chapeu",
+     "som": null,
+     "inicio": 0.38
+    },
+    {
+     "tipo": "pular",
+     "alvo": "chapeu",
+     "para": [
+      -3.6,
+      0
+     ],
+     "altura": 1.2,
+     "inicio": 0.38,
+     "duracao": 1.01
+    },
+    {
+     "tipo": "tremer",
+     "intensidade": 0.35,
+     "inicio": 0.42,
+     "duracao": 0.32
+    },
+    {
+     "tipo": "flash",
+     "intensidade": 0.4,
+     "inicio": 0.42
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 1.85,
+     "z": 2.2,
+     "y": -1.2,
+     "zoom": 2
+    }
+   }
+  },
+  {
+   "narracaoTexto": "E o mundo inteiro estivesse tentando te capturar?",
+   "cenario": "floresta-isekai-viva",
+   "camera": {
+    "x": 3.125,
+    "z": 2.2,
+    "y": 0.375
+   },
+   "elementos": [
+    {
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": -0.6,
+     "z": 3.2,
+     "pose": "sem-chapeu"
+    },
+    {
+     "id": "brutos",
+     "personagem": "heroi-brutos",
+     "x": 4.4,
+     "z": 3
+    },
+    {
+     "id": "e-brutos",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "brutos",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "tina",
+     "personagem": "heroi-tina",
+     "x": 5.8,
+     "z": 3.8
+    },
+    {
+     "id": "e-tina",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "tina",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "denis",
+     "personagem": "heroi-denis",
+     "x": 3.2,
+     "z": 4.2
+    },
+    {
+     "id": "e-denis",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "denis",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "h4",
+     "personagem": "heroi-aventureiro",
+     "x": 7.2,
+     "z": 2.6,
+     "figurante": true
+    },
+    {
+     "id": "e-h4",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "h4",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "h5",
+     "personagem": "heroi-aventureira",
+     "x": 8.4,
+     "z": 4.4,
+     "figurante": true
+    },
+    {
+     "id": "e-h5",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "h5",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "h6",
+     "personagem": "heroi-grandao",
+     "x": 9.6,
+     "z": 3.4,
+     "figurante": true
+    },
+    {
+     "id": "e-h6",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "h6",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "andar",
+     "alvo": "davi",
+     "para": -2.4,
+     "som": null,
+     "inicio": 0.29,
+     "duracao": 3.19
+    },
+    {
+     "tipo": "andar",
+     "alvo": "brutos",
+     "para": 2,
+     "inicio": 0.46,
+     "duracao": 2.55
+    },
+    {
+     "tipo": "andar",
+     "alvo": "tina",
+     "para": 3.3999999999999995,
+     "inicio": 0.62,
+     "duracao": 2.55
+    },
+    {
+     "tipo": "andar",
+     "alvo": "denis",
+     "para": 0.8,
+     "inicio": 0.78,
+     "duracao": 2.55
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 3.15,
+     "z": 2.2,
+     "y": 0.7
+    }
+   },
+   "transicao": "corte"
+  },
+  {
+   "narracaoTexto": "Esse é o Davi. Uma semana antes, ele era um garoto de quinze anos.",
+   "cenario": "floresta-isekai-viva",
+   "camera": {
+    "x": 0.9375,
+    "z": 2.2,
+    "y": -0.6875,
+    "zoom": 2
+   },
+   "elementos": [
+    {
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": -1,
+     "z": 3,
+     "pose": "assustado"
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "altura": 0.2,
+     "inicio": 0.51,
+     "duracao": 0.51
+    },
+    {
+     "tipo": "emocao",
+     "alvo": "davi",
+     "icone": "gota",
+     "inicio": 2.02
+    },
+    {
+     "tipo": "expressao",
+     "alvo": "davi",
+     "rosto": "assustado",
+     "inicio": 1.59,
+     "duracao": 3
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "inicio": 2.52,
+     "duracao": 0.35,
+     "altura": 0.25
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "inicio": 3.89,
+     "duracao": 0.35,
+     "altura": 0.25
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 0.95,
+     "z": 2.2,
+     "y": 0.6,
+     "zoom": 2
+    }
+   },
+   "transicao": "corte"
+  },
+  {
+   "narracaoTexto": "Ele sempre entrava na frente dos outros.",
+   "cenario": "rua-bairro",
+   "camera": {
+    "x": 2,
+    "z": 0,
+    "y": -0.125,
+    "zoom": 2
+   },
+   "elementos": [
+    {
+     "id": "dh",
+     "personagem": "davi-humano",
+     "x": 0,
+     "z": 0.15
+    },
+    {
+     "id": "menino",
+     "personagem": "aluno",
+     "x": 1.6,
+     "z": 0.15
+    },
+    {
+     "id": "vitor",
+     "personagem": "vitor-humano",
+     "x": -4,
+     "z": 0.6
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "andar",
+     "alvo": "vitor",
+     "para": {
+      "x": 3.2,
+      "z": 0.6
+     },
+     "inicio": 0.3,
+     "duracao": 0.74
+    },
+    {
+     "tipo": "andar",
+     "alvo": "vitor",
+     "para": {
+      "x": 3.2,
+      "z": 0.15
+     },
+     "inicio": 1.04,
+     "duracao": 0.15
+    },
+    {
+     "tipo": "pular",
+     "alvo": "menino",
+     "para": {
+      "x": -0.4,
+      "z": -0.3
+     },
+     "altura": 0.2,
+     "inicio": 1.19,
+     "duracao": 0.35
+    },
+    {
+     "tipo": "emocao",
+     "alvo": "menino",
+     "icone": "gota",
+     "inicio": 1.29
+    },
+    {
+     "tipo": "andar",
+     "alvo": "dh",
+     "para": {
+      "x": 1.6,
+      "z": 0.15
+     },
+     "inicio": 1.73,
+     "duracao": 0.49
+    },
+    {
+     "tipo": "emocao",
+     "alvo": "vitor",
+     "icone": "raiva",
+     "inicio": 1.57
+    },
+    {
+     "tipo": "corte",
+     "zoom": 2,
+     "x": 4.2,
+     "y": -0.91,
+     "inicio": 2.33,
+     "vertical": {
+      "x": 4.2,
+      "y": -0.48
+     }
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 3.37,
+     "z": 0,
+     "y": -0.85,
+     "zoom": 2
+    },
+    "centrarEm": [
+     "dh",
+     "menino",
+     "vitor"
+    ]
+   },
+   "transicao": "corte",
+   "vidaNaRua": false,
+   "rua": {
+    "postes": false
+   }
+  },
+  {
+   "narracaoTexto": "Até que, numa terça, um garoto chutou a bola de uma menina para a rua.",
+   "cenario": "rua-bairro",
+   "salto": true,
+   "camera": {
+    "x": 2,
+    "z": 0,
+    "y": 1,
+    "zoom": 2
+   },
+   "elementos": [
+    {
+     "id": "dh",
+     "personagem": "davi-humano",
+     "x": 4.8,
+     "z": 0.15
+    },
+    {
+     "id": "vitor",
+     "personagem": "vitor-humano",
+     "x": -2.8,
+     "z": 0.6
+    },
+    {
+     "id": "menina",
+     "personagem": "menina-bola",
+     "x": -1.4,
+     "z": 0.15
+    },
+    {
+     "id": "bola",
+     "sprite": "bola",
+     "x": 0.4,
+     "z": 0.15
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "andar",
+     "alvo": "vitor",
+     "para": -0.4,
+     "inicio": 1.63,
+     "duracao": 0.88
+    },
+    {
+     "tipo": "pular",
+     "alvo": "bola",
+     "para": {
+      "x": 2.4,
+      "z": 2.2
+     },
+     "altura": 0.6,
+     "inicio": 2.64,
+     "duracao": 0.53
+    },
+    {
+     "tipo": "mover",
+     "alvo": "bola",
+     "para": {
+      "x": 4.2,
+      "z": 2.6
+     },
+     "inicio": 3.22,
+     "duracao": 1.11
+    },
+    {
+     "tipo": "emocao",
+     "alvo": "vitor",
+     "icone": "nota",
+     "inicio": 2.86
+    },
+    {
+     "tipo": "correr",
+     "alvo": "menina",
+     "para": {
+      "x": 2.4,
+      "z": 0.15
+     },
+     "inicio": 3.48,
+     "duracao": 0.53
+    },
+    {
+     "tipo": "correr",
+     "alvo": "menina",
+     "para": {
+      "x": 3.4,
+      "z": 2.6
+     },
+     "inicio": 4.01,
+     "duracao": 0.62
+    },
+    {
+     "tipo": "andar",
+     "alvo": "vitor",
+     "para": -1.4,
+     "inicio": 4.28,
+     "duracao": 0.44
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 1.27,
+     "z": 0,
+     "y": -0.6,
+     "zoom": 2
+    },
+    "centrarEm": [
+     "menina",
+     "vitor"
+    ]
+   },
+   "transicao": "corte",
+   "vidaNaRua": false,
+   "rua": {
+    "postes": false
+   }
+  },
+  {
+   "narracaoTexto": "Vinha um carro.",
+   "cenario": "rua-bairro",
+   "camera": {
+    "x": 5.5,
+    "z": 0,
+    "y": 0.1875,
+    "zoom": 2
+   },
+   "elementos": [
+    {
+     "id": "dh",
+     "personagem": "davi-humano",
+     "x": 4.8,
+     "z": 0.15
+    },
+    {
+     "id": "vitor",
+     "personagem": "vitor-humano",
+     "x": -1.4,
+     "z": 0.6
+    },
+    {
+     "id": "menina",
+     "personagem": "menina-bola",
+     "x": 3.4,
+     "z": 2.6
+    },
+    {
+     "id": "bola",
+     "sprite": "bola",
+     "x": 4.2,
+     "z": 2.6
+    },
+    {
+     "id": "carro",
+     "sprite": "carro-vermelho",
+     "x": 15,
+     "z": 3.2
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "mover",
+     "alvo": "carro",
+     "para": 9,
+     "inicio": 0.3,
+     "duracao": 0.98
+    },
+    {
+     "tipo": "som",
+     "som": "surpresa",
+     "inicio": 0.4
+    },
+    {
+     "tipo": "emocao",
+     "alvo": "dh",
+     "icone": "!",
+     "inicio": 0.08
+    },
+    {
+     "tipo": "expressao",
+     "alvo": "menina",
+     "rosto": "assustado",
+     "inicio": 0.84,
+     "duracao": 0.44
+    },
+    {
+     "tipo": "corte",
+     "zoom": 2,
+     "x": 7.4,
+     "y": -0.91,
+     "inicio": 0.59,
+     "vertical": {
+      "x": 7.4,
+      "y": -0.48
+     }
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 2.15,
+     "z": 0,
+     "y": -0.35,
+     "zoom": 2
+    },
+    "centrarEm": [
+     "menina",
+     "vitor"
+    ]
+   },
+   "transicao": "corte",
+   "vidaNaRua": false,
+   "rua": {
+    "postes": false
+   }
+  },
+  {
+   "narracaoTexto": "O Davi entrou na frente. De novo.",
+   "cenario": "rua-bairro",
+   "saiDeCena": [
+    "dh"
+   ],
+   "camera": {
+    "x": 5.5,
+    "z": 0,
+    "y": -0.375,
+    "zoom": 2
+   },
+   "elementos": [
+    {
+     "id": "dh",
+     "personagem": "davi-humano",
+     "x": 4.8,
+     "z": 0.15
+    },
+    {
+     "id": "vitor",
+     "personagem": "vitor-humano",
+     "x": -1.4,
+     "z": 0.6
+    },
+    {
+     "id": "menina",
+     "personagem": "menina-bola",
+     "x": 3.4,
+     "z": 2.6
+    },
+    {
+     "id": "bola",
+     "sprite": "bola",
+     "x": 4.2,
+     "z": 2.6
+    },
+    {
+     "id": "carro",
+     "sprite": "carro-vermelho",
+     "x": 9,
+     "z": 3.2
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "correr",
+     "alvo": "dh",
+     "para": {
+      "x": 3.8,
+      "z": 2
+     },
+     "inicio": 0.3,
+     "duracao": 0.6
+    },
+    {
+     "tipo": "mover",
+     "alvo": "menina",
+     "para": {
+      "x": 2,
+      "z": 0.6
+     },
+     "inicio": 0.94,
+     "duracao": 0.54
+    },
+    {
+     "tipo": "mover",
+     "alvo": "carro",
+     "para": 5.6,
+     "inicio": 1.05,
+     "duracao": 0.64
+    },
+    {
+     "tipo": "som",
+     "som": "erro",
+     "inicio": 1.59
+    },
+    {
+     "tipo": "flash",
+     "intensidade": 1,
+     "inicio": 1.72,
+     "duracao": 0.64
+    },
+    {
+     "tipo": "tremer",
+     "intensidade": 0.4,
+     "inicio": 1.72,
+     "duracao": 0.32
+    },
+    {
+     "tipo": "sumir",
+     "alvo": "dh",
+     "som": null,
+     "inicio": 1.76
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 4.58,
+     "z": 0,
+     "y": 0.15,
+     "zoom": 2
+    },
+    "centrarEm": [
+     "menina",
+     "dh"
+    ]
+   },
+   "transicao": "corte",
+   "vidaNaRua": false,
+   "rua": {
+    "postes": false
+   }
+  },
+  {
+   "narracaoTexto": "A menina ficou bem. E tudo ficou branco.",
+   "cenario": "rua-bairro",
+   "camera": {
+    "x": 2.4375,
+    "z": 0,
+    "y": -0.5625,
+    "zoom": 2
+   },
+   "elementos": [
+    {
+     "id": "menina",
+     "personagem": "menina-bola",
+     "x": 2,
+     "z": 0.6
+    },
+    {
+     "id": "bola",
+     "sprite": "bola",
+     "x": 2.3,
+     "z": 0.6,
+     "sobre": {
+      "id": "menina",
+      "dx": 0.3,
+      "dy": 0.7
+     }
+    },
+    {
+     "id": "vitor",
+     "personagem": "vitor-humano",
+     "x": -1.4,
+     "z": 0.6
+    },
+    {
+     "id": "mo1",
+     "personagem": "gari",
+     "x": -6,
+     "z": -0.3,
+     "figurante": true
+    },
+    {
+     "id": "mo2",
+     "personagem": "carteiro",
+     "x": 7,
+     "z": 0.15,
+     "figurante": true
+    },
+    {
+     "id": "carro",
+     "sprite": "carro-vermelho",
+     "x": 5.6,
+     "z": 3.2
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "correr",
+     "alvo": "mo1",
+     "para": 0.4,
+     "inicio": 0.3,
+     "duracao": 1.3
+    },
+    {
+     "tipo": "correr",
+     "alvo": "mo2",
+     "para": 3.8,
+     "inicio": 0.3,
+     "duracao": 1.3
+    },
+    {
+     "tipo": "expressao",
+     "alvo": "menina",
+     "rosto": "chorando",
+     "inicio": 1.08,
+     "duracao": 1.56
+    },
+    {
+     "tipo": "expressao",
+     "alvo": "vitor",
+     "rosto": "assustado",
+     "inicio": 1.6,
+     "duracao": 1.3
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 2.45,
+     "z": 0,
+     "y": -0.6,
+     "zoom": 2
+    }
+   },
+   "transicao": "corte",
+   "vidaNaRua": false,
+   "rua": {
+    "postes": false
+   }
+  },
+  {
+   "narracaoTexto": "Ele abriu os olhos no chão de uma floresta.",
+   "cenario": "floresta-isekai-viva",
+   "transicao": "branco",
+   "camera": {
+    "x": 1.9375,
+    "z": 2.2,
+    "y": -0.75,
+    "zoom": 2
+   },
+   "elementos": [
+    {
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": 0,
+     "z": 3,
+     "pose": "deitado"
+    },
+    {
+     "id": "pas",
+     "sprite": "passarinho",
+     "x": 2.4,
+     "z": 4.6,
+     "pose": "parado"
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "trocar",
+     "alvo": "davi",
+     "estado": "deitado-acordando",
+     "inicio": 1.28
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "davi",
+     "estado": "parado",
+     "inicio": 2.26
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "pas",
+     "estado": "voando",
+     "inicio": 1.98
+    },
+    {
+     "tipo": "mover",
+     "alvo": "pas",
+     "para": [
+      6,
+      2
+     ],
+     "inicio": 2.03,
+     "duracao": 1.06
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "inicio": 1.7,
+     "duracao": 0.35,
+     "altura": 0.25
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "inicio": 2.39,
+     "duracao": 0.35,
+     "altura": 0.25
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 1.95,
+     "z": 2.2,
+     "y": 0.6,
+     "zoom": 2
+    }
+   }
+  },
+  {
+   "narracaoTexto": "Tentou coçar a cabeça. Não tinha braço.",
+   "cenario": "floresta-isekai-viva",
+   "camera": {
+    "x": 1.9375,
+    "z": 2.2,
+    "y": -0.6875,
+    "zoom": 2
+   },
+   "elementos": [
+    {
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": 0,
+     "z": 3
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "altura": 0.15,
+     "inicio": 0.43,
+     "duracao": 0.3
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "altura": 0.15,
+     "inicio": 0.93,
+     "duracao": 0.3
+    },
+    {
+     "tipo": "emocao",
+     "alvo": "davi",
+     "icone": "?",
+     "inicio": 1.64
+    },
+    {
+     "tipo": "expressao",
+     "alvo": "davi",
+     "rosto": "pensativo",
+     "inicio": 1.57,
+     "duracao": 1.26
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "inicio": 1.56,
+     "duracao": 0.35,
+     "altura": 0.25
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "inicio": 2.13,
+     "duracao": 0.35,
+     "altura": 0.25
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 1.95,
+     "z": 2.2,
+     "y": 0.6,
+     "zoom": 2
+    }
+   },
+   "transicao": "corte"
+  },
+  {
+   "narracaoTexto": "Olhou o reflexo numa poça. Tinha renascido como cogumelo.",
+   "cenario": "floresta-isekai-viva",
+   "camera": {
+    "x": 2.4375,
+    "z": 2.2,
+    "y": -0.5
+   },
+   "elementos": [
+    {
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": 0.5,
+     "z": 3
+    },
+    {
+     "id": "poca",
+     "sprite": "poca-reflexo",
+     "x": 0,
+     "z": 0,
+     "tela": true,
+     "escurecer": 0.7,
+     "oculto": true,
+     "pose": "parado"
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "aparecer",
+     "alvo": "poca",
+     "som": null,
+     "inicio": 0.49
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "poca",
+     "estado": "surpreso",
+     "som": "revelar",
+     "inicio": 2.34
+    },
+    {
+     "tipo": "trocar",
+     "alvo": "poca",
+     "estado": "assustado",
+     "inicio": 3.26
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 2.45,
+     "z": 2.2,
+     "y": 2.2
+    }
+   },
+   "transicao": "corte"
+  },
+  {
+   "narracaoTexto": "Mas seis heróis já vinham atrás dele. Episódio completo no canal!",
+   "cenario": "floresta-isekai-viva",
+   "salto": true,
+   "camera": {
+    "x": 3.3125,
+    "z": 2.2,
+    "y": 0.3125
+   },
+   "elementos": [
+    {
+     "id": "davi",
+     "personagem": "cogumelo-davi",
+     "x": 0.4,
+     "z": 3
+    },
+    {
+     "id": "pedra",
+     "sprite": "pedra-musgo",
+     "x": 3.4,
+     "z": 3.2
+    },
+    {
+     "id": "moita2",
+     "sprite": "mato",
+     "x": -1.6,
+     "z": 1.4
+    },
+    {
+     "id": "moita3b",
+     "sprite": "mato",
+     "x": -3,
+     "z": 1
+    },
+    {
+     "id": "brutos",
+     "personagem": "heroi-brutos",
+     "x": 3.15,
+     "z": 2.75
+    },
+    {
+     "id": "e-brutos",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "brutos",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "r-brutos",
+     "sprite": "rede-heroi",
+     "x": 0,
+     "z": 0,
+     "pose": "roxo",
+     "sobre": {
+      "id": "brutos",
+      "dx": -0.4,
+      "dy": 0.25
+     }
+    },
+    {
+     "id": "tina",
+     "personagem": "heroi-tina",
+     "x": 1.65,
+     "z": 5.35
+    },
+    {
+     "id": "e-tina",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "tina",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "r-tina",
+     "sprite": "rede-heroi",
+     "x": 0,
+     "z": 0,
+     "pose": "verde",
+     "sobre": {
+      "id": "tina",
+      "dx": -0.4,
+      "dy": 0.25
+     }
+    },
+    {
+     "id": "denis",
+     "personagem": "heroi-denis",
+     "x": 1.5,
+     "z": 2.4
+    },
+    {
+     "id": "e-denis",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "denis",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "r-denis",
+     "sprite": "rede-heroi",
+     "x": 0,
+     "z": 0,
+     "pose": "verde",
+     "sobre": {
+      "id": "denis",
+      "dx": -0.4,
+      "dy": 0.25
+     }
+    },
+    {
+     "id": "h4",
+     "personagem": "heroi-aventureiro",
+     "x": 3.1,
+     "z": 5.4,
+     "figurante": true
+    },
+    {
+     "id": "e-h4",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "h4",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "r-h4",
+     "sprite": "rede-heroi",
+     "x": 0,
+     "z": 0,
+     "pose": "comum",
+     "sobre": {
+      "id": "h4",
+      "dx": -0.4,
+      "dy": 0.25
+     }
+    },
+    {
+     "id": "h5",
+     "personagem": "heroi-aventureira",
+     "x": 0.25,
+     "z": 5.25,
+     "figurante": true
+    },
+    {
+     "id": "e-h5",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "h5",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "r-h5",
+     "sprite": "rede-heroi",
+     "x": 0,
+     "z": 0,
+     "pose": "roxo",
+     "sobre": {
+      "id": "h5",
+      "dx": -0.4,
+      "dy": 0.25
+     }
+    },
+    {
+     "id": "h6",
+     "personagem": "heroi-grandao",
+     "x": -1.2,
+     "z": 5.1,
+     "figurante": true
+    },
+    {
+     "id": "e-h6",
+     "sprite": "espada-heroi",
+     "x": 0,
+     "z": 0,
+     "sobre": {
+      "id": "h6",
+      "dx": 0.45,
+      "dy": 0.8
+     }
+    },
+    {
+     "id": "r-h6",
+     "sprite": "rede-heroi",
+     "x": 0,
+     "z": 0,
+     "pose": "comum",
+     "sobre": {
+      "id": "h6",
+      "dx": -0.4,
+      "dy": 0.25
+     }
+    }
+   ],
+   "acoes": [
+    {
+     "tipo": "tremer",
+     "intensidade": 0.1,
+     "inicio": 0.3,
+     "duracao": 0.18
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "altura": 0.15,
+     "inicio": 0.74,
+     "duracao": 0.22
+    },
+    {
+     "tipo": "expressao",
+     "alvo": "denis",
+     "rosto": "bravo",
+     "inicio": 1.4,
+     "duracao": 1.11
+    },
+    {
+     "tipo": "corte",
+     "zoom": 2,
+     "x": 4.05,
+     "y": -0.86,
+     "inicio": 1.41,
+     "vertical": {
+      "x": 4.05,
+      "y": -0.42
+     }
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "inicio": 2.49,
+     "duracao": 0.35,
+     "altura": 0.25
+    },
+    {
+     "tipo": "pular",
+     "alvo": "davi",
+     "inicio": 3.83,
+     "duracao": 0.35,
+     "altura": 0.25
+    }
+   ],
+   "vertical": {
+    "camera": {
+     "x": 3.3,
+     "z": 2.2,
+     "y": 1.95
+    }
+   },
+   "transicao": "corte"
+  }
+ ]
+}

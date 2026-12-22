@@ -6,7 +6,7 @@
 - Thumb: `thumb/thumb.png`
 
 ## Título
-Reencarnei como COGUMELO… e todo herói quer me pegar 🍄 | Isekai em pixel art (Ep. 1)
+Morri e virei o monstro mais fraco do isekai 🍄
 
 ## Descrição
 E se você morresse e virasse o monstro mais fraco desse mundo?
