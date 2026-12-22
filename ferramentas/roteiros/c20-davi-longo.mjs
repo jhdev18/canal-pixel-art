@@ -5,6 +5,7 @@ import { cortesZoom, marcar, P, S, a, cena, salvar, base, rostos, enquadrar16 } 
 const R = base('Reencarnei como o monstro mais fraco desse mundo');
 R.legendasNarracao = false;   // vídeo longo: legenda vai como arquivo .srt (npm run legenda-srt)
 R.volumeMusica = 0.65;      // pedido do usuário: fallen-down a 65% (npm run final-musica)
+R.postado = true;          // POSTADO (pedido do usuário: não alterar o vídeo longo)
 const C = R.cenas;
 const F = { figurante: true };
 
