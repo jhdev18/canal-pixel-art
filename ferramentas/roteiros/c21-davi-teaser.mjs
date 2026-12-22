@@ -16,6 +16,7 @@ for (const [n, texto] of PEGAR) {
   const c = structuredClone(longo.cenas[n - 1]);
   if (texto) c.narracaoTexto = texto;
   delete c.foco16; delete c.momento;
+  if (n === 1) c.subtitulo = 'EPISÓDIO COMPLETO NO CANAL';   // pedido do usuário: chamada junto do título, sem mexer no áudio
   // cenas quase paradas: pulinho do Davi perto do fim da fala (retenção)
   if ([3, 11, 12, 90].includes(n)) {
     const fim = 0.3 + c.narracaoTexto.length * 0.065;
